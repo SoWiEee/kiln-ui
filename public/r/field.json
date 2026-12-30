@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Kiln field label, description and error on top of UI SDK Field.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "field/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Field: UI SDK Field (label, description, error, validity) with Kiln styles.\n// See @ui-sdk/vue/docs/components/field.md.\nimport { Field, FieldDescription, FieldError, FieldLabel } from \"@ui-sdk/vue/field\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./field.css\"\n\nexport const KField = styled(Field, \"k-field\")\nexport const KFieldLabel = styled(FieldLabel, \"k-field-label\")\nexport const KFieldDescription = styled(FieldDescription, \"k-field-description\")\n/** Error text. It always carries words, so the error never relies on color alone. */\nexport const KFieldError = styled(FieldError, \"k-field-error\")\n"
+    },
+    {
+      "path": "field/field.css",
+      "type": "registry:ui",
+      "content": "@layer kiln.components {\n  .k-field {\n    display: flex;\n    flex-direction: column;\n    gap: var(--kiln-space-xs);\n    font-family: var(--kiln-font-sans);\n  }\n  .k-field-label {\n    font-size: var(--kiln-text-caption);\n    font-weight: 600;\n    letter-spacing: 0.04em;\n    color: var(--kiln-color-fg);\n  }\n  .k-field-description {\n    margin: 0;\n    font-size: var(--kiln-text-caption);\n    color: var(--kiln-color-fg-muted);\n  }\n  .k-field-error {\n    margin: 0;\n    font-size: var(--kiln-text-caption);\n    font-weight: 600;\n    color: var(--kiln-color-danger-text);\n  }\n  .k-field-error::before {\n    /* A mark before the words, so the error reads as an error without color. */\n    content: \"! \";\n    font-weight: 700;\n  }\n}\n"
+    }
+  ]
+}

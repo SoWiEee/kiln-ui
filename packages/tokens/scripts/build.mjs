@@ -15,7 +15,7 @@ const spacing = Object.fromEntries(kiln.spacing.tokens.map((t) => [t.name, t.val
 const families = kiln.type.families
 
 const resolveColor = (ref) => {
-  if (ref.startsWith("#")) return ref
+  if (ref.startsWith("#") || ref.startsWith("rgb(")) return ref
   if (!(ref in palette)) throw new Error(`Unknown Kiln color "${ref}"`)
   return palette[ref]
 }

@@ -17,15 +17,112 @@
       ]
     },
     {
+      "name": "kiln-styled",
+      "type": "registry:ui",
+      "title": "Kiln helpers",
+      "description": "styled(): adds a Kiln class and default props to a UI SDK part, passing everything else through.",
+      "dependencies": [
+        "vue"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/kiln-styled/styled.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
       "description": "Kiln button on top of the UI SDK Button behavior.",
-      "dependencies": ["@ui-sdk/vue@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
-      "registryDependencies": ["{{registry}}/kiln-theme.json"],
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json"
+      ],
       "files": [
         {
           "path": "registry/kiln/button/KButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/button/button.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Kiln dialog on top of the UI SDK Dialog behavior. Panel enters on the gentle spring.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json",
+        "{{registry}}/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/dialog/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/dialog/dialog.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Kiln field label, description and error on top of UI SDK Field.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/field/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/field/field.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Kiln select on top of the UI SDK Select behavior, with virtual focus by default. Pair with field for a label and errors.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/select/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/select/select.css",
           "type": "registry:ui"
         }
       ]

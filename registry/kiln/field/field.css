@@ -1,0 +1,30 @@
+@layer kiln.components {
+  .k-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiln-space-xs);
+    font-family: var(--kiln-font-sans);
+  }
+  .k-field-label {
+    font-size: var(--kiln-text-caption);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--kiln-color-fg);
+  }
+  .k-field-description {
+    margin: 0;
+    font-size: var(--kiln-text-caption);
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-field-error {
+    margin: 0;
+    font-size: var(--kiln-text-caption);
+    font-weight: 600;
+    color: var(--kiln-color-danger-text);
+  }
+  .k-field-error::before {
+    /* A mark before the words, so the error reads as an error without color. */
+    content: "! ";
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "kiln-styled",
+  "type": "registry:ui",
+  "title": "Kiln helpers",
+  "description": "styled(): adds a Kiln class and default props to a UI SDK part, passing everything else through.",
+  "dependencies": [
+    "vue"
+  ],
+  "files": [
+    {
+      "path": "kiln-styled/styled.ts",
+      "type": "registry:ui",
+      "content": "// Gives a UI SDK part (or a plain element) the Kiln class and default props,\n// and passes every prop, event, attribute and slot through unchanged. Props the\n// caller passes win over the defaults. Behavior stays UI SDK's.\n// An empty className adds no class (for parts that render no element).\nimport { type Component, defineComponent, h, mergeProps } from \"vue\"\n\nexport function styled<T extends Component | string>(\n  component: T,\n  className: string,\n  defaults: Record<string, unknown> = {},\n): T extends string ? Component : T {\n  const name = typeof component === \"string\" ? component : (component as { name?: string }).name\n  return defineComponent({\n    name: `Kiln${name ?? \"Part\"}`,\n    inheritAttrs: false,\n    setup(_, { attrs, slots }) {\n      return () => h(component as Component, mergeProps(defaults, attrs, className ? { class: className } : {}), slots)\n    },\n  }) as never\n}\n"
+    }
+  ]
+}

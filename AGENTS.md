@@ -10,6 +10,7 @@ Read this file before changing anything.
 | `packages/tokens` | `@kiln-ui/tokens`. `src/kiln.tokens.json` is the Kiln palette, copied from the Kiln design system. `src/semantic.json` maps it to the semantic tokens components use. `pnpm build` writes `dist/kiln.css`. |
 | `packages/motion` | `@kiln-ui/motion`. Named spring presets, and the CSS `linear()` easings made from them. |
 | `registry/kiln/<name>/` | Component source. `shadcn-vue add` copies these files into a project. |
+| `registry/kiln/kiln-styled/` | `styled()`: wraps a UI SDK part with a Kiln class and default props. Use it for compound components (Dialog, Select, Field). |
 | `registry.json` | The registry items. `scripts/build-registry.mjs` writes `public/r/*.json` from it. |
 | `apps/playground` | Vite app the tests run against. Every component gets a section here. |
 | `tests/` | Playwright tests, one spec per component. |
@@ -20,6 +21,16 @@ Read this file before changing anything.
 2. **Check whether `@ui-sdk/vue` already has it.** The component docs are in `registry/node_modules/@ui-sdk/vue/docs/components/`. Button, Dialog, Select, Combobox, Toast and about 50 more already exist. Wrap the existing one and style it. Write a new primitive with `definePrimitive` only when nothing there fits, and say in the pull request why.
 3. To build a new primitive, search `registry/node_modules/@ui-sdk/vue/docs/core.md` by heading, and read `rendering.md` next to it.
 
+## Compound components
+
+- Export each UI SDK part under a `K` name from `registry/kiln/<name>/index.ts`, wrapped with `styled(Part, "k-<name>-<part>")`. Put the CSS in `<name>.css` next to it and import it from `index.ts`.
+- A part that looks like a button reuses `../button/button.css` and the `k-button` class, with `data-variant` as a default prop.
+- Kiln defaults for behavior go in `styled()`'s defaults (for example `virtualFocus: true` on Select). Document each one in a comment above the export; callers can still override it.
+
+## Registry folder names
+
+shadcn-vue strips a file's folder when the path contains any alias name from the consumer's `components.json` (`ui`, `lib`, `utils`, `components`, `composables`) as a substring, so `kiln-lib/` lands in the wrong place and breaks relative imports. A folder under `registry/kiln/` must not contain those strings (no `build`, `guide`, `quick`, `library`). After adding an item, install it into a scratch project with `shadcn-vue add` and check where the files land.
+
 ## Styling rules
 
 - Use only semantic variables: `--kiln-color-*`, `--kiln-space-*`, `--kiln-radius-*`, `--kiln-text-*`, `--kiln-font-*`, `--kiln-shadow-*`. Never a hex value, never a `--kiln-palette-*` variable, in a component.
@@ -27,6 +38,8 @@ Read this file before changing anything.
 - Put component CSS in `@layer kiln.components`.
 - Every interactive part needs a `:focus-visible` style using `--kiln-color-focus-ring`.
 - No Kiln deckle (paper edge) SVG filter on anything that animates. It repaints every frame.
+- Never signal an error by color alone. `--kiln-color-danger-text` is close in hue to the brand rust, so an error always carries words (and a mark or icon). `--kiln-color-danger` is a fill and takes `--kiln-color-on-danger` text.
+- Popups in the top layer (dialog content) need explicit `position: fixed; inset: 0; margin: auto`. The UI SDK layer resets the native popover inset.
 
 ## Motion rules
 
@@ -45,7 +58,7 @@ Read this file before changing anything.
 A component is done only when all of these hold:
 
 1. It has a section in `apps/playground/src/App.vue`.
-2. `tests/<name>.spec.ts` covers mouse, keyboard (every key its UI SDK docs list under Accessibility or Tested Behavior), focus visibility, and axe in both themes. Run against the `chromium-reduced-motion` project too.
+2. `tests/<name>.spec.ts` covers mouse, keyboard (every key its UI SDK docs list under Accessibility or Tested Behavior), focus visibility, layout that matters (a dialog is centered), and axe in both themes with the component open. Where `@ui-sdk/core/testing` has a pattern for it, call `checkPattern` through `tests/helpers.ts`. Run against the `chromium-reduced-motion` project too.
 3. It has an item in `registry.json`, and `pnpm build` has refreshed `public/r/`.
 4. `pnpm build && pnpm test` passes.
 
