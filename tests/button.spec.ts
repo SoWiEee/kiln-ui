@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
+import { expectNoAxeViolations, setTheme } from "./helpers"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
@@ -45,10 +45,7 @@ test("press transition follows the motion setting", async ({ page }, testInfo) =
 
 for (const theme of ["light", "dark"] as const) {
   test(`has no axe violations in ${theme} theme`, async ({ page }) => {
-    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme)
-    // Colors transition on theme change; check the settled colors, not a frame mid-way.
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)))
-    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()
-    expect(results.violations).toEqual([])
+    await setTheme(page, theme)
+    await expectNoAxeViolations(page)
   })
 }

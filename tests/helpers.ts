@@ -1,9 +1,22 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, type Locator, type Page } from "@playwright/test"
 
-/** Waits until every CSS transition and animation on the page has finished. */
+/**
+ * Waits until no CSS transition or animation on the page is running.
+ * A transition that gets interrupted (a theme switch followed by a hover or a
+ * popup opening) is canceled, and its `finished` promise rejects with
+ * AbortError. So wait with allSettled, then look again for new ones.
+ */
 export async function settle(page: Page) {
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)))
+  await page.evaluate(async () => {
+    for (let i = 0; i < 20; i++) {
+      const running = document
+        .getAnimations()
+        .filter((a) => a.playState !== "finished" && a.playState !== "idle")
+      if (!running.length) return
+      await Promise.allSettled(running.map((a) => a.finished))
+    }
+  })
 }
 
 export async function setTheme(page: Page, theme: "light" | "dark") {
