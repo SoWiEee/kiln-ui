@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "color-picker",
+  "type": "registry:ui",
+  "title": "Color Picker",
+  "description": "Color area, sliders, text field and presets, refined over UI SDK web.css.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json"
+  ],
+  "files": [
+    {
+      "path": "color-picker/color-picker.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-color-picker {\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    color: var(--kiln-color-fg);\n  }\n  .k-color-picker-area,\n  .k-color-picker-canvas {\n    border-radius: var(--kiln-radius-control);\n  }\n  .k-color-picker-thumb:focus-visible,\n  .k-color-picker-thumb:has(:focus-visible) {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-color-picker-swatch,\n  .k-color-picker-swatch-item {\n    border-radius: var(--kiln-radius-chip);\n  }\n  .k-color-picker-swatch-item:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-color-picker-input,\n  .k-color-picker-channel {\n    font-family: var(--kiln-font-mono);\n    font-variant-numeric: tabular-nums;\n  }\n  .k-color-picker-eye-dropper { --k-icon: var(--kiln-icon-pipette); }\n  /* web.css draws its own eye dropper icon; Kiln's comes from .k-icon-button. */\n  .k-color-picker-eye-dropper::after { content: none; }\n}\n"
+    },
+    {
+      "path": "color-picker/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Color Picker: UI SDK ColorPicker (an area and channel sliders you drag\n// or step with arrow keys, a text field for any CSS color, presets, the eye\n// dropper) with Kiln refinements. See @ui-sdk/vue/docs/components/color-picker.md.\n//\n// A refined component: UI SDK's web.css lays it out, in Kiln colors through\n// kiln-bridge, and Kiln sets the corners, the text fields and the focus ring.\n// Load kiln-bridge/web.css before using it. The gradients and swatches are the\n// colors being chosen, so they are the one place Kiln shows raw color.\nimport {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerAreaCanvas,\n  ColorPickerAreaThumb,\n  ColorPickerChannelInput,\n  ColorPickerEyeDropper,\n  ColorPickerInput,\n  ColorPickerSlider,\n  ColorPickerSliderThumb,\n  ColorPickerSwatch,\n  ColorPickerSwatches,\n  ColorPickerSwatchItem,\n} from \"@ui-sdk/vue/color-picker\"\nimport { refined } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/control.css\"\nimport \"../kiln-styled/box.css\"\nimport \"./color-picker.css\"\n\nexport const KColorPicker = refined(ColorPicker, \"k-color-picker\")\nexport const KColorPickerArea = refined(ColorPickerArea, \"k-color-picker-area\")\nexport const KColorPickerAreaCanvas = refined(ColorPickerAreaCanvas, \"k-color-picker-canvas\")\nexport const KColorPickerAreaThumb = refined(ColorPickerAreaThumb, \"k-color-picker-thumb\")\nexport const KColorPickerSlider = refined(ColorPickerSlider, \"k-color-picker-slider\")\nexport const KColorPickerSliderThumb = refined(ColorPickerSliderThumb, \"k-color-picker-thumb\")\nexport const KColorPickerSwatch = refined(ColorPickerSwatch, \"k-color-picker-swatch\")\nexport const KColorPickerInput = refined(ColorPickerInput, \"k-control k-color-picker-input\")\nexport const KColorPickerChannelInput = refined(ColorPickerChannelInput, \"k-control k-color-picker-channel\")\n/** Draws Kiln's pipette. Give it an aria-label, like 從畫面取色. */\nexport const KColorPickerEyeDropper = refined(ColorPickerEyeDropper, \"k-icon-button k-color-picker-eye-dropper\")\nexport const KColorPickerSwatches = refined(ColorPickerSwatches, \"k-color-picker-swatches\")\nexport const KColorPickerSwatchItem = refined(ColorPickerSwatchItem, \"k-color-picker-swatch-item\")\n"
+    }
+  ]
+}

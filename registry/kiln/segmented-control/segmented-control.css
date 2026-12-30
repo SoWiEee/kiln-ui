@@ -48,23 +48,34 @@
     color: var(--kiln-color-disabled-fg);
     cursor: not-allowed;
   }
-  /* Physical coordinates, as UI SDK measures them. */
+  /* Physical coordinates, as UI SDK measures them. The move is a translate;
+     only the size is a layout change, on this one absolute box. */
   .k-segmented-indicator {
     position: absolute;
     z-index: 0;
-    left: var(--segmented-control-indicator-left);
-    top: var(--segmented-control-indicator-top);
+    left: 0;
+    top: 0;
+    translate: var(--segmented-control-indicator-left) var(--segmented-control-indicator-top);
     width: var(--segmented-control-indicator-width);
     height: var(--segmented-control-indicator-height);
     border-radius: var(--kiln-radius-control);
     background: var(--kiln-color-surface);
     /* A hairline in border-strong marks the checked item; Kiln adds no shadow here. */
     box-shadow: 0 0 0 1px var(--kiln-color-border-strong);
-    transition-property: left, top, width, height;
+    transition-property: translate, width, height;
     transition-duration: var(--kiln-duration-snappy);
     transition-timing-function: var(--kiln-ease-snappy);
   }
   .k-segmented-indicator:not([data-visible]) {
     display: none;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-segmented-item { min-height: 44px; }
   }
 }

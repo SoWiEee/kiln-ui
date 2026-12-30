@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "resizable",
+  "type": "registry:ui",
+  "title": "Resizable",
+  "description": "Resizable panels with a Kiln grip, refined over UI SDK web.css.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json"
+  ],
+  "files": [
+    {
+      "path": "resizable/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Resizable: UI SDK Resizable (panels with handles you drag or move with\n// arrow keys, Home and End, Enter to collapse; layouts saved by key) with Kiln\n// refinements. See @ui-sdk/vue/docs/components/resizable.md.\n//\n// A refined component: web.css lays it out in Kiln colors. Kiln gives the frame\n// the card radius and the handle a grip and a focus ring. Load kiln-bridge/web.css first.\nimport { Resizable, ResizableHandle, ResizablePanel } from \"@ui-sdk/vue/resizable\"\nimport { refined } from \"../kiln-styled/styled\"\nimport \"./resizable.css\"\n\nexport { resizableStorageKey } from \"@ui-sdk/vue/resizable\"\nexport const KResizable = refined(Resizable, \"k-resizable\")\nexport const KResizablePanel = refined(ResizablePanel, \"k-resizable-panel\")\n/** Give it an aria-label, like 調整側欄寬度. */\nexport const KResizableHandle = refined(ResizableHandle, \"k-resizable-handle\")\n"
+    },
+    {
+      "path": "resizable/resizable.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-resizable {\n    border-color: var(--kiln-color-border);\n    border-radius: var(--kiln-radius-card);\n    background: var(--kiln-color-surface);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    color: var(--kiln-color-fg);\n  }\n  .k-resizable-handle:is(:hover, [data-hovering], [data-dragging]) {\n    background: var(--kiln-color-accent);\n  }\n  .k-resizable-handle:focus-visible {\n    background: var(--kiln-color-focus-ring);\n    box-shadow: 0 0 0 2px var(--kiln-color-focus-ring);\n  }\n  /* A grip in the middle of the hairline, so the handle can be found before hover. */\n  .k-resizable-handle::after {\n    content: \"\";\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    width: 4px;\n    height: 24px;\n    translate: -50% -50%;\n    border-radius: 2px;\n    background: var(--kiln-color-border-strong);\n  }\n  .k-resizable-handle[aria-orientation=\"horizontal\"]::after {\n    width: 24px;\n    height: 4px;\n  }\n}\n"
+    }
+  ]
+}

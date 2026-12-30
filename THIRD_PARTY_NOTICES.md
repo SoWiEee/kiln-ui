@@ -14,9 +14,9 @@ are noted where they apply.
 
 One file is copied and modified: `registry/kiln/kiln-bridge/web.css` is UI SDK's
 `dist/web.css`, rewritten by `scripts/build-ui-sdk-theme.mjs` so its selectors
-skip Kiln parts. Its header says so. The Apache-2.0 text ships next to it as
-`registry/kiln/kiln-bridge/LICENSE-ui-sdk.txt` and goes into every project that
-installs the `kiln-bridge` item.
+skip Kiln parts. Its header says so and carries the full Apache-2.0 text
+(kept in `scripts/LICENSE-ui-sdk.txt`), so the license goes into every project
+that installs the `kiln-bridge` item.
 
 If you copy or patch any other UI SDK source into this repository (for example
 with `pnpm patch`), keep the Apache-2.0 license text with it, keep its copyright

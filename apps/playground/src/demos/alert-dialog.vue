@@ -16,11 +16,17 @@ const answer = ref("尚未回答")
 </script>
 
 <template>
-  <KAlertDialog @open-change="(open: boolean, d: { returnValue?: unknown }) => { if (!open) answer = String(d?.returnValue ?? '取消') }">
+  <KAlertDialog
+    @open-change="
+      (open: boolean, d: { returnValue?: unknown }) => {
+        if (!open) answer = String(d?.returnValue ?? '取消')
+      }
+    "
+  >
     <KAlertDialogTrigger data-testid="alert-trigger">退出課程</KAlertDialogTrigger>
     <KAlertDialogBackdrop />
     <KAlertDialogContent data-testid="alert">
-  <KAlertDialogHeader>
+      <KAlertDialogHeader>
         <KAlertDialogTitle>確定要退出課程？</KAlertDialogTitle>
         <KAlertDialogDescription>退出後進度會保留三十天。</KAlertDialogDescription>
       </KAlertDialogHeader>

@@ -40,6 +40,30 @@ export const KCalendarWeekday = refined(CalendarWeekday, "k-calendar-weekday")
 export const KCalendarWeeks = CalendarWeeks
 export const KCalendarDay = refined(CalendarDay, "k-calendar-day")
 
+/**
+ * The month view Kiln renders when a calendar gets no slot: header with
+ * Kiln-labelled steps, weekdays, and days as bare numbers (UI SDK's own
+ * default writes "11日" in zh-TW). KDatePickerContent reuses it.
+ */
+export function kilnMonth(labels: { previous: string; next: string }) {
+  return () => [
+    h("div", { class: "k-calendar-header" }, [
+      h(KCalendarPrevious, { "aria-label": labels.previous }),
+      h(KCalendarHeading),
+      h(KCalendarNext, { "aria-label": labels.next }),
+    ]),
+    h(KCalendarGrid, null, {
+      default: () => [
+        h(KCalendarWeekdays, null, { default: ({ index }: { index: number }) => h(KCalendarWeekday, { index }) }),
+        h(KCalendarWeeks, null, {
+          default: ({ cell }: { cell: { date: string } }) =>
+            h(KCalendarDay, { value: cell.date }, { default: () => String(Number(cell.date.slice(8, 10))) }),
+        }),
+      ],
+    }),
+  ]
+}
+
 export const KCalendar = defineComponent({
   name: "KilnCalendar",
   inheritAttrs: false,
@@ -48,22 +72,7 @@ export const KCalendar = defineComponent({
     nextLabel: { type: String, default: "下個月" },
   },
   setup(props, { attrs, slots }) {
-    const month = () => [
-      h("div", { class: "k-calendar-header" }, [
-        h(KCalendarPrevious, { "aria-label": props.previousLabel }),
-        h(KCalendarHeading),
-        h(KCalendarNext, { "aria-label": props.nextLabel }),
-      ]),
-      h(KCalendarGrid, null, {
-        default: () => [
-          h(KCalendarWeekdays, null, { default: ({ index }: { index: number }) => h(KCalendarWeekday, { index }) }),
-          h(KCalendarWeeks, null, {
-            default: ({ cell }: { cell: { date: string } }) =>
-              h(KCalendarDay, { value: cell.date }, { default: () => String(Number(cell.date.slice(8, 10))) }),
-          }),
-        ],
-      }),
-    ]
+    const month = () => kilnMonth({ previous: props.previousLabel, next: props.nextLabel })()
     return () => h(Calendar, mergeProps(attrs, { class: "k-calendar" }), { default: slots.default ?? month })
   },
 })

@@ -29,7 +29,6 @@
     color: inherit;
     font: inherit;
     font-weight: 700;
-    letter-spacing: 0.04em;
     text-align: start;
     cursor: pointer;
     transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
@@ -70,6 +69,14 @@
     padding: 0 var(--kiln-space-xs) var(--kiln-space-s);
     color: var(--kiln-color-fg-muted);
     line-height: 1.8;
-    letter-spacing: 0.02em;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-accordion-trigger { min-height: 44px; }
   }
 }

@@ -29,7 +29,6 @@
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-body);
     line-height: 1.8;
-    letter-spacing: 0.02em;
     /* Space between Chinese and Latin text, and Chinese line-breaking rules for
        punctuation. Browsers without them ignore both. */
     text-autospace: normal;
@@ -51,7 +50,7 @@
     }
     :where(h1) {
       font-size: var(--kiln-text-display);
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1.25;
     }
     :where(h2) {
@@ -59,7 +58,7 @@
       padding-block-start: var(--kiln-space-sm);
       border-block-start: 2px solid var(--kiln-color-fg);
       font-size: var(--kiln-text-title);
-      font-weight: 900;
+      font-weight: 700;
     }
     :where(h3) {
       margin-block-start: var(--kiln-space-xs);
@@ -208,7 +207,6 @@
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-caption);
     font-weight: 700;
-    letter-spacing: 0.24em;
   }
   .k-lead {
     margin: 0;

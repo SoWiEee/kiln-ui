@@ -14,7 +14,7 @@ import {
 
 <template>
   <div class="row">
-<KDrawer>
+    <KDrawer>
       <KDrawerTrigger data-testid="drawer-trigger">開啟底部面板</KDrawerTrigger>
       <KDrawerBackdrop data-testid="drawer-backdrop" />
       <KDrawerContent data-testid="drawer">

@@ -23,7 +23,7 @@
       "name": "kiln-styled",
       "type": "registry:ui",
       "title": "Kiln helpers",
-      "description": "Shared helpers: styled() wraps a UI SDK part with a Kiln class and default props; motion.ts reads Kiln springs for JavaScript motion; popup.css, choice.css, control.css, icon.css and texture.css hold styles several components share.",
+      "description": "Shared helpers: styled() wraps a UI SDK part with a Kiln class and default props; motion.ts reads Kiln springs for JavaScript motion; popup.css, choice.css, control.css, box.css, bar.css, icon.css and texture.css hold styles several components share. refined() is styled() for widgets that keep UI SDK web.css underneath.",
       "dependencies": [
         "vue"
       ],
@@ -54,6 +54,14 @@
         },
         {
           "path": "registry/kiln/kiln-styled/motion.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/bar.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/box.css",
           "type": "registry:ui"
         }
       ]
@@ -365,7 +373,7 @@
       "name": "kiln-bridge",
       "type": "registry:ui",
       "title": "Kiln theme for UI SDK components",
-      "description": "Gives UI SDK components Kiln has not wrapped Kiln's colors, radius, fonts and icons: UI SDK's web.css (rebuilt to skip Kiln parts) and a --ui-* to --kiln-* mapping.",
+      "description": "Kiln's colors, radius, fonts and icons for UI SDK parts Kiln draws only in part (refined components such as Calendar and Carousel) or not at all: UI SDK's web.css, rebuilt to skip Kiln parts and carrying its Apache-2.0 license, and a --ui-* to --kiln-* mapping.",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26"
       ],
@@ -379,10 +387,6 @@
         },
         {
           "path": "registry/kiln/kiln-bridge/bridge.css",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/kiln/kiln-bridge/LICENSE-ui-sdk.txt",
           "type": "registry:ui"
         }
       ]
@@ -647,6 +651,909 @@
         },
         {
           "path": "registry/kiln/combobox/combobox.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "An image with an initials fallback on the muted surface.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/avatar/avatar.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/avatar/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A hairline between groups, announced with its orientation.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/separator/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/separator/separator.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label for any control; a press reaches the control.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/label/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/label/label.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A reading in a known range, drawn as an accent bar.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/meter/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Task progress as an accent bar; a still striped track while unknown.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/progress/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/progress/progress.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One trigger that shows and hides one panel, animated on the gentle spring.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/collapsible/collapsible.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/collapsible/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Pressed buttons and toggle groups; pressed takes the accent fill.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/toggle/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/toggle/toggle.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "A row of choices with a raised indicator that slides to the checked one.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/segmented-control/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/segmented-control/segmented-control.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars that fill with the accent, whole or half.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/rating/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/rating/rating.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Dated events with markers and a connector, for changelogs and schedules.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/timeline/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/timeline/timeline.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Thin ink scrollbars and edge fades over native scrolling.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/scroll-area/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/scroll-area/scroll-area.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "A number field with Kiln minus and plus steppers and tabular digits.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/number-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/number-input/number-input.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "A password field with a Kiln eye toggle and a Caps Lock note.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/password-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/password-input/password-input.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "description": "A one-time code drawn as Kiln slots.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/otp-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/otp-input/otp-input.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-input",
+      "type": "registry:ui",
+      "title": "Date Input",
+      "description": "A typed date, one Kiln segment per part.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/date-input/date-input.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/date-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/date-input/segmented.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-input",
+      "type": "registry:ui",
+      "title": "Time Input",
+      "description": "A typed time, drawn like Date Input.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/date-input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/time-input/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-input",
+      "type": "registry:ui",
+      "title": "File Input",
+      "description": "A dashed drop zone, a picker button and a file list.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/file-input/file-input.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/file-input/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "An accent track with paper thumbs.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/slider/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/slider/slider.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Color area, sliders, text field and presets, refined over UI SDK web.css.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/color-picker/color-picker.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/color-picker/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "description": "Text mixed with chip tokens for people, files and tags.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/token-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/token-input/token-input.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Suggestions while typing, drawn like Combobox.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/autocomplete/autocomplete.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/autocomplete/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search field over commands, with keycap shortcuts.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/command/command.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/command/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "Trigger Menu",
+      "description": "Suggestions at the caret after @, / or #.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/trigger-menu/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/trigger-menu/trigger-menu.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page links in tabular numerals; the current page takes the accent.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/pagination/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/pagination/pagination.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Numbered steps with accent progress, panels, next and back.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/stepper/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/stepper/stepper.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A strip of ghost buttons and toggles with one tab stop.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/toolbar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/toolbar/toolbar.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of Kiln menus with one tab stop.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/menubar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/menubar/menubar.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A site header with panels, a sliding accent underline and a resizing viewport.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/navigation-menu/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/navigation-menu/navigation-menu.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "A hierarchy with Kiln chevrons, indentation and checkboxes.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/tree/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/tree/tree.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "An always-visible list using the popup item look.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/listbox/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/listbox/listbox.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A link preview on hover or focus, on the gentle spring.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/hover-card/hover-card.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/hover-card/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid, refined over UI SDK web.css: accent selection, marked today.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/calendar/calendar.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/calendar/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A date field with a calendar popup, refined over UI SDK web.css.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/date-picker/date-picker.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/date-picker/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Scroll-snapping slides with Kiln arrows and dots, refined over UI SDK web.css.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/carousel/carousel.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/carousel/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Resizable panels with a Kiln grip, refined over UI SDK web.css.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/resizable/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/resizable/resizable.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "description": "Crop by selection or by pan and zoom, refined over UI SDK web.css.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/image-cropper/image-cropper.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/image-cropper/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waterfall",
+      "type": "registry:ui",
+      "title": "Waterfall",
+      "description": "Spans on a shared time axis: a treegrid with accent bars and tabular times.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/waterfall/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/waterfall/waterfall.css",
           "type": "registry:ui"
         }
       ]

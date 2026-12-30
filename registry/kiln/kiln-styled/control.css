@@ -14,7 +14,6 @@
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-body);
     line-height: 1.5;
-    letter-spacing: 0.02em;
   }
   .k-control::placeholder {
     color: var(--kiln-color-fg-muted);

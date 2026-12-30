@@ -13,9 +13,8 @@
     color: var(--kiln-color-fg);
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-caption);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     vertical-align: middle;

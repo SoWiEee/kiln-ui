@@ -12,7 +12,7 @@ import {
 
 <template>
   <div class="row">
-<KPopover>
+    <KPopover>
       <KPopoverTrigger data-testid="popover-trigger">這是什麼？</KPopoverTrigger>
       <KPopoverContent data-testid="popover">
         <KPopoverTitle>學習進度</KPopoverTitle>

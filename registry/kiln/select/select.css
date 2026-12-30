@@ -4,8 +4,7 @@
     display: block;
     margin-bottom: var(--kiln-space-xs);
     font-size: var(--kiln-text-caption);
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 500;
     color: var(--kiln-color-fg);
   }
 
@@ -63,6 +62,6 @@
   }
 
   .k-select-item[data-selected] {
-    font-weight: 600;
+    font-weight: 500;
   }
 }

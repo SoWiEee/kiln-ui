@@ -1,6 +1,10 @@
 @layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-scroll-area {
+    /* UI SDK registers the overflow variables as not inherited, so read them
+       here, on the root, and hand the pseudo-elements plain variables. */
+    --k-fade-top: min(24px, var(--scroll-area-overflow-y-start, 0px));
+    --k-fade-bottom: min(24px, var(--scroll-area-overflow-y-end, 0px));
     position: relative;
     overflow: hidden;
   }
@@ -24,12 +28,12 @@
   }
   .k-scroll-area::before {
     top: 0;
-    height: min(24px, var(--scroll-area-overflow-y-start, 0px));
+    height: var(--k-fade-top);
     background: linear-gradient(var(--k-scroll-area-bg, var(--kiln-color-bg)), transparent);
   }
   .k-scroll-area::after {
     bottom: 0;
-    height: min(24px, var(--scroll-area-overflow-y-end, 0px));
+    height: var(--k-fade-bottom);
     background: linear-gradient(transparent, var(--k-scroll-area-bg, var(--kiln-color-bg)));
   }
   .k-scroll-area-scrollbar {

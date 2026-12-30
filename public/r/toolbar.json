@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "A strip of ghost buttons and toggles with one tab stop.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "toolbar/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Toolbar: UI SDK Toolbar (one tab stop, arrow keys between buttons,\n// toggles, menus and fields) with Kiln styles. See @ui-sdk/vue/docs/components/toolbar.md.\n//\n// A strip on the paper surface with a hairline edge. Buttons are ghost Kiln\n// buttons; put KToggle and KToggleGroup in it for pressed states. Corners are\n// concentric: the strip's radius is a button's plus the strip's padding.\nimport { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink, ToolbarSeparator } from \"@ui-sdk/vue/toolbar\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../button/button.css\"\nimport \"../kiln-styled/control.css\"\nimport \"./toolbar.css\"\n\nexport const KToolbar = styled(Toolbar, \"k-toolbar\")\n/** A small ghost Kiln button. */\nexport const KToolbarButton = styled(ToolbarButton, \"k-button\", { \"data-variant\": \"ghost\", \"data-size\": \"sm\" })\nexport const KToolbarLink = styled(ToolbarLink, \"k-toolbar-link\")\nexport const KToolbarInput = styled(ToolbarInput, \"k-control k-toolbar-input\")\nexport const KToolbarGroup = styled(ToolbarGroup, \"k-toolbar-group\")\nexport const KToolbarSeparator = styled(ToolbarSeparator, \"k-toolbar-separator\")\n"
+    },
+    {
+      "path": "toolbar/toolbar.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-toolbar {\n    --k-toolbar-pad: var(--kiln-space-2xs);\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: var(--kiln-space-2xs);\n    padding: var(--k-toolbar-pad);\n    border: 1px solid var(--kiln-color-border);\n    border-radius: calc(var(--kiln-radius-control) + var(--k-toolbar-pad));\n    background: var(--kiln-color-surface);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    color: var(--kiln-color-fg);\n  }\n  .k-toolbar[data-orientation=\"vertical\"] {\n    flex-direction: column;\n    align-items: stretch;\n  }\n  .k-toolbar-group {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--kiln-space-2xs);\n  }\n  /* A toggle group inside a toolbar drops its own frame: the toolbar is the frame. */\n  .k-toolbar .k-toggle-group {\n    padding: 0;\n    border: 0;\n    background: none;\n  }\n  .k-toolbar .k-toggle {\n    min-width: 32px;\n    min-height: 32px;\n    padding: 0 var(--kiln-space-xs);\n  }\n  .k-toolbar-separator {\n    align-self: stretch;\n    width: 1px;\n    margin: var(--kiln-space-2xs) var(--kiln-space-2xs);\n    background: var(--kiln-color-border);\n  }\n  .k-toolbar[data-orientation=\"vertical\"] .k-toolbar-separator {\n    width: auto;\n    height: 1px;\n  }\n  .k-toolbar-link {\n    padding: 0 var(--kiln-space-xs);\n    border-radius: var(--kiln-radius-chip);\n    color: var(--kiln-color-accent);\n    font-weight: 500;\n    text-underline-offset: 0.2em;\n  }\n  .k-toolbar-link:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-toolbar-input {\n    width: auto;\n    min-height: 32px;\n    padding-block: 0;\n  }\n  .k-toolbar-input:only-child,\n  .k-toolbar .k-toolbar-input {\n    flex: 1;\n    min-width: 8rem;\n  }\n}\n"
+    }
+  ]
+}

@@ -44,3 +44,11 @@
     color: var(--kiln-color-fg-muted);
   }
 }
+
+/* Touch: a 44px target for fingers, as in popup.css (this file's min-height
+   comes later in the same layer, so it repeats the rule). */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-listbox-item { min-height: 44px; }
+  }
+}

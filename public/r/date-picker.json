@@ -1,0 +1,30 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "date-picker",
+  "type": "registry:ui",
+  "title": "Date Picker",
+  "description": "A date field with a calendar popup, refined over UI SDK web.css.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-bridge.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/calendar.json"
+  ],
+  "files": [
+    {
+      "path": "date-picker/date-picker.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-date-picker-input {\n    font-variant-numeric: tabular-nums;\n  }\n  .k-date-picker-input[data-invalid] {\n    border-color: var(--kiln-color-danger-text);\n    box-shadow: inset 0 0 0 1px var(--kiln-color-danger-text);\n  }\n  .k-date-picker-trigger { --k-icon: var(--kiln-icon-calendar); }\n  .k-date-picker-clear { --k-icon: var(--kiln-icon-x); }\n  .k-date-picker-clear[data-empty] { visibility: hidden; }\n  /* web.css draws its own icons in these buttons; Kiln's come from .k-icon-button. */\n  :is(.k-date-picker-trigger, .k-date-picker-clear)::after { content: none; }\n  :is(.k-date-picker-trigger, .k-date-picker-clear) > svg { display: none; }\n  .k-date-picker-hint {\n    color: var(--kiln-color-fg-muted);\n    font-size: var(--kiln-text-caption);\n  }\n  .k-date-picker-content {\n    padding: var(--kiln-space-s);\n    border: 1px solid var(--kiln-color-border);\n    border-radius: var(--kiln-radius-card);\n    background: var(--kiln-color-surface);\n    box-shadow: var(--kiln-shadow-popup);\n    transform-origin: var(--transform-origin);\n    transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle),\n      scale var(--kiln-duration-gentle) var(--kiln-ease-gentle);\n  }\n  .k-date-picker-content:is([data-starting-style], [data-ending-style]) {\n    opacity: 0;\n    scale: 0.96;\n  }\n}\n"
+    },
+    {
+      "path": "date-picker/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Date Picker: UI SDK DatePicker (type a date or pick one from a\n// calendar; ranges; presets; form value in ISO) with Kiln refinements. See\n// @ui-sdk/vue/docs/components/date-picker.md.\n//\n// A refined component like KCalendar, whose CSS it shares: web.css lays it out\n// in Kiln colors, Kiln draws the input as a Kiln text control, the trigger with\n// Kiln's calendar icon, and the popup as a Kiln surface on the gentle spring.\n// Load kiln-bridge/web.css before using it.\nimport {\n  DatePicker,\n  DatePickerClear,\n  DatePickerContent,\n  DatePickerHint,\n  DatePickerInput,\n  DatePickerPreset,\n  DatePickerTrigger,\n} from \"@ui-sdk/vue/date-picker\"\nimport { defineComponent, h, mergeProps } from \"vue\"\nimport { kilnMonth } from \"../calendar\"\nimport { refined } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/control.css\"\nimport \"../kiln-styled/box.css\"\nimport \"../button/button.css\"\nimport \"../calendar/calendar.css\"\nimport \"./date-picker.css\"\n\nexport {\n  CalendarDay as KDatePickerDay,\n  CalendarGrid as KDatePickerGrid,\n  CalendarHeading as KDatePickerHeading,\n  CalendarNext as KDatePickerNext,\n  CalendarPrevious as KDatePickerPrevious,\n} from \"@ui-sdk/vue/date-picker\"\nexport const KDatePicker = refined(DatePicker, \"k-date-picker\")\nexport const KDatePickerInput = refined(DatePickerInput, \"k-control k-date-picker-input\")\n/** Draws Kiln's calendar icon. Give it an aria-label, like 選擇日期. */\nexport const KDatePickerTrigger = refined(DatePickerTrigger, \"k-icon-button k-date-picker-trigger\")\nexport const KDatePickerClear = refined(DatePickerClear, \"k-icon-button k-date-picker-clear\")\nexport const KDatePickerHint = refined(DatePickerHint, \"k-date-picker-hint\")\nconst DatePickerSurface = refined(DatePickerContent, \"k-date-picker-content\", { sideOffset: 4 })\n/**\n * Kiln defaults: 4px under the field, and without a slot the same month view\n * as KCalendar (Chinese step labels, days as bare numbers). Calendar parts work\n * inside it: pass your own slot to change the layout.\n */\nexport const KDatePickerContent = defineComponent({\n  name: \"KilnDatePickerContent\",\n  inheritAttrs: false,\n  props: {\n    previousLabel: { type: String, default: \"上個月\" },\n    nextLabel: { type: String, default: \"下個月\" },\n  },\n  setup(props, { attrs, slots }) {\n    const month = () => kilnMonth({ previous: props.previousLabel, next: props.nextLabel })()\n    return () => h(DatePickerSurface, mergeProps(attrs), { default: slots.default ?? month })\n  },\n})\nexport const KDatePickerPreset = refined(DatePickerPreset, \"k-button\", { \"data-variant\": \"ghost\", \"data-size\": \"sm\" })\n"
+    }
+  ]
+}

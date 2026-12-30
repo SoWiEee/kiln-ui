@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "An image with an initials fallback on the muted surface.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "avatar/avatar.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-avatar {\n    --k-avatar-size: 40px;\n    position: relative;\n    display: inline-grid;\n    place-items: center;\n    flex: none;\n    width: var(--k-avatar-size);\n    height: var(--k-avatar-size);\n    overflow: hidden;\n    border-radius: 50%;\n    background: var(--kiln-color-surface-muted);\n    box-shadow: inset 0 0 0 1px var(--kiln-color-border);\n    vertical-align: middle;\n  }\n  .k-avatar[data-size=\"sm\"] { --k-avatar-size: 32px; }\n  .k-avatar[data-size=\"lg\"] { --k-avatar-size: 56px; }\n  .k-avatar-image {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n  }\n  .k-avatar-fallback {\n    color: var(--kiln-color-fg-muted);\n    font-family: var(--kiln-font-sans);\n    font-size: calc(var(--k-avatar-size) * 0.4);\n    font-weight: 500;\n    line-height: 1;\n  }\n}\n"
+    },
+    {
+      "path": "avatar/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Avatar: UI SDK Avatar (an image with a fallback while it loads or fails)\n// with Kiln styles. See @ui-sdk/vue/docs/components/avatar.md.\n//\n// data-size=\"sm\" | \"md\" (default) | \"lg\". The fallback is initials on the muted\n// surface, set in the numeral face so Latin initials read like Kiln's figures.\nimport { Avatar, AvatarFallback, AvatarImage } from \"@ui-sdk/vue/avatar\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./avatar.css\"\n\nexport const KAvatar = styled(Avatar, \"k-avatar\")\nexport const KAvatarImage = styled(AvatarImage, \"k-avatar-image\")\nexport const KAvatarFallback = styled(AvatarFallback, \"k-avatar-fallback\")\n"
+    }
+  ]
+}

@@ -39,8 +39,7 @@
     background: transparent;
     color: var(--kiln-color-fg-muted);
     font: inherit;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 500;
     cursor: pointer;
     transition: color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
       background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
@@ -65,25 +64,29 @@
   }
 
   /* The underline under the selected tab. UI SDK measures it in physical
-     coordinates (--active-tab-left, --active-tab-top), so this uses left and top. */
+     coordinates (--active-tab-left, --active-tab-top); the move is a translate,
+     so it runs on the compositor. Only the length (width or height) is a
+     layout change, on one absolutely positioned 2px line. */
   .k-tabs-indicator {
     position: absolute;
-    left: var(--active-tab-left);
+    left: 0;
     bottom: -1px;
     width: var(--active-tab-width);
     height: 2px;
+    translate: var(--active-tab-left) 0;
     border-radius: var(--kiln-radius-pill);
     background: var(--kiln-color-accent);
-    transition: left var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+    transition: translate var(--kiln-duration-snappy) var(--kiln-ease-snappy),
       width var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
   .k-tabs-indicator[data-orientation="vertical"] {
     left: -1px;
-    top: var(--active-tab-top);
+    top: 0;
     bottom: auto;
     width: 2px;
     height: var(--active-tab-height);
-    transition: top var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+    translate: 0 var(--active-tab-top);
+    transition: translate var(--kiln-duration-snappy) var(--kiln-ease-snappy),
       height var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
   .k-tabs-indicator:not([data-visible]) {
@@ -110,5 +113,14 @@
     outline: 2px solid var(--kiln-color-focus-ring);
     outline-offset: 4px;
     border-radius: var(--kiln-radius-chip);
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-tabs-tab { min-height: 44px; }
   }
 }

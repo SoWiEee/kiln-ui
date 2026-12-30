@@ -373,7 +373,7 @@
       "name": "kiln-bridge",
       "type": "registry:ui",
       "title": "Kiln theme for UI SDK components",
-      "description": "Gives UI SDK components Kiln has not wrapped Kiln's colors, radius, fonts and icons: UI SDK's web.css (rebuilt to skip Kiln parts) and a --ui-* to --kiln-* mapping.",
+      "description": "Kiln's colors, radius, fonts and icons for UI SDK parts Kiln draws only in part (refined components such as Calendar and Carousel) or not at all: UI SDK's web.css, rebuilt to skip Kiln parts and carrying its Apache-2.0 license, and a --ui-* to --kiln-* mapping.",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26"
       ],
@@ -387,10 +387,6 @@
         },
         {
           "path": "registry/kiln/kiln-bridge/bridge.css",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/kiln/kiln-bridge/LICENSE-ui-sdk.txt",
           "type": "registry:ui"
         }
       ]

@@ -80,7 +80,6 @@
     font-family: var(--kiln-font-serif);
     font-size: var(--kiln-text-subtitle);
     font-weight: 700;
-    letter-spacing: 0.04em;
     line-height: 1.4;
   }
   .k-drawer-description {

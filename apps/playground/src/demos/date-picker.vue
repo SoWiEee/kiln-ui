@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { Field, FieldLabel } from "@ui-sdk/vue/field"
-import { KDatePicker, KDatePickerContent, KDatePickerHint, KDatePickerInput, KDatePickerTrigger } from "@kiln/date-picker"
+import {
+  KDatePicker,
+  KDatePickerContent,
+  KDatePickerHint,
+  KDatePickerInput,
+  KDatePickerTrigger,
+} from "@kiln/date-picker"
 </script>
 
 <template>

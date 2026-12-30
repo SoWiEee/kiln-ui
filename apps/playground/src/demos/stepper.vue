@@ -23,7 +23,9 @@ const steps = [
   <KStepper aria-label="報名" default-value="account" data-testid="stepper">
     <KStepperList>
       <KStepperItem v-for="(s, i) in steps" :key="s.value" :value="s.value">
-        <KStepperTrigger><KStepperIndicator>{{ i + 1 }}</KStepperIndicator></KStepperTrigger>
+        <KStepperTrigger
+          ><KStepperIndicator>{{ i + 1 }}</KStepperIndicator></KStepperTrigger
+        >
         <KStepperTitle>{{ s.title }}</KStepperTitle>
         <KStepperSeparator v-if="i < steps.length - 1" />
       </KStepperItem>

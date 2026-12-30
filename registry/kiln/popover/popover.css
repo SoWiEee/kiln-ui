@@ -35,7 +35,6 @@
     font-family: var(--kiln-font-serif);
     font-size: var(--kiln-text-body);
     font-weight: 700;
-    letter-spacing: 0.04em;
   }
   .k-popover-description {
     margin: 0;

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "Pressed buttons and toggle groups; pressed takes the accent fill.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "toggle/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Toggle: UI SDK Toggle and ToggleGroup (aria-pressed buttons; a group is\n// one tab stop with arrow keys) with Kiln styles. See @ui-sdk/vue/docs/components/toggle.md.\n//\n// Unpressed looks like a ghost button. Pressed takes the accent fill with\n// on-accent ink, like every Kiln on state: the change must reach 3:1.\n// data-size=\"sm\" for a compact row.\nimport { Toggle, ToggleGroup, ToggleIcon } from \"@ui-sdk/vue/toggle\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/icon.css\"\nimport \"./toggle.css\"\n\nexport const KToggle = styled(Toggle, \"k-toggle\")\nexport const KToggleIcon = styled(ToggleIcon, \"k-toggle-icon\")\nexport const KToggleGroup = styled(ToggleGroup, \"k-toggle-group\")\n"
+    },
+    {
+      "path": "toggle/toggle.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-toggle {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: var(--kiln-space-xs);\n    min-width: 40px;\n    min-height: 40px;\n    margin: 0;\n    padding: 0 var(--kiln-space-sm);\n    border: 1px solid transparent;\n    border-radius: var(--kiln-radius-control);\n    background: transparent;\n    color: var(--kiln-color-fg);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    font-weight: 500;\n    line-height: 1;\n    cursor: pointer;\n    user-select: none;\n    transition:\n      background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      color var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      transform var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-toggle[data-size=\"sm\"] {\n    min-width: 32px;\n    min-height: 32px;\n    padding: 0 var(--kiln-space-xs);\n    font-size: var(--kiln-text-caption);\n  }\n  .k-toggle:hover:not([data-disabled], [data-pressed]) {\n    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);\n  }\n  .k-toggle:active:not([data-disabled]) {\n    transform: scale(0.97);\n  }\n  .k-toggle[data-pressed],\n  .k-toggle[data-mixed] {\n    background: var(--kiln-color-accent);\n    color: var(--kiln-color-on-accent);\n  }\n  .k-toggle:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-toggle[data-disabled] {\n    color: var(--kiln-color-disabled-fg);\n    cursor: not-allowed;\n  }\n  .k-toggle-icon {\n    display: inline-flex;\n    width: 1.125em;\n    height: 1.125em;\n  }\n  .k-toggle-icon[data-mirror]:dir(rtl) {\n    scale: -1 1;\n  }\n\n  .k-toggle-group {\n    display: inline-flex;\n    gap: var(--kiln-space-2xs);\n    padding: var(--kiln-space-2xs);\n    border: 1px solid var(--kiln-color-border);\n    /* Concentric: the group's corner is the toggle's plus the padding between. */\n    border-radius: calc(var(--kiln-radius-control) + var(--kiln-space-2xs));\n    background: var(--kiln-color-surface);\n  }\n  .k-toggle-group[data-orientation=\"vertical\"] {\n    flex-direction: column;\n  }\n}\n\n/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css\n   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons\n   in their pseudo-elements, so they grow instead. */\n@layer kiln.components {\n  @media (pointer: coarse) {\n    .k-toggle { min-width: 44px; min-height: 44px; }\n  }\n}\n"
+    }
+  ]
+}

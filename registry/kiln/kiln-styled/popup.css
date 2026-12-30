@@ -61,12 +61,20 @@
     padding: var(--kiln-space-xs) var(--kiln-space-sm) var(--kiln-space-2xs);
     font-size: var(--kiln-text-caption);
     font-weight: 700;
-    letter-spacing: 0.12em;
     color: var(--kiln-color-fg-muted);
   }
   .k-popup-separator {
     height: 1px;
     margin: var(--kiln-space-2xs) 0;
     background: var(--kiln-color-border);
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-popup-item { min-height: 44px; }
   }
 }

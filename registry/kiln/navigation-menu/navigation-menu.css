@@ -64,18 +64,20 @@
   }
   .k-nav-link[aria-current="page"] {
     color: var(--kiln-color-fg);
-    font-weight: 600;
+    font-weight: 500;
   }
-  /* Physical coordinates, as UI SDK measures them. */
+  /* Physical coordinates, as UI SDK measures them. The move is a translate;
+     only the width is a layout change, on this one absolute 2px line. */
   .k-nav-indicator {
     position: absolute;
-    left: var(--active-item-left);
-    top: calc(var(--active-item-top) + var(--active-item-height) - 2px);
+    left: 0;
+    top: 0;
+    translate: var(--active-item-left) calc(var(--active-item-top) + var(--active-item-height) - 2px);
     width: var(--active-item-width);
     height: 2px;
     border-radius: 1px;
     background: var(--kiln-color-accent);
-    transition-property: left, top, width, opacity;
+    transition-property: translate, width, opacity;
     transition-duration: var(--kiln-duration-snappy);
     transition-timing-function: var(--kiln-ease-snappy);
   }
@@ -155,5 +157,14 @@
     display: inline-flex;
     width: 1.125em;
     color: var(--kiln-color-fg-muted);
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    :is(.k-nav-trigger, .k-nav-link) { min-height: 44px; }
   }
 }

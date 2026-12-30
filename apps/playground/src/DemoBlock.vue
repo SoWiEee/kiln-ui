@@ -25,12 +25,12 @@ async function copy(what: "install" | "code") {
 </script>
 
 <template>
-  <section :id="entry.id" class="doc" :aria-labelledby="`${entry.id}-title`">
+  <section :id="entry.id" class="doc">
     <header class="doc-header">
       <span class="doc-number" aria-hidden="true">{{ number }}</span>
       <div class="doc-heading">
-        <h2 :id="`${entry.id}-title`" :lang="entry.lang">{{ entry.title }}</h2>
-        <p class="doc-description" :lang="entry.lang">{{ entry.description }}</p>
+        <h3 :lang="entry.lang">{{ entry.title }}</h3>
+        <p class="doc-description">{{ entry.description }}</p>
         <div v-if="entry.items.length > 1 || entry.refined" class="doc-meta">
           <KBadge v-for="name in entry.items.length > 1 ? entry.items : []" :key="name" data-variant="outline">{{ name }}</KBadge>
           <KBadge v-if="entry.refined" title="版面來自 UI SDK 的 web.css，Kiln 只調整細節">refined</KBadge>
@@ -82,11 +82,11 @@ async function copy(what: "install" | "code") {
   font-size: var(--kiln-text-subtitle);
   font-variant-numeric: tabular-nums;
 }
-.doc-heading h2 {
+.doc-heading h3 {
   margin: 0;
   font-family: var(--kiln-font-serif);
   font-size: var(--kiln-text-title);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
 }
 .doc-description {
@@ -106,9 +106,7 @@ async function copy(what: "install" | "code") {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--kiln-space-s);
-  min-height: 160px;
-  justify-content: center;
-  padding: var(--kiln-space-xl) var(--kiln-space-l);
+  padding: var(--kiln-space-l);
   border: 1px solid var(--kiln-color-border);
   border-radius: var(--kiln-radius-card-lg) var(--kiln-radius-card-lg) 0 0;
   background: var(--kiln-color-surface);

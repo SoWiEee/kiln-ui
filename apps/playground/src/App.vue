@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, type Component } from "vue"
 import KIcon from "@kiln/icon/KIcon.vue"
+import KButton from "@kiln/button/KButton.vue"
 import { KInput } from "@kiln/input"
 import "@kiln/kiln-styled/texture.css"
 import { KToast, KToastAction, KToastClose, KToastDescription, KToastRegion, KToastTitle } from "@kiln/toast"
@@ -18,6 +19,13 @@ const dark = ref(false)
 function setDark(value: boolean) {
   dark.value = value
   document.documentElement.dataset.theme = value ? "dark" : "light"
+}
+
+// Phones: the table of contents is folded until asked for, and folds again
+// after a link is followed. On wide screens it is always shown (CSS).
+const tocOpen = ref(false)
+function closeTocOnLink(event: MouseEvent) {
+  if ((event.target as Element).closest("a")) tocOpen.value = false
 }
 
 const query = ref("")
@@ -56,6 +64,17 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
           <KIcon :name="dark ? 'moon' : 'sun'" />
         </KToggle>
       </div>
+      <KButton
+        class="side-toggle"
+        variant="secondary"
+        :aria-expanded="tocOpen"
+        aria-controls="toc"
+        @click="tocOpen = !tocOpen"
+      >
+        元件目錄
+        <KIcon :name="tocOpen ? 'minus' : 'plus'" />
+      </KButton>
+      <div id="toc" class="side-body" :data-open="tocOpen || undefined" @click="closeTocOnLink">
       <KInput v-model="query" type="search" class="side-search" aria-label="篩選元件" placeholder="篩選元件" />
       <nav aria-label="元件目錄" class="side-nav">
         <div v-for="g in shown" :key="g.title" class="side-group">
@@ -68,13 +87,14 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
         </div>
         <p v-if="!shown.length" class="side-empty">沒有符合的元件</p>
       </nav>
+      </div>
     </aside>
 
     <main id="content" class="main" tabindex="-1">
       <header class="intro">
         <h1>Kiln UI</h1>
         <p class="lead">
-          UI SDK 的行為與無障礙，配上 Kiln 窯色的紙、墨與彈簧動態。用 shadcn-vue 把原始碼複製進你的 Vue 專案，之後隨你改。
+          UI SDK 的行為與無障礙，配上 Kiln 窯色的紙、墨與彈簧動態。用 <span class="nowrap">shadcn-vue</span> 把原始碼複製進你的 Vue 專案，之後隨你改。
         </p>
         <dl class="facts">
           <div><dt>registry 項目</dt><dd>{{ itemCount }}</dd></div>
@@ -86,7 +106,7 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
       </header>
 
       <template v-for="g in groups" :key="g.title">
-        <p class="group-title">{{ g.title }}</p>
+        <h2 class="group-title">{{ g.title }}</h2>
         <DemoBlock
           v-for="e in g.entries"
           :key="e.id"
@@ -169,7 +189,7 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
   padding-inline: var(--kiln-space-xs);
   color: var(--kiln-color-fg-muted);
   font-size: var(--kiln-text-caption);
-  font-weight: 600;
+  font-weight: 500;
 }
 .side-nav ul {
   display: flex;
@@ -194,7 +214,7 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
 }
 .side-nav a[aria-current] {
   background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: inset 2px 0 0 var(--kiln-color-accent);
 }
 .side-nav a:focus-visible {
@@ -270,7 +290,7 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
   color: var(--kiln-color-fg);
   font-family: var(--kiln-font-serif);
   font-size: var(--kiln-text-subtitle);
-  font-weight: 600;
+  font-weight: 500;
 }
 .group-title + .doc {
   border-top: 0;
@@ -310,12 +330,31 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
 .group-label {
   margin: 0;
   font-size: var(--kiln-text-caption);
-  font-weight: 600;
+  font-weight: 500;
 }
 
+.side-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiln-space-s);
+}
+.side-toggle {
+  display: none;
+}
+.nowrap {
+  white-space: nowrap;
+}
 @media (max-width: 860px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .side-toggle {
+    display: inline-flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .side-body:not([data-open]) {
+    display: none;
   }
   .side {
     position: static;

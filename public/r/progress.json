@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "Progress",
+  "description": "Task progress as an accent bar; a still striped track while unknown.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "progress/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Progress: UI SDK Progress (a progressbar named by its label, with an\n// indeterminate state) with Kiln styles. See @ui-sdk/vue/docs/components/progress.md.\n//\n// The fill is the accent. Indeterminate shows a still, striped track instead of a\n// looping sweep: motion that loops says \"live\", and an unknown wait is not news.\nimport { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from \"@ui-sdk/vue/progress\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/bar.css\"\nimport \"./progress.css\"\n\nexport const KProgress = styled(Progress, \"k-bar k-progress\")\nexport const KProgressLabel = styled(ProgressLabel, \"k-bar-label\")\nexport const KProgressValue = styled(ProgressValue, \"k-bar-value\")\nexport const KProgressTrack = styled(ProgressTrack, \"k-bar-track\")\nexport const KProgressIndicator = styled(ProgressIndicator, \"k-bar-indicator\")\n"
+    },
+    {
+      "path": "progress/progress.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-progress .k-bar-track[data-indeterminate] {\n    background: repeating-linear-gradient(\n      -45deg,\n      var(--kiln-color-surface-muted) 0 6px,\n      var(--kiln-color-border) 6px 12px\n    );\n  }\n  .k-progress .k-bar-indicator[data-indeterminate] {\n    display: none;\n  }\n}\n"
+    }
+  ]
+}

@@ -53,7 +53,7 @@
     color: var(--kiln-color-fg-muted);
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-caption);
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
       border-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
@@ -111,5 +111,14 @@
   }
   .k-stepper-panel {
     line-height: 1.8;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-stepper-trigger { min-width: 44px; min-height: 44px; }
   }
 }

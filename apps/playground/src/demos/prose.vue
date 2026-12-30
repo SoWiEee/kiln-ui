@@ -38,10 +38,21 @@ import { KKicker, KLead, KProse } from "@kiln/prose"
     <pre tabindex="0"><code>const tired = moments.filter((m) =&gt; m.energy &lt; 3)</code></pre>
     <div class="k-prose-scroll" tabindex="0" role="region" aria-label="每週紀錄">
       <table data-testid="prose-table">
-        <thead><tr><th scope="col">週次</th><th scope="col">完成次數</th></tr></thead>
+        <thead>
+          <tr>
+            <th scope="col">週次</th>
+            <th scope="col">完成次數</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><th scope="row">第一週</th><td>11</td></tr>
-          <tr><th scope="row">第二週</th><td>88</td></tr>
+          <tr>
+            <th scope="row">第一週</th>
+            <td>11</td>
+          </tr>
+          <tr>
+            <th scope="row">第二週</th>
+            <td>88</td>
+          </tr>
         </tbody>
       </table>
     </div>

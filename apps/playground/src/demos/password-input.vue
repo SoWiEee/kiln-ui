@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { Field, FieldLabel } from "@ui-sdk/vue/field"
-import { KPasswordInput, KPasswordInputCapsLock, KPasswordInputControl, KPasswordInputToggle } from "@kiln/password-input"
+import {
+  KPasswordInput,
+  KPasswordInputCapsLock,
+  KPasswordInputControl,
+  KPasswordInputToggle,
+} from "@kiln/password-input"
 </script>
 
 <template>

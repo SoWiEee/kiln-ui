@@ -1,0 +1,23 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "time-input",
+  "type": "registry:ui",
+  "title": "Time Input",
+  "description": "A typed time, drawn like Date Input.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/date-input.json"
+  ],
+  "files": [
+    {
+      "path": "time-input/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Time Input: UI SDK TimeInput (hour, minute and AM/PM segments in the\n// locale's order) with Kiln styles, drawn like KDateInput. See\n// @ui-sdk/vue/docs/components/time-input.md.\nimport { TimeInput, TimeInputSegment } from \"@ui-sdk/vue/time-input\"\nimport { segmented } from \"../date-input/segmented\"\nimport \"../kiln-styled/box.css\"\nimport \"../date-input/date-input.css\"\n\nexport const KTimeInputSegment = segmented.part(TimeInputSegment)\nexport const KTimeInput = segmented.root(TimeInput, KTimeInputSegment, \"k-time-input\")\n"
+    }
+  ]
+}

@@ -32,25 +32,25 @@ function onSubmit(e: Event) {
 </script>
 
 <template>
-<form class="stack form" data-testid="combobox-form" @submit.prevent="onSubmit">
-  <KCombobox name="city" :item-to-label="label">
-    <KComboboxLabel>城市</KComboboxLabel>
-    <KComboboxControl>
-      <KComboboxInput placeholder="輸入城市名稱" data-testid="combobox-input" />
-      <KComboboxClear aria-label="清除城市" data-testid="combobox-clear" />
-      <KComboboxTrigger aria-label="顯示城市" data-testid="combobox-trigger" />
-    </KComboboxControl>
-    <KComboboxContent data-testid="combobox-list">
-      <KComboboxList>
-        <KComboboxItem v-for="c in cities" :key="c.value" :value="c.value" :disabled="c.disabled">
-          <KComboboxItemText>{{ c.label }}</KComboboxItemText>
-          <KComboboxItemIndicator />
-        </KComboboxItem>
-      </KComboboxList>
-      <KComboboxEmpty>找不到符合的城市</KComboboxEmpty>
-    </KComboboxContent>
-  </KCombobox>
-  <KButton type="submit" variant="secondary">送出城市</KButton>
-</form>
-<p data-testid="combobox-submitted">送出的城市：{{ submitted }}</p>
+  <form class="stack form" data-testid="combobox-form" @submit.prevent="onSubmit">
+    <KCombobox name="city" :item-to-label="label">
+      <KComboboxLabel>城市</KComboboxLabel>
+      <KComboboxControl>
+        <KComboboxInput placeholder="輸入城市名稱" data-testid="combobox-input" />
+        <KComboboxClear aria-label="清除城市" data-testid="combobox-clear" />
+        <KComboboxTrigger aria-label="顯示城市" data-testid="combobox-trigger" />
+      </KComboboxControl>
+      <KComboboxContent data-testid="combobox-list">
+        <KComboboxList>
+          <KComboboxItem v-for="c in cities" :key="c.value" :value="c.value" :disabled="c.disabled">
+            <KComboboxItemText>{{ c.label }}</KComboboxItemText>
+            <KComboboxItemIndicator />
+          </KComboboxItem>
+        </KComboboxList>
+        <KComboboxEmpty>找不到符合的城市</KComboboxEmpty>
+      </KComboboxContent>
+    </KCombobox>
+    <KButton type="submit" variant="secondary">送出城市</KButton>
+  </form>
+  <p data-testid="combobox-submitted">送出的城市：{{ submitted }}</p>
 </template>

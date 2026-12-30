@@ -8,8 +8,7 @@
   }
   .k-field-label {
     font-size: var(--kiln-text-caption);
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 500;
     color: var(--kiln-color-fg);
   }
   .k-field-description {
@@ -20,7 +19,7 @@
   .k-field-error {
     margin: 0;
     font-size: var(--kiln-text-caption);
-    font-weight: 600;
+    font-weight: 500;
     color: var(--kiln-color-danger-text);
   }
   .k-field-error::before {

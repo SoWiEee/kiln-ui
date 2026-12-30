@@ -12,7 +12,6 @@
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-caption);
     line-height: 1.5;
-    letter-spacing: 0.02em;
     transform-origin: var(--transform-origin);
     transition:
       opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),

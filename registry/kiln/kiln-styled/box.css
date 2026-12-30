@@ -47,7 +47,6 @@
     background: transparent;
     color: inherit;
     font: inherit;
-    letter-spacing: 0.02em;
     outline: none;
   }
   .k-box-input::placeholder {
@@ -102,5 +101,16 @@
       background-color: ButtonText;
       forced-color-adjust: none;
     }
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-box { min-height: 44px; }
+    .k-box-input { height: 42px; }
+    .k-icon-button { width: 44px; height: 44px; }
   }
 }

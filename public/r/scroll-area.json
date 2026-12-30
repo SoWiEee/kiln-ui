@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "description": "Thin ink scrollbars and edge fades over native scrolling.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "scroll-area/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Scroll Area: UI SDK ScrollArea (native scrolling with styled\n// scrollbars, edge indicators and follow-to-end) with Kiln styles. See\n// @ui-sdk/vue/docs/components/scroll-area.md.\n//\n// Thin ink scrollbars that thicken on hover, and soft fades at the edges that\n// still have content, so the cut-off is visible without a scrollbar. A\n// viewport with nothing focusable inside takes Tab itself; give it a role and an\n// aria-label.\nimport {\n  ScrollArea,\n  ScrollAreaContent,\n  ScrollAreaCorner,\n  ScrollAreaScrollbar,\n  ScrollAreaScrollToEnd,\n  ScrollAreaThumb,\n  ScrollAreaViewport,\n} from \"@ui-sdk/vue/scroll-area\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/box.css\"\nimport \"./scroll-area.css\"\n\nexport const KScrollArea = styled(ScrollArea, \"k-scroll-area\")\nexport const KScrollAreaViewport = styled(ScrollAreaViewport, \"k-scroll-area-viewport\")\nexport const KScrollAreaContent = styled(ScrollAreaContent, \"k-scroll-area-content\")\nexport const KScrollAreaScrollbar = styled(ScrollAreaScrollbar, \"k-scroll-area-scrollbar\")\nexport const KScrollAreaThumb = styled(ScrollAreaThumb, \"k-scroll-area-thumb\")\nexport const KScrollAreaCorner = styled(ScrollAreaCorner, \"k-scroll-area-corner\")\n/** Draws Kiln's down arrow. Give it an aria-label, like 捲到最新. */\nexport const KScrollAreaScrollToEnd = styled(ScrollAreaScrollToEnd, \"k-icon-button k-scroll-area-to-end\")\n"
+    },
+    {
+      "path": "scroll-area/scroll-area.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-scroll-area {\n    /* UI SDK registers the overflow variables as not inherited, so read them\n       here, on the root, and hand the pseudo-elements plain variables. */\n    --k-fade-top: min(24px, var(--scroll-area-overflow-y-start, 0px));\n    --k-fade-bottom: min(24px, var(--scroll-area-overflow-y-end, 0px));\n    position: relative;\n    overflow: hidden;\n  }\n  .k-scroll-area-viewport {\n    width: 100%;\n    height: 100%;\n    border-radius: inherit;\n  }\n  .k-scroll-area-viewport:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: -2px;\n  }\n  /* Edge fades: grow with how much content is past each edge, up to 24px. */\n  .k-scroll-area::before,\n  .k-scroll-area::after {\n    content: \"\";\n    position: absolute;\n    inset-inline: 0;\n    z-index: 1;\n    pointer-events: none;\n  }\n  .k-scroll-area::before {\n    top: 0;\n    height: var(--k-fade-top);\n    background: linear-gradient(var(--k-scroll-area-bg, var(--kiln-color-bg)), transparent);\n  }\n  .k-scroll-area::after {\n    bottom: 0;\n    height: var(--k-fade-bottom);\n    background: linear-gradient(transparent, var(--k-scroll-area-bg, var(--kiln-color-bg)));\n  }\n  .k-scroll-area-scrollbar {\n    z-index: 2;\n    display: flex;\n    padding: 2px;\n    opacity: 0;\n    transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle);\n    touch-action: none;\n    user-select: none;\n  }\n  .k-scroll-area-scrollbar[data-visible] {\n    opacity: 1;\n  }\n  .k-scroll-area-scrollbar[data-orientation=\"vertical\"] {\n    width: 10px;\n  }\n  .k-scroll-area-scrollbar[data-orientation=\"horizontal\"] {\n    height: 10px;\n  }\n  .k-scroll-area-thumb {\n    flex: 1;\n    border-radius: 4px;\n    background: color-mix(in srgb, var(--kiln-color-fg) 28%, transparent);\n    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-scroll-area-scrollbar:hover .k-scroll-area-thumb,\n  .k-scroll-area-thumb[data-dragging] {\n    background: color-mix(in srgb, var(--kiln-color-fg) 48%, transparent);\n  }\n  .k-scroll-area-to-end {\n    --k-icon: var(--kiln-icon-chevron-down);\n    position: absolute;\n    inset-block-end: var(--kiln-space-s);\n    inset-inline-end: var(--kiln-space-s);\n    z-index: 3;\n    border: 1px solid var(--kiln-color-border-strong);\n    border-radius: 50%;\n    background: var(--kiln-color-surface);\n    box-shadow: var(--kiln-shadow-popup);\n    transition: opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-scroll-area-to-end:not([data-visible]) {\n    opacity: 0;\n    pointer-events: none;\n  }\n}\n"
+    }
+  ]
+}

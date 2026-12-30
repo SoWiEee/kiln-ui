@@ -45,3 +45,28 @@ export async function checkPattern(locator: Locator, pattern: string) {
   }, pattern)
   expect(error).toBeNull()
 }
+
+/** Gives an element keyboard focus (script focus doesn't match :focus-visible everywhere): step off it and Tab back. */
+export async function keyboardFocus(locator: Locator) {
+  await locator.focus()
+  await locator.page().keyboard.press("Shift+Tab")
+  await locator.page().keyboard.press("Tab")
+  await expect(locator).toBeFocused()
+}
+
+/** A computed style of an element or one of its pseudo-elements. */
+export function css(locator: Locator, prop: string, pseudo?: string) {
+  return locator.evaluate((el, [p, ps]) => getComputedStyle(el, ps || null).getPropertyValue(p as string), [prop, pseudo])
+}
+
+/** The resolved color of a Kiln token, as getComputedStyle writes colors. */
+export function tokenColor(page: Page, token: string) {
+  return page.evaluate((t) => {
+    const probe = document.createElement("div")
+    probe.style.color = `var(${t})`
+    document.body.append(probe)
+    const c = getComputedStyle(probe).color
+    probe.remove()
+    return c
+  }, token)
+}

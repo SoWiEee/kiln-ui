@@ -27,7 +27,7 @@
   :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-heading"] {
     font-family: var(--kiln-font-serif);
     font-size: var(--kiln-text-subtitle);
-    font-weight: 600;
+    font-weight: 500;
   }
   :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-weekday"] {
     color: var(--kiln-color-fg-muted);

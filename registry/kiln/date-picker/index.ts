@@ -15,6 +15,8 @@ import {
   DatePickerPreset,
   DatePickerTrigger,
 } from "@ui-sdk/vue/date-picker"
+import { defineComponent, h, mergeProps } from "vue"
+import { kilnMonth } from "../calendar"
 import { refined } from "../kiln-styled/styled"
 import "../kiln-styled/control.css"
 import "../kiln-styled/box.css"
@@ -35,6 +37,22 @@ export const KDatePickerInput = refined(DatePickerInput, "k-control k-date-picke
 export const KDatePickerTrigger = refined(DatePickerTrigger, "k-icon-button k-date-picker-trigger")
 export const KDatePickerClear = refined(DatePickerClear, "k-icon-button k-date-picker-clear")
 export const KDatePickerHint = refined(DatePickerHint, "k-date-picker-hint")
-/** Kiln default: 4px under the field. */
-export const KDatePickerContent = refined(DatePickerContent, "k-date-picker-content", { sideOffset: 4 })
+const DatePickerSurface = refined(DatePickerContent, "k-date-picker-content", { sideOffset: 4 })
+/**
+ * Kiln defaults: 4px under the field, and without a slot the same month view
+ * as KCalendar (Chinese step labels, days as bare numbers). Calendar parts work
+ * inside it: pass your own slot to change the layout.
+ */
+export const KDatePickerContent = defineComponent({
+  name: "KilnDatePickerContent",
+  inheritAttrs: false,
+  props: {
+    previousLabel: { type: String, default: "上個月" },
+    nextLabel: { type: String, default: "下個月" },
+  },
+  setup(props, { attrs, slots }) {
+    const month = () => kilnMonth({ previous: props.previousLabel, next: props.nextLabel })()
+    return () => h(DatePickerSurface, mergeProps(attrs), { default: slots.default ?? month })
+  },
+})
 export const KDatePickerPreset = refined(DatePickerPreset, "k-button", { "data-variant": "ghost", "data-size": "sm" })

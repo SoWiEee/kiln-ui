@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { KScrollArea, KScrollAreaContent, KScrollAreaScrollbar, KScrollAreaThumb, KScrollAreaViewport } from "@kiln/scroll-area"
+import {
+  KScrollArea,
+  KScrollAreaContent,
+  KScrollAreaScrollbar,
+  KScrollAreaThumb,
+  KScrollAreaViewport,
+} from "@kiln/scroll-area"
 
 const notes = Array.from({ length: 14 }, (_, i) => `第 ${i + 1} 則筆記：今天練習了二十分鐘。`)
 </script>

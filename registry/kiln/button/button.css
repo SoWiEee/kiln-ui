@@ -19,14 +19,13 @@
     color: var(--k-button-fg);
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-body);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: 500;
     line-height: 1;
     cursor: pointer;
     user-select: none;
     transition:
       transform var(--kiln-duration-snappy) var(--kiln-ease-snappy),
-      background-color 150ms ease-out;
+      background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
 
   .k-button[data-size="sm"] {
@@ -78,5 +77,14 @@
     --k-button-fg: var(--kiln-color-disabled-fg);
     --k-button-border: transparent;
     cursor: not-allowed;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-button { min-height: 44px; }
   }
 }

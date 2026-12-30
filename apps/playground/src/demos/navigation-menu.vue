@@ -35,8 +35,12 @@ import {
         <KNavigationMenuTrigger data-testid="nav-writing">文章</KNavigationMenuTrigger>
         <KNavigationMenuContent>
           <ul>
-            <li><KNavigationMenuLink href="#navigation-menu"><span>最新文章</span></KNavigationMenuLink></li>
-            <li><KNavigationMenuLink href="#navigation-menu"><span>依主題瀏覽</span></KNavigationMenuLink></li>
+            <li>
+              <KNavigationMenuLink href="#navigation-menu"><span>最新文章</span></KNavigationMenuLink>
+            </li>
+            <li>
+              <KNavigationMenuLink href="#navigation-menu"><span>依主題瀏覽</span></KNavigationMenuLink>
+            </li>
           </ul>
         </KNavigationMenuContent>
       </KNavigationMenuItem>
