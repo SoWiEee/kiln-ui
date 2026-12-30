@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { checkPattern, css, expectNoAxeViolations, keyboardFocus, setTheme, settle } from "./helpers"
+import { checkPattern, css, expectNoAxeViolations, keyboardFocus, setTheme, settle, focusInside } from "./helpers"
 
 test.beforeEach(async ({ page }) => page.goto("/"))
 
@@ -45,6 +45,7 @@ test("keyboard focus shows the Kiln focus ring", async ({ page }) => {
 test("meets the UI SDK menubar pattern, and the open menu the menu pattern", async ({ page }) => {
   await checkPattern(bar(page), "menubar")
   await top(page, "檔案").click()
+  await focusInside(page.getByRole("menu"))
   await checkPattern(page.getByRole("menu"), "menu")
 })
 

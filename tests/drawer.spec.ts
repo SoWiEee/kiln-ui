@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { checkPattern, expectNoAxeViolations, setTheme, settle } from "./helpers"
+import { checkPattern, expectNoAxeViolations, setTheme, settle, focusInside } from "./helpers"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
@@ -95,6 +95,7 @@ test("KDrawer hands Kiln's gentle spring to UI SDK", async ({ page }) => {
 test("meets the UI SDK dialog pattern", async ({ page }) => {
   await trigger(page).click()
   await rest(page, page.getByTestId("drawer"))
+  await focusInside(drawer(page))
   await checkPattern(drawer(page), "dialog")
 })
 

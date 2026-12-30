@@ -70,3 +70,12 @@ export function tokenColor(page: Page, token: string) {
     return c
   }, token)
 }
+
+/**
+ * Waits until focus is inside a popup that just opened. Opening moves focus a
+ * frame or two later, and checkPattern takes one snapshot; with reduced motion
+ * settle() returns at once, so it can't be the wait.
+ */
+export async function focusInside(locator: Locator) {
+  await expect.poll(() => locator.evaluate((el) => el.contains(document.activeElement))).toBe(true)
+}

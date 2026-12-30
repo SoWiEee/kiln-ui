@@ -96,6 +96,7 @@ Test-writing traps already hit here:
 - `locator.focus()` is script focus and doesn't match `:focus-visible` everywhere. For keyboard focus, use `keyboardFocus()` from `tests/helpers.ts` (focus, Shift+Tab, Tab). The first Tab on the page lands on the skip link.
 - Measure colors after `settle()`: a hover or state transition still running gives an in-between color.
 - `checkPattern(..., "dialog")` assumes a modal dialog. Don't use it on non-modal popups (Popover, Date Picker); test Escape and focus return directly.
+- After opening a menu or dialog, call `focusInside()` before `checkPattern`: focus moves in a frame or two later, `settle()` returns at once under reduced motion, and CI is slower than local.
 - Playwright turns on file chooser interception asynchronously; call `page.waitForEvent("filechooser")` before loading the page.
 - Before pushing, run new specs with `--repeat-each=3` to catch timing races; CI is slower than local.
 

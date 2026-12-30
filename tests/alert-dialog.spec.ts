@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { checkPattern, expectNoAxeViolations, setTheme, settle } from "./helpers"
+import { checkPattern, expectNoAxeViolations, setTheme, settle, focusInside } from "./helpers"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
@@ -59,6 +59,7 @@ test("it is centered, like Dialog", async ({ page }) => {
 test("meets the UI SDK alertdialog pattern", async ({ page }) => {
   await trigger(page).click()
   await settle(page)
+  await focusInside(alert(page))
   await checkPattern(alert(page), "alertdialog")
 })
 

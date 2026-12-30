@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { checkPattern, expectNoAxeViolations, setTheme, settle } from "./helpers"
+import { checkPattern, expectNoAxeViolations, setTheme, settle, focusInside } from "./helpers"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
@@ -71,6 +71,7 @@ test("the danger action runs and closes the dialog", async ({ page }) => {
 test("meets the UI SDK dialog pattern", async ({ page }) => {
   await trigger(page).click()
   await settle(page)
+  await focusInside(dialog(page))
   await checkPattern(dialog(page), "dialog")
 })
 

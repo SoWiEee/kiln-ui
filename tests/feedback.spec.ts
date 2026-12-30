@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test"
-import { checkPattern, expectNoAxeViolations, setTheme, settle } from "./helpers"
+import { checkPattern, expectNoAxeViolations, setTheme, settle, focusInside } from "./helpers"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
@@ -134,6 +134,7 @@ test.describe("Menu", () => {
   test("meets the UI SDK menu pattern", async ({ page }) => {
     await trigger(page).click()
     await settle(page)
+    await focusInside(menu(page))
     await checkPattern(menu(page), "menu")
   })
 
