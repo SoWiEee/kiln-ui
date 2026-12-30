@@ -19,7 +19,10 @@
       "disabled-bg": "paper-tint",
       "disabled-fg": "paper-muted",
       "danger-text": "#ad352b",
-      "overlay": "rgb(58 34 27 / 0.45)"
+      "overlay": "rgb(58 34 27 / 0.45)",
+      "on-accent": "warm-paper",
+      "inverse-bg": "paper-ink",
+      "inverse-fg": "paper-ground"
     },
     "dark": {
       "bg": "ember-ground",
@@ -39,7 +42,10 @@
       "disabled-bg": "ember-raised",
       "disabled-fg": "ember-muted",
       "danger-text": "#f28b82",
-      "overlay": "rgb(0 0 0 / 0.6)"
+      "overlay": "rgb(0 0 0 / 0.6)",
+      "on-accent": "ember-on-accent",
+      "inverse-bg": "ember-text",
+      "inverse-fg": "ember-ground"
     }
   },
   "additions": {
@@ -143,6 +149,24 @@
       "bg": "surface",
       "min": 3,
       "why": "control border on a card"
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "min": 4.5,
+      "why": "checkbox check mark and switch thumb on the checked fill"
+    },
+    {
+      "fg": "on-accent",
+      "bg": "border-strong",
+      "min": 3,
+      "why": "switch thumb on the unchecked track"
+    },
+    {
+      "fg": "inverse-fg",
+      "bg": "inverse-bg",
+      "min": 4.5,
+      "why": "tooltip text"
     }
   ],
   "radius": {

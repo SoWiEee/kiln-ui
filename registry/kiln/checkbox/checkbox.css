@@ -1,0 +1,63 @@
+@layer kiln.components {
+  .k-checkbox {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-chip);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-on-accent);
+    cursor: inherit;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+  /* Checked uses accent, not the brand tangerine: tangerine is under 3:1 on the page. */
+  .k-checkbox:is([data-checked], [data-indeterminate]) {
+    border-color: var(--kiln-color-accent);
+    background: var(--kiln-color-accent);
+  }
+  .k-checkbox:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-checkbox[aria-invalid="true"] {
+    border-color: var(--kiln-color-danger-text);
+  }
+  .k-checkbox[data-disabled] {
+    border-color: var(--kiln-color-disabled-fg);
+    background: var(--kiln-color-disabled-bg);
+    color: var(--kiln-color-disabled-fg);
+  }
+
+  .k-checkbox-indicator {
+    display: block;
+    width: 5px;
+    height: 10px;
+    margin-top: -2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+    transition: scale var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-checkbox-indicator[data-indeterminate] {
+    width: 10px;
+    height: 0;
+    margin-top: 0;
+    border-right: 0;
+    rotate: 0deg;
+  }
+  .k-checkbox-indicator:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  .k-choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiln-space-xs);
+  }
+}

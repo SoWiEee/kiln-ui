@@ -11,4 +11,14 @@ export default defineConfig({
     },
   },
   server: { fs: { allow: ["../.."] } },
+  // Pre-bundle every UI SDK entry the registry uses, so the dev server never
+  // re-optimizes and reloads the page mid-test ("504 Outdated Optimize Dep").
+  optimizeDeps: {
+    include: [
+      "@ui-sdk/core/testing",
+      ...["button", "checkbox", "dialog", "field", "input", "menu", "radio", "select", "switch", "textarea", "toast", "tooltip"].map(
+        (name) => `@ui-sdk/vue/${name}`,
+      ),
+    ],
+  },
 })

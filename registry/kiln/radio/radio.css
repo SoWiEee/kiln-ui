@@ -1,0 +1,49 @@
+@layer kiln.components {
+  .k-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiln-space-xs);
+  }
+  .k-radio {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-pill);
+    background: var(--kiln-color-surface);
+    cursor: inherit;
+    transition: border-color 120ms ease-out;
+  }
+  .k-radio[data-checked] {
+    border-color: var(--kiln-color-accent);
+  }
+  .k-radio:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-radio[aria-invalid="true"] {
+    border-color: var(--kiln-color-danger-text);
+  }
+  .k-radio[data-disabled] {
+    border-color: var(--kiln-color-disabled-fg);
+    background: var(--kiln-color-disabled-bg);
+  }
+  .k-radio-indicator {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--kiln-radius-pill);
+    background: var(--kiln-color-accent);
+    transition: scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-radio-indicator:is([data-starting-style], [data-ending-style]) {
+    scale: 0;
+  }
+  .k-radio-indicator[data-disabled] {
+    background: var(--kiln-color-disabled-fg);
+  }
+}

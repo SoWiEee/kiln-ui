@@ -1,0 +1,110 @@
+/* Stack layout follows the UI SDK toast styling guide; motion uses the gentle spring. */
+@layer kiln.components {
+  .k-toast-region {
+    --k-toast-gap: 12px;
+    position: fixed;
+    inset-inline-end: var(--kiln-space-m);
+    bottom: var(--kiln-space-m);
+    width: min(360px, calc(100vw - 2 * var(--kiln-space-m)));
+    height: var(--toast-front-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .k-toast-region[data-side="top"] {
+    top: var(--kiln-space-m);
+    bottom: auto;
+  }
+  .k-toast-region[data-expanded] {
+    height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * var(--k-toast-gap));
+  }
+
+  .k-toast {
+    --y: calc(var(--toast-index) * -10px);
+    box-sizing: border-box;
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: calc(100 - var(--toast-index));
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--kiln-space-2xs) var(--kiln-space-s);
+    height: var(--toast-height);
+    overflow: hidden;
+    padding: var(--kiln-space-s);
+    border: 1px solid var(--kiln-color-border);
+    border-inline-start: 4px solid var(--kiln-color-accent);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    box-shadow: var(--kiln-shadow-popup);
+    font-family: var(--kiln-font-sans);
+    user-select: none;
+    translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
+    scale: calc(1 - var(--toast-index) * 0.05);
+    transition-property: translate, scale, opacity, height;
+    transition-duration: var(--kiln-duration-gentle);
+    transition-timing-function: var(--kiln-ease-gentle);
+  }
+  .k-toast[data-type="error"] {
+    border-inline-start-color: var(--kiln-color-danger-text);
+  }
+  .k-toast:not([data-front], [data-expanded]) {
+    height: var(--toast-front-height);
+  }
+  .k-toast[data-expanded] {
+    --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * var(--k-toast-gap)));
+    scale: 1;
+  }
+  .k-toast[data-starting-style] {
+    transition: none;
+  }
+  .k-toast[data-starting-style][data-front] {
+    --y: 120%;
+  }
+  .k-toast:is([data-starting-style]:not([data-front]), [data-ending-style]) {
+    opacity: 0;
+  }
+  .k-toast[data-swiping] {
+    transition: none;
+  }
+  .k-toast:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .k-toast-title {
+    grid-column: 1;
+    margin: 0;
+    font-size: var(--kiln-text-body);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .k-toast[data-type="error"] .k-toast-title {
+    color: var(--kiln-color-danger-text);
+  }
+  .k-toast[data-type="error"] .k-toast-title::before {
+    content: "! ";
+  }
+  .k-toast-description {
+    grid-column: 1;
+    margin: 0;
+    font-size: var(--kiln-text-caption);
+    color: var(--kiln-color-fg-muted);
+    line-height: 1.5;
+  }
+  .k-toast-action,
+  .k-toast-close {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .k-toast-action + .k-toast-close {
+    grid-column: 3;
+  }
+  .k-toast:has(.k-toast-action):has(.k-toast-close) {
+    grid-template-columns: 1fr auto auto;
+  }
+}

@@ -3,7 +3,7 @@
   "name": "kiln-styled",
   "type": "registry:ui",
   "title": "Kiln helpers",
-  "description": "styled(): adds a Kiln class and default props to a UI SDK part, passing everything else through.",
+  "description": "Shared helpers: styled() wraps a UI SDK part with a Kiln class and default props; popup.css, choice.css and control.css hold styles shared by several components.",
   "dependencies": [
     "vue"
   ],
@@ -12,6 +12,21 @@
       "path": "kiln-styled/styled.ts",
       "type": "registry:ui",
       "content": "// Gives a UI SDK part (or a plain element) the Kiln class and default props,\n// and passes every prop, event, attribute and slot through unchanged. Props the\n// caller passes win over the defaults. Behavior stays UI SDK's.\n// An empty className adds no class (for parts that render no element).\nimport { type Component, defineComponent, h, mergeProps } from \"vue\"\n\nexport function styled<T extends Component | string>(\n  component: T,\n  className: string,\n  defaults: Record<string, unknown> = {},\n): T extends string ? Component : T {\n  const name = typeof component === \"string\" ? component : (component as { name?: string }).name\n  return defineComponent({\n    name: `Kiln${name ?? \"Part\"}`,\n    inheritAttrs: false,\n    setup(_, { attrs, slots }) {\n      return () => h(component as Component, mergeProps(defaults, attrs, className ? { class: className } : {}), slots)\n    },\n  }) as never\n}\n"
+    },
+    {
+      "path": "kiln-styled/popup.css",
+      "type": "registry:ui",
+      "content": "/* Shared look for popup lists (Select, Menu): the panel, its items, groups\n   and separators. Components add their own class next to these. */\n@layer kiln.components {\n  .k-popup {\n    box-sizing: border-box;\n    min-width: max(var(--anchor-width, 0px), 180px);\n    max-height: min(320px, var(--available-height, 320px));\n    overflow: auto;\n    margin: 0;\n    padding: var(--kiln-space-2xs);\n    border: 1px solid var(--kiln-color-border);\n    border-radius: var(--kiln-radius-control);\n    background: var(--kiln-color-surface);\n    color: var(--kiln-color-fg);\n    box-shadow: var(--kiln-shadow-popup);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    transform-origin: var(--transform-origin);\n    transition:\n      opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-popup:is([data-starting-style], [data-ending-style]) {\n    opacity: 0;\n    scale: 0.96;\n  }\n\n  .k-popup-item {\n    display: flex;\n    align-items: center;\n    gap: var(--kiln-space-xs);\n    padding: var(--kiln-space-xs) var(--kiln-space-sm);\n    border-radius: calc(var(--kiln-radius-control) - var(--kiln-space-2xs));\n    cursor: default;\n    user-select: none;\n    outline: none;\n  }\n  .k-popup-item[data-highlighted] {\n    background: var(--kiln-color-surface-muted);\n  }\n  .k-popup[data-modality=\"keyboard\"] .k-popup-item[data-highlighted] {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: -2px;\n  }\n  .k-popup-item[data-disabled] {\n    color: var(--kiln-color-disabled-fg);\n  }\n  .k-popup-item[data-variant=\"danger\"] {\n    color: var(--kiln-color-danger-text);\n  }\n  .k-popup-indicator {\n    display: inline-flex;\n    width: 1em;\n    margin-inline-start: auto;\n    color: var(--kiln-color-accent);\n  }\n\n  .k-popup-group-label {\n    padding: var(--kiln-space-xs) var(--kiln-space-sm) var(--kiln-space-2xs);\n    font-size: var(--kiln-text-caption);\n    font-weight: 700;\n    letter-spacing: 0.12em;\n    color: var(--kiln-color-fg-muted);\n  }\n  .k-popup-separator {\n    height: 1px;\n    margin: var(--kiln-space-2xs) 0;\n    background: var(--kiln-color-border);\n  }\n}\n"
+    },
+    {
+      "path": "kiln-styled/choice.css",
+      "type": "registry:ui",
+      "content": "/* Shared label layout for Checkbox, Radio and Switch: the control and its text\n   side by side, the whole label pressable. */\n@layer kiln.components {\n  .k-choice {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--kiln-space-xs);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    color: var(--kiln-color-fg);\n    cursor: pointer;\n    user-select: none;\n  }\n  .k-choice:has([data-disabled]) {\n    color: var(--kiln-color-disabled-fg);\n    cursor: not-allowed;\n  }\n}\n"
+    },
+    {
+      "path": "kiln-styled/control.css",
+      "type": "registry:ui",
+      "content": "/* Shared look for text controls (Input, Textarea): border, surface, focus\n   ring, invalid and disabled states. */\n@layer kiln.components {\n  .k-control {\n    box-sizing: border-box;\n    width: 100%;\n    min-height: 40px;\n    padding: var(--kiln-space-xs) var(--kiln-space-sm);\n    border: 1px solid var(--kiln-color-border-strong);\n    border-radius: var(--kiln-radius-control);\n    background: var(--kiln-color-surface);\n    color: var(--kiln-color-fg);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    line-height: 1.5;\n    letter-spacing: 0.02em;\n  }\n  .k-control::placeholder {\n    color: var(--kiln-color-fg-muted);\n    opacity: 1;\n  }\n  .k-control:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-control[aria-invalid=\"true\"] {\n    border-color: var(--kiln-color-danger-text);\n    border-width: 2px;\n  }\n  .k-control[data-disabled] {\n    background: var(--kiln-color-disabled-bg);\n    color: var(--kiln-color-disabled-fg);\n    cursor: not-allowed;\n  }\n  .k-control[data-readonly] {\n    background: var(--kiln-color-surface-muted);\n  }\n}\n"
     }
   ]
 }

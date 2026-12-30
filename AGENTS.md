@@ -10,9 +10,9 @@ Read this file before changing anything.
 | `packages/tokens` | `@kiln-ui/tokens`. `src/kiln.tokens.json` is the Kiln palette, copied from the Kiln design system. `src/semantic.json` maps it to the semantic tokens components use. `pnpm build` writes `dist/kiln.css`. |
 | `packages/motion` | `@kiln-ui/motion`. Named spring presets, and the CSS `linear()` easings made from them. |
 | `registry/kiln/<name>/` | Component source. `shadcn-vue add` copies these files into a project. |
-| `registry/kiln/kiln-styled/` | `styled()`: wraps a UI SDK part with a Kiln class and default props. Use it for compound components (Dialog, Select, Field). |
+| `registry/kiln/kiln-styled/` | `styled()` wraps a UI SDK part with a Kiln class and default props. Shared CSS: `popup.css` (Select, Menu panels and items), `choice.css` (labels around Checkbox, Radio, Switch), `control.css` (Input, Textarea). Reuse these before writing new CSS. |
 | `registry.json` | The registry items. `scripts/build-registry.mjs` writes `public/r/*.json` from it. |
-| `apps/playground` | Vite app the tests run against. Every component gets a section here. |
+| `apps/playground` | Vite app the tests run against. Each component lives in a file under `src/sections/`. Add every new UI SDK entry to `optimizeDeps.include` in `vite.config.ts`, or the dev server reloads mid-test. |
 | `tests/` | Playwright tests, one spec per component. |
 
 ## Before writing a component
@@ -38,6 +38,7 @@ shadcn-vue strips a file's folder when the path contains any alias name from the
 - Put component CSS in `@layer kiln.components`.
 - Every interactive part needs a `:focus-visible` style using `--kiln-color-focus-ring`.
 - No Kiln deckle (paper edge) SVG filter on anything that animates. It repaints every frame.
+- Checked and on states (checkbox, radio, switch) use `--kiln-color-accent` with `--kiln-color-on-accent`, never the brand tangerine: tangerine is under 3:1 against the page, and WCAG 1.4.11 needs 3:1 for state.
 - Never signal an error by color alone. `--kiln-color-danger-text` is close in hue to the brand rust, so an error always carries words (and a mark or icon). `--kiln-color-danger` is a fill and takes `--kiln-color-on-danger` text.
 - Popups in the top layer (dialog content) need explicit `position: fixed; inset: 0; margin: auto`. The UI SDK layer resets the native popover inset.
 
@@ -61,6 +62,13 @@ A component is done only when all of these hold:
 2. `tests/<name>.spec.ts` covers mouse, keyboard (every key its UI SDK docs list under Accessibility or Tested Behavior), focus visibility, layout that matters (a dialog is centered), and axe in both themes with the component open. Where `@ui-sdk/core/testing` has a pattern for it, call `checkPattern` through `tests/helpers.ts`. Run against the `chromium-reduced-motion` project too.
 3. It has an item in `registry.json`, and `pnpm build` has refreshed `public/r/`.
 4. `pnpm build && pnpm test` passes.
+
+Test-writing traps already hit here:
+
+- A tooltip opens on keyboard focus only. Reach its trigger with Tab; `locator.focus()` is script focus and leaves it closed.
+- Playwright can't press a CJK key: `type()` sends insertText and `press()` rejects it. For typeahead, dispatch a `keydown` with that `key` on the focused element.
+- Wait for motion with `settle()` from `tests/helpers.ts`. A canceled transition rejects `animation.finished`, so never wait on those promises directly.
+- Before pushing, run new specs with `--repeat-each=3` to catch timing races; CI is slower than local.
 
 Do not mark a test skipped or loosen an assertion to get a green run. If UI SDK behaves differently from its docs, stop and report it.
 

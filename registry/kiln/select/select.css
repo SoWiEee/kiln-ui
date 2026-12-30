@@ -64,70 +64,7 @@
     cursor: not-allowed;
   }
 
-  .k-select-content {
-    box-sizing: border-box;
-    min-width: var(--anchor-width);
-    max-height: min(320px, var(--available-height));
-    overflow: auto;
-    margin: 0;
-    padding: var(--kiln-space-2xs);
-    border: 1px solid var(--kiln-color-border);
-    border-radius: var(--kiln-radius-control);
-    background: var(--kiln-color-surface);
-    color: var(--kiln-color-fg);
-    box-shadow: var(--kiln-shadow-popup);
-    font-family: var(--kiln-font-sans);
-    font-size: var(--kiln-text-body);
-    transform-origin: var(--transform-origin);
-    transition:
-      opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),
-      scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);
-  }
-  .k-select-content:is([data-starting-style], [data-ending-style]) {
-    opacity: 0;
-    scale: 0.96;
-  }
-
-  .k-select-item {
-    display: flex;
-    align-items: center;
-    gap: var(--kiln-space-xs);
-    padding: var(--kiln-space-xs) var(--kiln-space-sm);
-    border-radius: calc(var(--kiln-radius-control) - var(--kiln-space-2xs));
-    cursor: default;
-    user-select: none;
-    outline: none;
-  }
-  .k-select-item[data-highlighted] {
-    background: var(--kiln-color-surface-muted);
-  }
-  .k-select-content[data-modality="keyboard"] .k-select-item[data-highlighted] {
-    outline: 2px solid var(--kiln-color-focus-ring);
-    outline-offset: -2px;
-  }
   .k-select-item[data-selected] {
     font-weight: 600;
-  }
-  .k-select-item[data-disabled] {
-    color: var(--kiln-color-disabled-fg);
-  }
-  .k-select-item-indicator {
-    display: inline-flex;
-    width: 1em;
-    margin-inline-start: auto;
-    color: var(--kiln-color-accent);
-  }
-
-  .k-select-group-label {
-    padding: var(--kiln-space-xs) var(--kiln-space-sm) var(--kiln-space-2xs);
-    font-size: var(--kiln-text-caption);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--kiln-color-fg-muted);
-  }
-  .k-select-separator {
-    height: 1px;
-    margin: var(--kiln-space-2xs) 0;
-    background: var(--kiln-color-border);
   }
 }

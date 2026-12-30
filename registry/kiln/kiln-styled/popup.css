@@ -1,0 +1,70 @@
+/* Shared look for popup lists (Select, Menu): the panel, its items, groups
+   and separators. Components add their own class next to these. */
+@layer kiln.components {
+  .k-popup {
+    box-sizing: border-box;
+    min-width: max(var(--anchor-width, 0px), 180px);
+    max-height: min(320px, var(--available-height, 320px));
+    overflow: auto;
+    margin: 0;
+    padding: var(--kiln-space-2xs);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    box-shadow: var(--kiln-shadow-popup);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-popup:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  .k-popup-item {
+    display: flex;
+    align-items: center;
+    gap: var(--kiln-space-xs);
+    padding: var(--kiln-space-xs) var(--kiln-space-sm);
+    border-radius: calc(var(--kiln-radius-control) - var(--kiln-space-2xs));
+    cursor: default;
+    user-select: none;
+    outline: none;
+  }
+  .k-popup-item[data-highlighted] {
+    background: var(--kiln-color-surface-muted);
+  }
+  .k-popup[data-modality="keyboard"] .k-popup-item[data-highlighted] {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-popup-item[data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+  }
+  .k-popup-item[data-variant="danger"] {
+    color: var(--kiln-color-danger-text);
+  }
+  .k-popup-indicator {
+    display: inline-flex;
+    width: 1em;
+    margin-inline-start: auto;
+    color: var(--kiln-color-accent);
+  }
+
+  .k-popup-group-label {
+    padding: var(--kiln-space-xs) var(--kiln-space-sm) var(--kiln-space-2xs);
+    font-size: var(--kiln-text-caption);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-popup-separator {
+    height: 1px;
+    margin: var(--kiln-space-2xs) 0;
+    background: var(--kiln-color-border);
+  }
+}

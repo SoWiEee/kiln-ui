@@ -1,0 +1,18 @@
+/* Shared label layout for Checkbox, Radio and Switch: the control and its text
+   side by side, the whole label pressable. */
+@layer kiln.components {
+  .k-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kiln-space-xs);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+    cursor: pointer;
+    user-select: none;
+  }
+  .k-choice:has([data-disabled]) {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+}
