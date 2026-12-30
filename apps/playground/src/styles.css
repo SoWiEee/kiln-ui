@@ -1,0 +1,10 @@
+@import "@ui-sdk/core/layer.css";
+@import "@kiln-ui/tokens/kiln.css";
+
+body {
+  margin: 0;
+  background: var(--kiln-color-bg);
+  color: var(--kiln-color-fg);
+  font-family: var(--kiln-font-sans);
+  font-size: var(--kiln-text-body);
+}

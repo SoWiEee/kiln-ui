@@ -1,0 +1,93 @@
+{
+  "$comment": "Maps Kiln palette names (kiln.tokens.json) to the semantic tokens components use. Components read only --kiln-* semantic variables. Values starting with # are additions that Kiln does not have yet; each is listed in `additions` with a reason.",
+  "themes": {
+    "light": {
+      "bg": "paper-ground",
+      "surface": "warm-paper",
+      "surface-muted": "paper-tint",
+      "fg": "paper-ink",
+      "fg-muted": "paper-muted",
+      "border": "paper-rule",
+      "border-strong": "paper-muted",
+      "primary": "warm-tangerine",
+      "primary-hover": "warm-apricot",
+      "on-primary": "warm-ink",
+      "accent": "paper-accent",
+      "focus-ring": "paper-accent",
+      "danger": "#a3303a",
+      "on-danger": "warm-paper",
+      "disabled-bg": "paper-tint",
+      "disabled-fg": "paper-muted"
+    },
+    "dark": {
+      "bg": "ember-ground",
+      "surface": "ember-surface",
+      "surface-muted": "ember-raised",
+      "fg": "ember-text",
+      "fg-muted": "ember-muted",
+      "border": "ember-raised",
+      "border-strong": "ember-muted",
+      "primary": "ember-tangerine",
+      "primary-hover": "ember-apricot",
+      "on-primary": "ember-on-accent",
+      "accent": "ember-apricot",
+      "focus-ring": "ember-apricot",
+      "danger": "#f28b82",
+      "on-danger": "ember-ground",
+      "disabled-bg": "ember-raised",
+      "disabled-fg": "ember-muted"
+    }
+  },
+  "additions": {
+    "danger": "Kiln has no danger color. warm-blush-deep and paper-accent sit too close to the brand rust, so an error would read as emphasis. Proposed values, pending design review."
+  },
+  "contrast": [
+    { "fg": "fg", "bg": "bg", "min": 4.5 },
+    { "fg": "fg", "bg": "surface", "min": 4.5 },
+    { "fg": "fg-muted", "bg": "bg", "min": 4.5 },
+    { "fg": "fg-muted", "bg": "surface", "min": 4.5 },
+    { "fg": "on-primary", "bg": "primary", "min": 4.5 },
+    { "fg": "on-primary", "bg": "primary-hover", "min": 4.5 },
+    { "fg": "on-danger", "bg": "danger", "min": 4.5 },
+    { "fg": "danger", "bg": "bg", "min": 4.5 },
+    { "fg": "accent", "bg": "bg", "min": 4.5 },
+    { "fg": "border-strong", "bg": "bg", "min": 3, "why": "WCAG 1.4.11: control boundaries need 3:1" },
+    { "fg": "focus-ring", "bg": "bg", "min": 3, "why": "WCAG 2.4.13 focus indicator" },
+    { "fg": "focus-ring", "bg": "surface", "min": 3 },
+    { "fg": "disabled-fg", "bg": "disabled-bg", "min": 3, "why": "Disabled text is exempt from WCAG, but keep it legible" }
+  ],
+  "radius": {
+    "chip": "4px",
+    "control": "10px",
+    "card": "18px",
+    "card-lg": "24px",
+    "pill": "999px"
+  },
+  "space": {
+    "2xs": "4px",
+    "xs": "space-xs",
+    "sm": "12px",
+    "s": "space-s",
+    "m": "space-m",
+    "l": "space-l",
+    "xl": "space-xl",
+    "xxl": "space-xxl"
+  },
+  "font": {
+    "sans": "sans",
+    "serif": "serif",
+    "numeral": "numeral"
+  },
+  "text": {
+    "$comment": "Web scale: Kiln slide sizes divided by 2 (Kiln README), with a 14px floor for CJK body text.",
+    "display": "40px",
+    "title": "28px",
+    "subtitle": "22px",
+    "body": "16px",
+    "caption": "14px"
+  },
+  "shadow": {
+    "$comment": "Kiln avoids shadows; popups still need one step to separate from a same-colored page.",
+    "popup": "0 8px 24px rgb(58 34 27 / 0.14), 0 1px 3px rgb(58 34 27 / 0.08)"
+  }
+}
