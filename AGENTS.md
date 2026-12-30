@@ -1,0 +1,56 @@
+# Agent rules for kiln-ui
+
+kiln-ui is a Vue component library: the Kiln design system on top of UI SDK behaviors.
+Read this file before changing anything.
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `packages/tokens` | `@kiln-ui/tokens`. `src/kiln.tokens.json` is the Kiln palette, copied from the Kiln design system. `src/semantic.json` maps it to the semantic tokens components use. `pnpm build` writes `dist/kiln.css`. |
+| `packages/motion` | `@kiln-ui/motion`. Named spring presets, and the CSS `linear()` easings made from them. |
+| `registry/kiln/<name>/` | Component source. `shadcn-vue add` copies these files into a project. |
+| `registry.json` | The registry items. `scripts/build-registry.mjs` writes `public/r/*.json` from it. |
+| `apps/playground` | Vite app the tests run against. Every component gets a section here. |
+| `tests/` | Playwright tests, one spec per component. |
+
+## Before writing a component
+
+1. Read `registry/node_modules/@ui-sdk/vue/docs/llms.txt`, and follow `registry/node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
+2. **Check whether `@ui-sdk/vue` already has it.** The component docs are in `registry/node_modules/@ui-sdk/vue/docs/components/`. Button, Dialog, Select, Combobox, Toast and about 50 more already exist. Wrap the existing one and style it. Write a new primitive with `definePrimitive` only when nothing there fits, and say in the pull request why.
+3. To build a new primitive, search `registry/node_modules/@ui-sdk/vue/docs/core.md` by heading, and read `rendering.md` next to it.
+
+## Styling rules
+
+- Use only semantic variables: `--kiln-color-*`, `--kiln-space-*`, `--kiln-radius-*`, `--kiln-text-*`, `--kiln-font-*`, `--kiln-shadow-*`. Never a hex value, never a `--kiln-palette-*` variable, in a component.
+- Style state through UI SDK data attributes (`data-disabled`, `data-pending`, `data-starting-style`, `data-ending-style`, and the ones each component's docs list). Do not track state in your own classes.
+- Put component CSS in `@layer kiln.components`.
+- Every interactive part needs a `:focus-visible` style using `--kiln-color-focus-ring`.
+- No Kiln deckle (paper edge) SVG filter on anything that animates. It repaints every frame.
+
+## Motion rules
+
+- Transitions use only the named presets: `var(--kiln-duration-<name>) var(--kiln-ease-<name>)` with `gentle`, `snappy` or `bouncy`. Never write spring numbers or a cubic-bezier in a component.
+- `gentle` for surfaces (dialogs, popovers, sheets), `snappy` for presses and toggles, `bouncy` at most once per screen.
+- Reduced motion sets every duration to `0ms` through the tokens. Do not add a separate override in a component.
+- To change the feel of the whole library, change `packages/motion/src/index.ts` and rebuild. Nowhere else.
+
+## Tokens
+
+- A new color goes in `semantic.json` for both `light` and `dark`, with a pair in `contrast` for every text/background combination it is used in. The tokens build fails when a pair is below its minimum. Do not lower a minimum to make it pass.
+- A value that Kiln does not have yet (written as `#...` in `semantic.json`) needs an entry in `additions` saying why.
+
+## Done means
+
+A component is done only when all of these hold:
+
+1. It has a section in `apps/playground/src/App.vue`.
+2. `tests/<name>.spec.ts` covers mouse, keyboard (every key its UI SDK docs list under Accessibility or Tested Behavior), focus visibility, and axe in both themes. Run against the `chromium-reduced-motion` project too.
+3. It has an item in `registry.json`, and `pnpm build` has refreshed `public/r/`.
+4. `pnpm build && pnpm test` passes.
+
+Do not mark a test skipped or loosen an assertion to get a green run. If UI SDK behaves differently from its docs, stop and report it.
+
+## Versions
+
+`@ui-sdk/core` and `@ui-sdk/vue` are beta and pinned to an exact version, the same in `registry/package.json`, `apps/playground/package.json` and the `dependencies` of every registry item. Upgrade them all at once, in a pull request of its own, and run the full test suite.

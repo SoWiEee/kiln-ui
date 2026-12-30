@@ -1,0 +1,400 @@
+{
+ "name": "Kiln 窯色",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Default"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "warm-tangerine",
+    "value": "#fd9840",
+    "usage": "A 範本章節頁與金句頁的主底色，取樣自參考圖第一張。上面只放 warm-ink 文字（5.6:1）；參考圖原本的白字只有 2.2:1，已改掉。"
+   },
+   {
+    "name": "warm-tangerine-deep",
+    "value": "#eb7431",
+    "usage": "A 範本漸層的外圈色，只做底色漸層，不承載文字。"
+   },
+   {
+    "name": "warm-apricot",
+    "value": "#fdab66",
+    "usage": "A 範本條列頁底色，也是總結頁編號圓點的填色。上面放 warm-ink（6.4:1）。"
+   },
+   {
+    "name": "warm-sand",
+    "value": "#fbd19f",
+    "usage": "A 範本一般內容頁（流程、概念說明）的底色。warm-ink 在上面 8.5:1。"
+   },
+   {
+    "name": "warm-clay",
+    "value": "#c08364",
+    "usage": "A 範本深度頁（自我價值、表格、總結）的底色。上面的標題用 warm-paper，只限 40px 以上粗體（3.1:1），內文一律放進白卡。"
+   },
+   {
+    "name": "warm-blush",
+    "value": "#fccaca",
+    "usage": "A 範本人際與情緒主題的底色。warm-ink 在上面 8.3:1。"
+   },
+   {
+    "name": "warm-blush-deep",
+    "value": "#d9736c",
+    "usage": "A 範本粉色頁的圖示圓底與向下箭頭，白色圖示線在上面 3.2:1。"
+   },
+   {
+    "name": "warm-paper",
+    "value": "#fffdf9",
+    "usage": "A 範本所有白卡、表格內容列的底色，也是陶土底上大標題的字色。"
+   },
+   {
+    "name": "warm-cream",
+    "value": "#fde3cc",
+    "usage": "A 範本表頭列與卡片內分隔線的淡底。"
+   },
+   {
+    "name": "warm-ember",
+    "value": "#c96a3c",
+    "usage": "A 範本圖示圓底與表格編號色，在 warm-paper 上 3.7:1。"
+   },
+   {
+    "name": "warm-ink",
+    "value": "#4e2e26",
+    "usage": "A 範本標題字色，取樣自參考圖標題。可放在 A 的任何底色與白卡上。"
+   },
+   {
+    "name": "warm-ink-body",
+    "value": "#552615",
+    "usage": "A 範本白卡內文字色，在 warm-paper 上 12.5:1。"
+   },
+   {
+    "name": "warm-rust",
+    "value": "#7c371d",
+    "usage": "A 範本概念頁大標與章節標籤，在 warm-paper 上 8.7:1。"
+   },
+   {
+    "name": "paper-ground",
+    "value": "#fbf4ea",
+    "usage": "B 範本唯一的頁面底色，米紙色。"
+   },
+   {
+    "name": "paper-tint",
+    "value": "#f4e3d0",
+    "usage": "B 範本表格重點列與標記底，ink 在上面 11:1 以上。"
+   },
+   {
+    "name": "paper-rule",
+    "value": "#e3cdb8",
+    "usage": "B 範本細線（1.5px）與分欄線，純裝飾，不承載資訊。"
+   },
+   {
+    "name": "paper-ink",
+    "value": "#3a221b",
+    "usage": "B 範本標題與內文，在 paper-ground 上 13.5:1。"
+   },
+   {
+    "name": "paper-muted",
+    "value": "#7a5a4c",
+    "usage": "B 範本次要文字與左欄（現象）文字，在 paper-ground 上 5.7:1。"
+   },
+   {
+    "name": "paper-accent",
+    "value": "#b5532a",
+    "usage": "B 範本小標籤（kicker）、箭頭、重點字，在 paper-ground 上 4.5:1；放在 paper-tint 上只用於 24px 以上。"
+   },
+   {
+    "name": "paper-numeral",
+    "value": "#cc5f28",
+    "usage": "B 範本 Bodoni Moda 大數字，只用於 40px 以上（paper-ground 3.7:1、paper-tint 3.2:1）。"
+   },
+   {
+    "name": "paper-highlight",
+    "value": "#fbc792",
+    "usage": "B 範本總結頁螢光筆底線，墨字疊在上面仍有 9:1。"
+   },
+   {
+    "name": "ember-ground",
+    "value": "#2b1914",
+    "usage": "C 範本深色頁面底色，由參考圖墨色延伸而來，適合暗場投影與網站深色模式。"
+   },
+   {
+    "name": "ember-surface",
+    "value": "#3b241d",
+    "usage": "C 範本卡片、表格列底色。"
+   },
+   {
+    "name": "ember-raised",
+    "value": "#4a2e25",
+    "usage": "C 範本卡片內的次層底（標籤、分隔）。"
+   },
+   {
+    "name": "ember-text",
+    "value": "#fbeee3",
+    "usage": "C 範本主要文字，在 ember-ground 14.7:1、ember-surface 12.7:1。"
+   },
+   {
+    "name": "ember-muted",
+    "value": "#cfb3a3",
+    "usage": "C 範本次要文字，在 ember-surface 7.3:1。"
+   },
+   {
+    "name": "ember-tangerine",
+    "value": "#fd9840",
+    "usage": "C 範本強調色：章節圓、編號膠囊、表格重點列。上面的字用 ember-on-accent（7.8:1）。"
+   },
+   {
+    "name": "ember-apricot",
+    "value": "#fdab66",
+    "usage": "C 範本圖示與重點字，在 ember-surface 7.7:1。"
+   },
+   {
+    "name": "ember-blush",
+    "value": "#f7aaa4",
+    "usage": "C 範本人際主題的圖示與裝飾圓，在 ember-surface 7.7:1。"
+   },
+   {
+    "name": "ember-on-accent",
+    "value": "#2b1914",
+    "usage": "C 範本放在 ember-tangerine 或 ember-apricot 上的文字。"
+   }
+  ]
+ },
+ "type": {
+  "fonts": [],
+  "families": {
+   "serif": "\"Noto Serif TC\", \"Source Han Serif TC\", \"Songti TC\", serif",
+   "sans": "\"Noto Sans TC\", \"Source Han Sans TC\", \"PingFang TC\", sans-serif",
+   "numeral": "\"Bodoni Moda\", \"Noto Serif TC\", Georgia, serif"
+  },
+  "groups": [
+   {
+    "name": "A 暖砂 Sandstone",
+    "family": "serif",
+    "styles": [
+     {
+      "name": "warm-display",
+      "fontSize": "80px",
+      "lineHeight": 1.3,
+      "fontWeight": 700,
+      "usage": "章節頁大標，1600×900 畫布。",
+      "letterSpacing": "0.08em",
+      "sample": "理解內耗現象"
+     },
+     {
+      "name": "warm-title",
+      "fontSize": "56px",
+      "lineHeight": 1.3,
+      "fontWeight": 700,
+      "usage": "內容頁標題，置中。",
+      "letterSpacing": "0.06em",
+      "sample": "難以承受強烈情緒"
+     },
+     {
+      "name": "warm-subtitle",
+      "fontSize": "44px",
+      "lineHeight": 1.4,
+      "fontWeight": 600,
+      "usage": "概念頁副標、卡片標題。",
+      "letterSpacing": "0.06em",
+      "sample": "以人生三大任務角度切入"
+     },
+     {
+      "name": "warm-body",
+      "fontSize": "32px",
+      "lineHeight": 1.6,
+      "fontWeight": 500,
+      "usage": "白卡內文，最小字級。",
+      "letterSpacing": "0.04em",
+      "family": "sans",
+      "sample": "為了表現穩定、理性、不易被影響"
+     },
+     {
+      "name": "warm-caption",
+      "fontSize": "26px",
+      "lineHeight": 1.5,
+      "fontWeight": 500,
+      "usage": "表格內文與註解；投影時的下限。",
+      "letterSpacing": "0.04em",
+      "family": "sans",
+      "sample": "我一直以來都這樣啊"
+     }
+    ]
+   },
+   {
+    "name": "B 陶紙 Paper",
+    "family": "serif",
+    "styles": [
+     {
+      "name": "paper-numeral",
+      "fontSize": "280px",
+      "lineHeight": 0.9,
+      "fontWeight": 400,
+      "usage": "章節編號與步驟大數字，Bodoni Moda。",
+      "letterSpacing": "-0.02em",
+      "family": "numeral",
+      "sample": "1-5"
+     },
+     {
+      "name": "paper-display",
+      "fontSize": "88px",
+      "lineHeight": 1.2,
+      "fontWeight": 900,
+      "usage": "章節頁大標，靠左。",
+      "letterSpacing": "0.02em",
+      "sample": "理解內耗現象"
+     },
+     {
+      "name": "paper-title",
+      "fontSize": "60px",
+      "lineHeight": 1.25,
+      "fontWeight": 900,
+      "usage": "內容頁標題，靠左。",
+      "letterSpacing": "0.02em",
+      "sample": "假我的五個特徵"
+     },
+     {
+      "name": "paper-kicker",
+      "fontSize": "22px",
+      "lineHeight": 1.4,
+      "fontWeight": 700,
+      "usage": "標題上方的分類小標，全形字距拉開。",
+      "letterSpacing": "0.24em",
+      "family": "sans",
+      "sample": "阿德勒 · 情緒"
+     },
+     {
+      "name": "paper-body",
+      "fontSize": "30px",
+      "lineHeight": 1.7,
+      "fontWeight": 400,
+      "usage": "內文。",
+      "letterSpacing": "0.02em",
+      "family": "sans",
+      "sample": "總覺得自己不夠好，需要證明價值"
+     }
+    ]
+   },
+   {
+    "name": "C 餘燼 Ember",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "ember-display",
+      "fontSize": "96px",
+      "lineHeight": 1.15,
+      "fontWeight": 900,
+      "usage": "章節頁大標。",
+      "letterSpacing": "0.01em",
+      "sample": "理解內耗現象"
+     },
+     {
+      "name": "ember-title",
+      "fontSize": "56px",
+      "lineHeight": 1.25,
+      "fontWeight": 900,
+      "usage": "內容頁標題，靠左。",
+      "letterSpacing": "0.01em",
+      "sample": "難以承受強烈情緒"
+     },
+     {
+      "name": "ember-label",
+      "fontSize": "22px",
+      "lineHeight": 1.3,
+      "fontWeight": 700,
+      "usage": "膠囊標籤、表頭。",
+      "letterSpacing": "0.12em",
+      "sample": "阿德勒"
+     },
+     {
+      "name": "ember-body",
+      "fontSize": "30px",
+      "lineHeight": 1.6,
+      "fontWeight": 400,
+      "usage": "內文。",
+      "letterSpacing": "0.02em",
+      "sample": "過度安撫、照顧，導致界限模糊"
+     },
+     {
+      "name": "ember-numeral",
+      "fontSize": "200px",
+      "lineHeight": 1,
+      "fontWeight": 900,
+      "usage": "章節編號，放在 ember-tangerine 圓上。",
+      "letterSpacing": "-0.02em",
+      "sample": "1-5"
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-xs",
+    "value": "8px",
+    "usage": "圖示與文字的間距、表格格內上下距。"
+   },
+   {
+    "name": "space-s",
+    "value": "16px",
+    "usage": "標題與副標之間、條列項目內部。"
+   },
+   {
+    "name": "space-m",
+    "value": "24px",
+    "usage": "條列項目之間、卡片內圖示到標題。"
+   },
+   {
+    "name": "space-l",
+    "value": "48px",
+    "usage": "卡片內距（參考圖白卡內距約 48px）。"
+   },
+   {
+    "name": "space-xl",
+    "value": "64px",
+    "usage": "1600×900 畫布四周安全邊距，參考圖量得約 64px。"
+   },
+   {
+    "name": "space-xxl",
+    "value": "96px",
+    "usage": "並排卡片之間的間距，流程箭頭放在這段空隙正中。"
+   },
+   {
+    "name": "space-margin-paper",
+    "value": "112px",
+    "usage": "B 範本左右版心邊距，留白比 A 多一級，給編輯感。"
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-chip",
+    "value": "4px",
+    "usage": "標籤底塊、A 概念頁白紙卡（參考圖接近直角的紙片感）。"
+   },
+   {
+    "name": "radius-card-sm",
+    "value": "20px",
+    "usage": "C 範本表格列、小卡。"
+   },
+   {
+    "name": "radius-card",
+    "value": "36px",
+    "usage": "A 範本流程卡、對照卡，量自參考圖第三張。"
+   },
+   {
+    "name": "radius-card-lg",
+    "value": "48px",
+    "usage": "A 範本總結大卡。"
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "C 範本膠囊標籤、編號；A 的編號圓點。"
+   }
+  ]
+ }
+}
