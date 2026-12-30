@@ -1,0 +1,44 @@
+/* Kiln paper textures.
+
+   .k-grain: the paper-fibre grain of Kiln's B 陶紙 template, laid over a page or
+   a large region, under its content. The noise is a mask; its color is
+   --kiln-color-grain, which is transparent in the dark theme (Kiln C uses none).
+   The host gets isolation so the grain stays behind the host's own children.
+
+   [data-texture="deckle"]: the torn-paper edge of Kiln's A 暖砂 template, for a
+   static card. The fill moves to ::before and only that layer is filtered, so text
+   stays sharp. Needs the SVG filters that KCard injects once. Never on anything
+   that animates: the filter repaints every frame. */
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .k-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--kiln-color-grain);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 320px repeat;
+    mix-blend-mode: multiply;
+  }
+
+  [data-texture="deckle"] {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    border-color: transparent;
+  }
+  [data-texture="deckle"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--k-deckle-fill, var(--kiln-color-surface));
+    filter: url(#kiln-deckle);
+  }
+}

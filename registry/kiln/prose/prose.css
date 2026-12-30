@@ -1,0 +1,218 @@
+/* Kiln Prose: long-form text (articles, lessons, docs) in Kiln's B 陶紙 editorial
+   style: serif headings with a 2px ink rule over each section, sans body set loose
+   for Chinese, accent links, a quiet code block.
+
+   For content that arrives without classes: Markdown, MDX, stored HTML. Put it in
+   KProse (or any element with class k-prose) and its plain elements are styled.
+
+   Three things keep the usual "prose" problems away:
+   - @scope stops at any Kiln part ([data-kiln]). A KCard, KCallout or KTabs placed
+     in the article keeps its own look; nothing here reaches inside it.
+   - :where() keeps every selector at zero specificity, so a class you add wins.
+   - Blocks are spaced by the column's gap, not margins, so there are no first-child,
+     last-child or collapsing-margin special cases. Headings add room above.
+
+   Its children are blocks (Markdown always wraps text in <p>); bare text straight
+   inside the column would become a flex item of its own.
+
+   The measure is set in em: a Chinese character is about 1em wide, and 30 to 40
+   characters a line read well. */
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiln-space-s);
+    max-inline-size: 38em;
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    /* Space between Chinese and Latin text, and Chinese line-breaking rules for
+       punctuation. Browsers without them ignore both. */
+    text-autospace: normal;
+    line-break: strict;
+    overflow-wrap: break-word;
+  }
+
+  @scope (.k-prose) to ([data-kiln]:not(:scope)) {
+    :where(:scope > *) {
+      margin: 0;
+    }
+
+    :where(h1, h2, h3, h4) {
+      color: var(--kiln-color-fg);
+      font-family: var(--kiln-font-serif);
+      line-height: 1.35;
+      text-wrap: balance;
+      scroll-margin-block-start: var(--kiln-space-l);
+    }
+    :where(h1) {
+      font-size: var(--kiln-text-display);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    :where(h2) {
+      margin-block-start: var(--kiln-space-m);
+      padding-block-start: var(--kiln-space-sm);
+      border-block-start: 2px solid var(--kiln-color-fg);
+      font-size: var(--kiln-text-title);
+      font-weight: 900;
+    }
+    :where(h3) {
+      margin-block-start: var(--kiln-space-xs);
+      font-size: var(--kiln-text-subtitle);
+      font-weight: 700;
+    }
+    :where(h4) {
+      font-family: var(--kiln-font-sans);
+      font-size: var(--kiln-text-body);
+      font-weight: 700;
+    }
+    :where(p, li) {
+      text-wrap: pretty;
+    }
+    :where(strong, b) {
+      font-weight: 700;
+    }
+
+    :where(a) {
+      color: var(--kiln-color-accent);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.25em;
+    }
+    :where(a:hover) {
+      text-decoration-thickness: 2px;
+    }
+    :where(a:focus-visible) {
+      outline: 2px solid var(--kiln-color-focus-ring);
+      outline-offset: 2px;
+      border-radius: var(--kiln-radius-chip);
+    }
+
+    :where(ul, ol) {
+      padding-inline-start: 1.5em;
+    }
+    :where(li + li, li > ul, li > ol) {
+      margin-block-start: var(--kiln-space-2xs);
+    }
+    :where(li)::marker {
+      color: var(--kiln-color-fg-muted);
+    }
+    :where(ol > li)::marker {
+      font-family: var(--kiln-font-numeral);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :where(blockquote) {
+      padding-inline-start: var(--kiln-space-m);
+      border-inline-start: 2px solid var(--kiln-color-accent);
+      font-family: var(--kiln-font-serif);
+      font-size: calc(var(--kiln-text-body) * 1.125);
+    }
+    :where(blockquote > * + *) {
+      margin-block-start: var(--kiln-space-xs);
+    }
+
+    :where(code, kbd, samp) {
+      font-family: var(--kiln-font-mono);
+      font-size: 0.875em;
+      letter-spacing: 0;
+    }
+    :where(:not(pre) > code) {
+      padding: 0.1em 0.35em;
+      border-radius: var(--kiln-radius-chip);
+      background: var(--kiln-color-surface-muted);
+    }
+    /* Give a <pre> tabindex="0" in the markup, so a keyboard can scroll it. */
+    :where(pre) {
+      overflow-x: auto;
+      padding: var(--kiln-space-s) var(--kiln-space-m);
+      border-radius: var(--kiln-radius-control);
+      background: var(--kiln-color-surface-muted);
+      line-height: 1.7;
+      tab-size: 2;
+    }
+    :where(pre:focus-visible) {
+      outline: 2px solid var(--kiln-color-focus-ring);
+      outline-offset: 2px;
+    }
+    :where(pre code) {
+      font-size: 0.875em;
+    }
+    :where(kbd) {
+      padding: 0.05em 0.4em;
+      border: 1px solid var(--kiln-color-border-strong);
+      border-block-end-width: 2px;
+      border-radius: var(--kiln-radius-chip);
+      background: var(--kiln-color-surface);
+    }
+    /* Kiln's highlighter: a band under the lower half of the line, so the text
+       stays on the page color and keeps its contrast. */
+    :where(mark) {
+      color: inherit;
+      background: linear-gradient(transparent 55%, color-mix(in srgb, var(--kiln-color-primary) 45%, transparent) 0);
+    }
+
+    /* Tables keep their digits the same width, so columns of numbers line up.
+       Wrap a wide table in an element with class k-prose-scroll. */
+    :where(table) {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    :where(th, td) {
+      padding: var(--kiln-space-xs) var(--kiln-space-sm);
+      border-block-end: 1px solid var(--kiln-color-border);
+      text-align: start;
+      vertical-align: top;
+    }
+    :where(thead th) {
+      border-block-end: 2px solid var(--kiln-color-fg);
+      font-weight: 700;
+    }
+    :where(.k-prose-scroll) {
+      overflow-x: auto;
+    }
+
+    :where(hr) {
+      height: 1px;
+      margin-block: var(--kiln-space-s);
+      border: 0;
+      background: var(--kiln-color-border);
+    }
+    :where(img, video) {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--kiln-radius-control);
+    }
+    :where(figure) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--kiln-space-xs);
+    }
+    :where(figcaption) {
+      color: var(--kiln-color-fg-muted);
+      font-size: var(--kiln-text-caption);
+    }
+  }
+
+  /* Classes for the parts Markdown has no syntax for. */
+  .k-kicker {
+    margin: 0;
+    color: var(--kiln-color-accent);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-caption);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+  }
+  .k-lead {
+    margin: 0;
+    color: var(--kiln-color-fg-muted);
+    font-size: calc(var(--kiln-text-body) * 1.125);
+    line-height: 1.8;
+  }
+}

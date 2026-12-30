@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Kiln popover on UI SDK Popover: a small sheet that grows from its trigger on the gentle spring.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "popover/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Popover: UI SDK Popover (a non-modal dialog anchored to its trigger: focus\n// moves in, Escape and an outside press close it, focus returns) with Kiln\n// styles. See @ui-sdk/vue/docs/components/popover.md.\n//\n// A surface, so it opens on the gentle spring, growing from the trigger\n// (--transform-origin). No arrow: Kiln draws no pointers on its sheets.\nimport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@ui-sdk/vue/popover\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../button/button.css\"\nimport \"./popover.css\"\n\nexport const KPopover = Popover\n/** Looks like a Kiln button. Pass data-variant to change it (default secondary). */\nexport const KPopoverTrigger = styled(PopoverTrigger, \"k-button\", { \"data-variant\": \"secondary\" })\n/** Kiln default: 8px from the trigger. */\nexport const KPopoverContent = styled(PopoverContent, \"k-popover\", { sideOffset: 8 })\nexport const KPopoverTitle = styled(PopoverTitle, \"k-popover-title\")\nexport const KPopoverDescription = styled(PopoverDescription, \"k-popover-description\")\n/** Looks like a small ghost Kiln button. */\nexport const KPopoverClose = styled(PopoverClose, \"k-button\", { \"data-variant\": \"ghost\", \"data-size\": \"sm\" })\n"
+    },
+    {
+      "path": "popover/popover.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-popover {\n    box-sizing: border-box;\n    display: flex;\n    flex-direction: column;\n    gap: var(--kiln-space-xs);\n    width: max-content;\n    max-width: min(320px, var(--available-width, 320px));\n    margin: 0;\n    padding: var(--kiln-space-s);\n    border: 1px solid var(--kiln-color-border);\n    border-radius: var(--kiln-radius-card);\n    background: var(--kiln-color-surface);\n    color: var(--kiln-color-fg);\n    box-shadow: var(--kiln-shadow-popup);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    line-height: 1.7;\n    transform-origin: var(--transform-origin);\n    transition:\n      opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle),\n      scale var(--kiln-duration-gentle) var(--kiln-ease-gentle);\n  }\n  .k-popover:is([data-starting-style], [data-ending-style]) {\n    opacity: 0;\n    scale: 0.96;\n  }\n  .k-popover:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-popover-title {\n    margin: 0;\n    font-family: var(--kiln-font-serif);\n    font-size: var(--kiln-text-body);\n    font-weight: 700;\n    letter-spacing: 0.04em;\n  }\n  .k-popover-description {\n    margin: 0;\n    color: var(--kiln-color-fg-muted);\n    font-size: var(--kiln-text-caption);\n  }\n}\n"
+    }
+  ]
+}

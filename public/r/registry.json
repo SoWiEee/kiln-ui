@@ -7,7 +7,10 @@
       "name": "kiln-theme",
       "type": "registry:file",
       "title": "Kiln theme",
-      "description": "Kiln design tokens as CSS variables (light, dark, reduced motion). Import it once in your global stylesheet, after @ui-sdk/core/layer.css.",
+      "description": "Kiln design tokens as CSS variables (light, dark, reduced motion, icons). Import it once in your global stylesheet, after @ui-sdk/core/layer.css and the fonts.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-fonts.json"
+      ],
       "files": [
         {
           "path": "packages/tokens/dist/kiln.css",
@@ -20,7 +23,7 @@
       "name": "kiln-styled",
       "type": "registry:ui",
       "title": "Kiln helpers",
-      "description": "Shared helpers: styled() wraps a UI SDK part with a Kiln class and default props; popup.css, choice.css and control.css hold styles shared by several components.",
+      "description": "Shared helpers: styled() wraps a UI SDK part with a Kiln class and default props; motion.ts reads Kiln springs for JavaScript motion; popup.css, choice.css, control.css, icon.css and texture.css hold styles several components share.",
       "dependencies": [
         "vue"
       ],
@@ -39,6 +42,18 @@
         },
         {
           "path": "registry/kiln/kiln-styled/control.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/icon.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/texture.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/motion.ts",
           "type": "registry:ui"
         }
       ]
@@ -325,6 +340,313 @@
         },
         {
           "path": "registry/kiln/tooltip/tooltip.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kiln-fonts",
+      "type": "registry:ui",
+      "title": "Kiln fonts",
+      "description": "Noto Sans TC, Noto Serif TC and Bodoni Moda from Fontsource, sliced so a page downloads only the characters it uses. Import before kiln.css.",
+      "dependencies": [
+        "@fontsource-variable/noto-sans-tc@6.0.1",
+        "@fontsource-variable/noto-serif-tc@6.0.1",
+        "@fontsource-variable/bodoni-moda@6.0.1"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/kiln-fonts/fonts.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kiln-bridge",
+      "type": "registry:ui",
+      "title": "Kiln theme for UI SDK components",
+      "description": "Gives UI SDK components Kiln has not wrapped Kiln's colors, radius, fonts and icons: UI SDK's web.css (rebuilt to skip Kiln parts) and a --ui-* to --kiln-* mapping.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/kiln-bridge/web.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-bridge/bridge.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-bridge/LICENSE-ui-sdk.txt",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "Kiln line icon (Keyline drawings at Kiln's stroke weight), painted in the text color. Decorative unless given a label.",
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/icon/KIcon.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/icon/names.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Content on a paper sheet, set apart by the light step between surface and page. Optional deckle (torn paper) edge for static cards.",
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/card/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/card/card.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/card/deckle.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Long-form text (Markdown, MDX, stored HTML) in Kiln's editorial style. Scoped so it never restyles Kiln components placed inside it.",
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/prose/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/prose/prose.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "Callout",
+      "description": "A note set apart from the text: note, tip, warning, danger. Only danger takes a color; every type carries its title and icon.",
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/icon.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/prose.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/callout/KCallout.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/callout/callout.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label or count: neutral, accent, danger, outline. Digits keep one width.",
+      "dependencies": [
+        "vue"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/badge/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/badge/badge.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Kiln tabs on UI SDK Tabs: an underline that slides on the snappy spring, panels that cross-fade in place.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/tabs/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/tabs/tabs.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Kiln accordion on UI SDK Accordion: panels open their height on the gentle spring.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/accordion/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/accordion/accordion.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Kiln popover on UI SDK Popover: a small sheet that grows from its trigger on the gentle spring.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/popover/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/popover/popover.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Kiln drawer on UI SDK Drawer: a sheet from any edge, moved by Kiln's gentle spring, draggable to close.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/drawer/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/drawer/drawer.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Kiln alert dialog on UI SDK AlertDialog, with the Dialog look: for a question that needs an answer first.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/alert-dialog/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Kiln combobox on UI SDK Combobox: an input that filters a list, with Select's popup look.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/combobox/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/combobox/combobox.css",
           "type": "registry:ui"
         }
       ]

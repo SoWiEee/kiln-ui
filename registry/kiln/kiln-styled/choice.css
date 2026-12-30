@@ -1,5 +1,6 @@
 /* Shared label layout for Checkbox, Radio and Switch: the control and its text
    side by side, the whole label pressable. */
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-choice {
     display: inline-flex;

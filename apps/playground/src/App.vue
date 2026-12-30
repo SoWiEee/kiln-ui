@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import KButton from "@kiln/button/KButton.vue"
+import "@kiln/kiln-styled/texture.css"
 import {
   KToast,
   KToastAction,
@@ -14,6 +15,11 @@ import DialogSection from "./sections/DialogSection.vue"
 import FeedbackSection from "./sections/FeedbackSection.vue"
 import FormSection from "./sections/FormSection.vue"
 import SelectSection from "./sections/SelectSection.vue"
+import BridgeSection from "./sections/BridgeSection.vue"
+import ComboboxSection from "./sections/ComboboxSection.vue"
+import ContentSection from "./sections/ContentSection.vue"
+import DisclosureSection from "./sections/DisclosureSection.vue"
+import OverlaySection from "./sections/OverlaySection.vue"
 
 const theme = ref<"light" | "dark">("light")
 
@@ -24,6 +30,7 @@ function toggleTheme() {
 </script>
 
 <template>
+  <div class="k-grain shell">
   <main class="page">
     <h1>Kiln UI</h1>
     <ButtonSection />
@@ -31,11 +38,17 @@ function toggleTheme() {
     <SelectSection />
     <FormSection />
     <FeedbackSection />
+    <ComboboxSection />
+    <DisclosureSection />
+    <OverlaySection />
+    <ContentSection />
+    <BridgeSection />
 
     <KButton variant="secondary" data-testid="theme" @click="toggleTheme">
       切換為{{ theme === "light" ? "深色" : "淺色" }}
     </KButton>
   </main>
+  </div>
 
   <KToastRegion aria-label="通知">
     <KToast>
@@ -48,6 +61,9 @@ function toggleTheme() {
 </template>
 
 <style>
+.shell {
+  min-height: 100vh;
+}
 .page {
   max-width: 960px;
   margin: 0 auto;

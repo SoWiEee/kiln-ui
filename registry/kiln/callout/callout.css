@@ -1,0 +1,43 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-callout {
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--kiln-space-sm);
+    padding: var(--kiln-space-s) var(--kiln-space-m) var(--kiln-space-s) var(--kiln-space-s);
+    border-inline-start: 3px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-chip) var(--kiln-radius-control) var(--kiln-radius-control) var(--kiln-radius-chip);
+    background: var(--kiln-color-surface-muted);
+    color: var(--kiln-color-fg);
+  }
+  .k-callout[data-type="tip"] {
+    border-inline-start-color: var(--kiln-color-accent);
+  }
+  .k-callout[data-type="danger"] {
+    border-inline-start-color: var(--kiln-color-danger-text);
+  }
+  .k-callout-icon {
+    margin-block-start: 0.3em;
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-callout[data-type="danger"] .k-callout-icon,
+  .k-callout[data-type="danger"] .k-callout-title {
+    color: var(--kiln-color-danger-text);
+  }
+  /* The body takes the prose styles but stays a block, so text passed straight in
+     (no <p>) flows as one paragraph. Blocks inside are spaced by margin. */
+  .k-callout-body {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    max-inline-size: none;
+  }
+  .k-callout-body > * + * {
+    margin-block-start: var(--kiln-space-xs);
+  }
+  .k-callout-title {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+}

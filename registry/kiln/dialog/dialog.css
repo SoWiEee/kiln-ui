@@ -1,8 +1,11 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-dialog-backdrop {
     position: fixed;
     inset: 0;
     background: var(--kiln-color-overlay);
+    /* Stage the focus: a light blur pushes the page back behind the dialog. */
+    backdrop-filter: blur(3px);
     transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle);
   }
   .k-dialog-backdrop:is([data-starting-style], [data-ending-style]) {

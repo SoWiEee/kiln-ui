@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "callout",
+  "type": "registry:ui",
+  "title": "Callout",
+  "description": "A note set apart from the text: note, tip, warning, danger. Only danger takes a color; every type carries its title and icon.",
+  "dependencies": [
+    "vue"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/icon.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/prose.json"
+  ],
+  "files": [
+    {
+      "path": "callout/KCallout.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\n// Kiln Callout: a note set apart from the text around it, for tutorials and docs.\n//\n// Only danger has a color. Note, tip and warning share the neutral look and are\n// told apart by their icon and title, the same choice as Toast: in Kiln's warm\n// palette a color for every type would dilute the one that matters, and the words\n// already say which kind it is. The title always shows, so the type never depends\n// on color or on the icon alone.\n//\n// The body is prose: links, code and lists inside take the KProse styles.\nimport { computed } from \"vue\"\nimport KIcon from \"../icon/KIcon.vue\"\nimport type { KIconName } from \"../icon/names\"\nimport \"../prose/prose.css\"\nimport \"./callout.css\"\n\nconst props = withDefaults(\n  defineProps<{\n    type?: \"note\" | \"tip\" | \"warning\" | \"danger\"\n    /** Shown in bold before the text. Defaults to the type's name in Traditional Chinese. */\n    title?: string\n  }>(),\n  { type: \"note\" },\n)\n\nconst defaults: Record<string, { icon: KIconName; title: string }> = {\n  note: { icon: \"info\", title: \"註記\" },\n  tip: { icon: \"lightbulb\", title: \"提示\" },\n  warning: { icon: \"alert\", title: \"注意\" },\n  danger: { icon: \"alert\", title: \"危險\" },\n}\nconst icon = computed(() => defaults[props.type].icon)\nconst heading = computed(() => props.title ?? defaults[props.type].title)\n</script>\n\n<template>\n  <div class=\"k-callout\" data-kiln role=\"note\" :data-type=\"type\">\n    <KIcon :name=\"icon\" class=\"k-callout-icon\" />\n    <div class=\"k-callout-body k-prose\">\n      <p class=\"k-callout-title\">{{ heading }}</p>\n      <slot />\n    </div>\n  </div>\n</template>\n"
+    },
+    {
+      "path": "callout/callout.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-callout {\n    box-sizing: border-box;\n    display: flex;\n    gap: var(--kiln-space-sm);\n    padding: var(--kiln-space-s) var(--kiln-space-m) var(--kiln-space-s) var(--kiln-space-s);\n    border-inline-start: 3px solid var(--kiln-color-border-strong);\n    border-radius: var(--kiln-radius-chip) var(--kiln-radius-control) var(--kiln-radius-control) var(--kiln-radius-chip);\n    background: var(--kiln-color-surface-muted);\n    color: var(--kiln-color-fg);\n  }\n  .k-callout[data-type=\"tip\"] {\n    border-inline-start-color: var(--kiln-color-accent);\n  }\n  .k-callout[data-type=\"danger\"] {\n    border-inline-start-color: var(--kiln-color-danger-text);\n  }\n  .k-callout-icon {\n    margin-block-start: 0.3em;\n    color: var(--kiln-color-fg-muted);\n  }\n  .k-callout[data-type=\"danger\"] .k-callout-icon,\n  .k-callout[data-type=\"danger\"] .k-callout-title {\n    color: var(--kiln-color-danger-text);\n  }\n  /* The body is a nested prose column: tighter gap, no measure of its own. */\n  .k-callout-body {\n    flex: 1;\n    min-width: 0;\n    gap: var(--kiln-space-xs);\n    max-inline-size: none;\n  }\n  .k-callout-title {\n    margin: 0;\n    font-weight: 700;\n    letter-spacing: 0.04em;\n  }\n}\n"
+    }
+  ]
+}

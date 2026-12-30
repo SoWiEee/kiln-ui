@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "Drawer",
+  "description": "Kiln drawer on UI SDK Drawer: a sheet from any edge, moved by Kiln's gentle spring, draggable to close.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "drawer/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Drawer: UI SDK Drawer (a sheet from a screen edge: modal dialog, drag and\n// fling to close, snap points, Escape, focus return) with Kiln styles.\n// See @ui-sdk/vue/docs/components/drawer.md.\n//\n// UI SDK moves the sheet itself with a spring, in JavaScript. KDrawer passes it\n// Kiln's gentle spring (from the tokens) as `physics`; pass your own to override.\n// Under reduced motion UI SDK fades the sheet instead of sliding it.\n// Leave the content's translate and the backdrop's opacity to UI SDK.\nimport { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, DrawerHandle, DrawerTitle, DrawerTrigger } from \"@ui-sdk/vue/drawer\"\nimport { defineComponent, h, mergeProps } from \"vue\"\nimport { kilnSheetPhysics } from \"../kiln-styled/motion\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../button/button.css\"\nimport \"./drawer.css\"\n\nexport const KDrawer = defineComponent({\n  name: \"KDrawer\",\n  inheritAttrs: false,\n  setup(_, { attrs, slots }) {\n    const physics = kilnSheetPhysics(\"gentle\")\n    return () => h(Drawer, mergeProps(physics ? { physics } : {}, attrs), slots)\n  },\n})\n/** Looks like a Kiln button. Pass data-variant to change it (default secondary). */\nexport const KDrawerTrigger = styled(DrawerTrigger, \"k-button\", { \"data-variant\": \"secondary\" })\nexport const KDrawerBackdrop = styled(DrawerBackdrop, \"k-drawer-backdrop\")\nexport const KDrawerContent = styled(DrawerContent, \"k-drawer-content\")\n/** The grip on a bottom sheet. It is a control: Enter, Space and arrow keys move between snap points. */\nexport const KDrawerHandle = styled(DrawerHandle, \"k-drawer-handle\")\nexport const KDrawerTitle = styled(DrawerTitle, \"k-drawer-title\")\nexport const KDrawerDescription = styled(DrawerDescription, \"k-drawer-description\")\n/** Looks like a Kiln button. Pass data-variant to change it (default ghost). */\nexport const KDrawerClose = styled(DrawerClose, \"k-button\", { \"data-variant\": \"ghost\" })\nexport const KDrawerFooter = styled(\"div\", \"k-drawer-footer\")\n"
+    },
+    {
+      "path": "drawer/drawer.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-drawer-backdrop {\n    position: fixed;\n    inset: 0;\n    background: var(--kiln-color-overlay);\n  }\n\n  .k-drawer-content {\n    box-sizing: border-box;\n    display: flex;\n    flex-direction: column;\n    gap: var(--kiln-space-s);\n    padding: var(--kiln-space-m);\n    background: var(--kiln-color-surface);\n    color: var(--kiln-color-fg);\n    box-shadow: var(--kiln-shadow-popup);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    overflow: auto;\n    overscroll-behavior: contain;\n  }\n  .k-drawer-content:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: -4px;\n  }\n  /* A bottom sheet: full width up to a reading column, rounded on top. */\n  .k-drawer-content[data-side=\"bottom\"] {\n    width: min(640px, 100%);\n    max-height: 85dvh;\n    margin-inline: auto;\n    padding-block-start: var(--kiln-space-xs);\n    border-radius: var(--kiln-radius-card-lg) var(--kiln-radius-card-lg) 0 0;\n  }\n  .k-drawer-content[data-side=\"top\"] {\n    width: min(640px, 100%);\n    max-height: 85dvh;\n    margin-inline: auto;\n    border-radius: 0 0 var(--kiln-radius-card-lg) var(--kiln-radius-card-lg);\n  }\n  .k-drawer-content:is([data-side=\"left\"], [data-side=\"right\"]) {\n    width: min(400px, calc(100vw - var(--kiln-space-l)));\n    height: 100%;\n  }\n  .k-drawer-content[data-side=\"right\"] {\n    border-radius: var(--kiln-radius-card-lg) 0 0 var(--kiln-radius-card-lg);\n  }\n  .k-drawer-content[data-side=\"left\"] {\n    border-radius: 0 var(--kiln-radius-card-lg) var(--kiln-radius-card-lg) 0;\n  }\n\n  .k-drawer-handle {\n    align-self: center;\n    flex: none;\n    width: 48px;\n    height: 24px;\n    margin: 0;\n    padding: 0;\n    border: 0;\n    background: transparent;\n    cursor: grab;\n  }\n  .k-drawer-handle::before {\n    content: \"\";\n    display: block;\n    width: 40px;\n    height: 5px;\n    margin: auto;\n    border-radius: var(--kiln-radius-pill);\n    background: var(--kiln-color-border-strong);\n  }\n  .k-drawer-handle:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n    border-radius: var(--kiln-radius-chip);\n  }\n\n  .k-drawer-title {\n    margin: 0;\n    font-family: var(--kiln-font-serif);\n    font-size: var(--kiln-text-subtitle);\n    font-weight: 700;\n    letter-spacing: 0.04em;\n    line-height: 1.4;\n  }\n  .k-drawer-description {\n    margin: 0;\n    color: var(--kiln-color-fg-muted);\n    line-height: 1.7;\n  }\n  .k-drawer-footer {\n    display: flex;\n    justify-content: flex-end;\n    flex-wrap: wrap;\n    gap: var(--kiln-space-xs);\n    margin-top: auto;\n  }\n}\n"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 /* Stack layout follows the UI SDK toast styling guide; motion uses the gentle spring. */
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-toast-region {
     --k-toast-gap: 12px;

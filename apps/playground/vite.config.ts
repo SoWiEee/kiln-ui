@@ -16,7 +16,10 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       "@ui-sdk/core/testing",
-      ...["button", "checkbox", "dialog", "field", "input", "menu", "radio", "select", "switch", "textarea", "toast", "tooltip"].map(
+      ...[
+        "accordion", "alert-dialog", "button", "checkbox", "combobox", "dialog", "drawer", "field", "input", "menu",
+        "popover", "progress", "radio", "select", "slider", "switch", "tabs", "textarea", "toast", "tooltip",
+      ].map(
         (name) => `@ui-sdk/vue/${name}`,
       ),
     ],

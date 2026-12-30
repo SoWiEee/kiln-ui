@@ -1,5 +1,8 @@
 @import "@ui-sdk/core/layer.css";
+@import "@kiln/kiln-bridge/web.css";
+@import "@kiln/kiln-fonts/fonts.css";
 @import "@kiln-ui/tokens/kiln.css";
+@import "@kiln/kiln-bridge/bridge.css";
 
 body {
   margin: 0;

@@ -1,4 +1,5 @@
 /* Kiln button. Shared by KButton and by parts that look like buttons (dialog triggers, close buttons). */
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-button {
     --k-button-bg: var(--kiln-color-primary);
@@ -36,14 +37,15 @@
 
   .k-button[data-variant="secondary"] {
     --k-button-bg: var(--kiln-color-surface);
-    --k-button-bg-hover: var(--kiln-color-surface-muted);
+    --k-button-bg-hover: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
     --k-button-fg: var(--kiln-color-fg);
     --k-button-border: var(--kiln-color-border-strong);
   }
 
   .k-button[data-variant="ghost"] {
     --k-button-bg: transparent;
-    --k-button-bg-hover: var(--kiln-color-surface-muted);
+    /* Ink over whatever is behind, so hover shows on any surface. */
+    --k-button-bg-hover: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
     --k-button-fg: var(--kiln-color-fg);
   }
 

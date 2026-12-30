@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Kiln tabs on UI SDK Tabs: an underline that slides on the snappy spring, panels that cross-fade in place.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "tabs/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Tabs: UI SDK Tabs (tabs pattern, arrow keys, Home and End, automatic or\n// manual activation) with Kiln styles. See @ui-sdk/vue/docs/components/tabs.md.\n//\n// Put KTabsIndicator inside KTabsList: an underline that slides to the selected\n// tab on the snappy spring. Panels share one grid cell, so the outgoing and the\n// incoming panel cross-fade in place instead of stacking.\nimport { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab, TabsTabIcon } from \"@ui-sdk/vue/tabs\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./tabs.css\"\n\nexport const KTabs = styled(Tabs, \"k-tabs\")\nexport const KTabsList = styled(TabsList, \"k-tabs-list\")\nexport const KTabsTab = styled(TabsTab, \"k-tabs-tab\")\nexport const KTabsTabIcon = styled(TabsTabIcon, \"k-tabs-tab-icon\")\nexport const KTabsIndicator = styled(TabsIndicator, \"k-tabs-indicator\")\nexport const KTabsPanel = styled(TabsPanel, \"k-tabs-panel\")\n"
+    },
+    {
+      "path": "tabs/tabs.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-tabs {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr);\n    row-gap: var(--kiln-space-s);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    color: var(--kiln-color-fg);\n  }\n  .k-tabs[data-orientation=\"vertical\"] {\n    grid-template-columns: auto minmax(0, 1fr);\n    column-gap: var(--kiln-space-m);\n  }\n\n  .k-tabs-list {\n    position: relative;\n    display: flex;\n    gap: var(--kiln-space-2xs);\n    grid-row: 1;\n    border-block-end: 1px solid var(--kiln-color-border);\n  }\n  .k-tabs-list[data-orientation=\"vertical\"] {\n    flex-direction: column;\n    grid-column: 1;\n    border-block-end: 0;\n    border-left: 1px solid var(--kiln-color-border);\n  }\n\n  .k-tabs-tab {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--kiln-space-xs);\n    min-height: 40px;\n    margin: 0;\n    padding: 0 var(--kiln-space-sm);\n    border: 0;\n    border-radius: var(--kiln-radius-control) var(--kiln-radius-control) 0 0;\n    background: transparent;\n    color: var(--kiln-color-fg-muted);\n    font: inherit;\n    font-weight: 600;\n    letter-spacing: 0.04em;\n    cursor: pointer;\n    transition: color var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-tabs-list[data-orientation=\"vertical\"] .k-tabs-tab {\n    border-radius: 0 var(--kiln-radius-control) var(--kiln-radius-control) 0;\n  }\n  .k-tabs-tab:hover:not([data-disabled]) {\n    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);\n    color: var(--kiln-color-fg);\n  }\n  .k-tabs-tab[data-selected] {\n    color: var(--kiln-color-fg);\n  }\n  .k-tabs-tab[data-disabled] {\n    color: var(--kiln-color-disabled-fg);\n    cursor: not-allowed;\n  }\n  .k-tabs-tab:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: -2px;\n  }\n\n  /* The underline under the selected tab. UI SDK measures it in physical\n     coordinates (--active-tab-left, --active-tab-top), so this uses left and top. */\n  .k-tabs-indicator {\n    position: absolute;\n    left: var(--active-tab-left);\n    bottom: -1px;\n    width: var(--active-tab-width);\n    height: 2px;\n    border-radius: var(--kiln-radius-pill);\n    background: var(--kiln-color-accent);\n    transition: left var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      width var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-tabs-indicator[data-orientation=\"vertical\"] {\n    left: -1px;\n    top: var(--active-tab-top);\n    bottom: auto;\n    width: 2px;\n    height: var(--active-tab-height);\n    transition: top var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      height var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-tabs-indicator:not([data-visible]) {\n    visibility: hidden;\n  }\n  .k-tabs-indicator[data-activation-direction=\"none\"] {\n    transition: none;\n  }\n\n  /* All panels in one cell: they overlap while one fades out and the next in. */\n  .k-tabs-panel {\n    grid-row: 2;\n    grid-column: 1;\n    transition: opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-tabs[data-orientation=\"vertical\"] > .k-tabs-panel {\n    grid-row: 1;\n    grid-column: 2;\n  }\n  .k-tabs-panel:is([data-starting-style], [data-ending-style]) {\n    opacity: 0;\n  }\n  .k-tabs-panel:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 4px;\n    border-radius: var(--kiln-radius-chip);\n  }\n}\n"
+    }
+  ]
+}

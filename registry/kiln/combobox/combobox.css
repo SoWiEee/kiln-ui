@@ -1,0 +1,107 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-combobox-label {
+    display: block;
+    margin-bottom: var(--kiln-space-xs);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-caption);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--kiln-color-fg);
+  }
+  .k-combobox-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  /* Room for the two buttons at the end of the field. */
+  .k-combobox-control .k-combobox-input {
+    padding-inline-end: calc(var(--kiln-space-xs) + 2 * 28px + var(--kiln-space-2xs));
+  }
+  .k-combobox-button {
+    position: absolute;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kiln-radius-pill);
+    background: transparent;
+    color: var(--kiln-color-fg-muted);
+    cursor: pointer;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-combobox-button::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask: var(--k-icon) center / contain no-repeat;
+  }
+  .k-combobox-trigger {
+    --k-icon: var(--kiln-icon-chevron-down);
+    inset-inline-end: var(--kiln-space-xs);
+  }
+  .k-combobox-trigger::before {
+    transition: rotate var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-combobox-trigger[data-open]::before {
+    rotate: 180deg;
+  }
+  .k-combobox-clear {
+    --k-icon: var(--kiln-icon-x);
+    inset-inline-end: calc(var(--kiln-space-xs) + 28px + var(--kiln-space-2xs));
+  }
+  .k-combobox-button:hover:not([data-disabled]) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
+    color: var(--kiln-color-fg);
+  }
+  .k-combobox-button:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 1px;
+  }
+  @media (forced-colors: active) {
+    .k-combobox-button::before {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+
+  .k-combobox-list {
+    margin: 0;
+    padding: 0;
+    outline: none;
+  }
+  .k-combobox-item[data-selected] {
+    font-weight: 600;
+  }
+  .k-combobox-indicator:not([data-selected]) {
+    visibility: hidden;
+  }
+  .k-combobox-indicator::before {
+    content: "";
+    width: 1.1em;
+    height: 1.1em;
+    background-color: currentColor;
+    mask: var(--kiln-icon-check) center / contain no-repeat;
+  }
+  /* The matched part of a label: bold and underlined, never color alone. */
+  .k-combobox-item-text mark {
+    background: none;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--kiln-color-accent);
+    text-underline-offset: 0.2em;
+  }
+  .k-combobox-empty {
+    padding: var(--kiln-space-xs) var(--kiln-space-sm);
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+  }
+}

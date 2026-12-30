@@ -15,7 +15,7 @@ withDefaults(
 </script>
 
 <template>
-  <Button class="k-button" :data-variant="variant" :data-size="size">
+  <Button class="k-button" data-kiln :data-variant="variant" :data-size="size">
     <slot />
   </Button>
 </template>

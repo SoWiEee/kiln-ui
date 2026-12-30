@@ -1,0 +1,22 @@
+/* A Kiln line icon: one of the --kiln-icon-* masks, painted in the text color.
+   Set --k-icon to the mask (KIcon does). Components that draw an icon in a
+   pseudo-element reuse the same three declarations. */
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-icon {
+    display: inline-block;
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: -0.25em;
+    background-color: currentColor;
+    mask: var(--k-icon) center / contain no-repeat;
+  }
+  /* Forced colors drop background colors; keep the mark visible. */
+  @media (forced-colors: active) {
+    .k-icon {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
