@@ -6,17 +6,21 @@ Vue components in the Kiln 窯色 design system, built on [UI SDK](https://githu
 - **Look** comes from Kiln tokens: warm palette, Noto Serif TC / Noto Sans TC, soft radii.
 - **Motion** comes from named spring presets, compiled to CSS `linear()` easings, off under `prefers-reduced-motion`.
 
-> Status: scaffold. One component (Button). UI SDK is beta and pinned to `0.1.0-beta.26`.
+> Components: Button, Dialog, Select, Field, Input, Textarea, Checkbox, Switch, Radio, Toast, Menu, Tooltip. UI SDK is beta and pinned to `0.1.0-beta.26`.
 
 ## Use it in a project
 
 The registry is served straight from this repository, so the repository has to be public and the files have to be on `main`.
 
-1. Add the Button (this also adds the Kiln theme file and installs `@ui-sdk/vue` and `@ui-sdk/core`):
+1. Add components. Each one also adds the Kiln theme file and installs `@ui-sdk/vue` and `@ui-sdk/core`:
 
    ```bash
    npx shadcn-vue@latest add https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json
    ```
+
+   Swap `button` for any of: `dialog`, `select`, `field`, `input`, `textarea`, `checkbox`, `switch`, `radio`, `toast`, `menu`, `tooltip`.
+
+   For Toast, place one `KToastRegion` near your app root (give it an `aria-label`), then call `toast()` from anywhere.
 
 2. At the top of your global stylesheet, in this order:
 

@@ -17,15 +17,314 @@
       ]
     },
     {
+      "name": "kiln-styled",
+      "type": "registry:ui",
+      "title": "Kiln helpers",
+      "description": "Shared helpers: styled() wraps a UI SDK part with a Kiln class and default props; popup.css, choice.css and control.css hold styles shared by several components.",
+      "dependencies": [
+        "vue"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/kiln-styled/styled.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/popup.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/choice.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/control.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
       "description": "Kiln button on top of the UI SDK Button behavior.",
-      "dependencies": ["@ui-sdk/vue@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
-      "registryDependencies": ["{{registry}}/kiln-theme.json"],
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json"
+      ],
       "files": [
         {
           "path": "registry/kiln/button/KButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/button/button.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Kiln dialog on top of the UI SDK Dialog behavior. Panel enters on the gentle spring.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json",
+        "{{registry}}/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/dialog/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/dialog/dialog.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Kiln field label, description and error on top of UI SDK Field.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/field/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/field/field.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Kiln select on top of the UI SDK Select behavior, with virtual focus by default. Pair with field for a label and errors.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/select/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/select/select.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Kiln text input and input group with a clear button, on UI SDK Input.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/input/input.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Kiln textarea on UI SDK Textarea.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/textarea/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/textarea/textarea.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Kiln checkbox (accent fill, check pops in on the snappy spring) on UI SDK Checkbox.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/checkbox/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/checkbox/checkbox.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Kiln switch (thumb slides on the snappy spring) on UI SDK Switch.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/switch/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/switch/switch.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Kiln radio group on UI SDK RadioGroup.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/radio/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/radio/radio.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Kiln toast stack on UI SDK Toast; motion on the gentle spring. Errors carry a mark, not only color.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json",
+        "{{registry}}/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/toast/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/toast/toast.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Kiln menu button on UI SDK Menu, sharing the popup look with Select.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json",
+        "{{registry}}/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/menu/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Kiln tooltip (inverse bubble, 400ms hover delay) on UI SDK Tooltip.",
+      "dependencies": [
+        "@ui-sdk/vue@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/tooltip/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/tooltip/tooltip.css",
           "type": "registry:ui"
         }
       ]

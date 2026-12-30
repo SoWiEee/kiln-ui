@@ -1,0 +1,49 @@
+@layer kiln.components {
+  .k-switch {
+    --k-switch-pad: 3px;
+    --k-switch-thumb: 16px;
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    width: 40px;
+    height: calc(var(--k-switch-thumb) + 2 * var(--k-switch-pad) + 2px);
+    padding: var(--k-switch-pad);
+    border: 1px solid transparent;
+    border-radius: var(--kiln-radius-pill);
+    /* Unchecked track uses border-strong so the control stays 3:1 against the page. */
+    background: var(--kiln-color-border-strong);
+    cursor: inherit;
+    transition: background-color 150ms ease-out;
+  }
+  .k-switch[data-checked] {
+    background: var(--kiln-color-accent);
+  }
+  .k-switch:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-switch[data-invalid] {
+    border-color: var(--kiln-color-danger-text);
+  }
+  .k-switch[data-disabled] {
+    background: var(--kiln-color-disabled-bg);
+  }
+
+  .k-switch-thumb {
+    display: block;
+    width: var(--k-switch-thumb);
+    height: var(--k-switch-thumb);
+    border-radius: var(--kiln-radius-pill);
+    background: var(--kiln-color-on-accent);
+    box-shadow: 0 1px 2px rgb(58 34 27 / 0.25);
+    transition: translate var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-switch-thumb[data-checked] {
+    translate: calc(40px - 2 * var(--k-switch-pad) - 2px - var(--k-switch-thumb)) 0;
+  }
+  .k-switch-thumb[data-disabled] {
+    background: var(--kiln-color-disabled-fg);
+  }
+}

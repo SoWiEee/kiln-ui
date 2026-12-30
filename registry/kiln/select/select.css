@@ -1,0 +1,70 @@
+@layer kiln.components {
+  .k-select-label {
+    display: block;
+    margin-bottom: var(--kiln-space-xs);
+    font-size: var(--kiln-text-caption);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--kiln-color-fg);
+  }
+
+  .k-select-trigger {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kiln-space-s);
+    min-width: 220px;
+    min-height: 40px;
+    padding: 0 var(--kiln-space-sm);
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    text-align: start;
+    cursor: pointer;
+  }
+  /* Chevron drawn in CSS, so the trigger needs no icon. */
+  .k-select-trigger::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+    transition: rotate var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      margin var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-select-trigger[data-open]::after {
+    rotate: 225deg;
+    margin-top: 4px;
+  }
+  .k-select-trigger:hover:not([data-disabled]) {
+    background: var(--kiln-color-surface-muted);
+  }
+  .k-select-trigger:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-select-trigger[data-placeholder] .k-select-value,
+  .k-select-value[data-placeholder] {
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-select-trigger[aria-invalid="true"] {
+    border-color: var(--kiln-color-danger-text);
+    border-width: 2px;
+  }
+  .k-select-trigger[data-disabled] {
+    background: var(--kiln-color-disabled-bg);
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .k-select-item[data-selected] {
+    font-weight: 600;
+  }
+}

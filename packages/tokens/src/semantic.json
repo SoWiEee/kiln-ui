@@ -14,10 +14,15 @@
       "on-primary": "warm-ink",
       "accent": "paper-accent",
       "focus-ring": "paper-accent",
-      "danger": "#a3303a",
-      "on-danger": "warm-paper",
+      "danger": "#f28b82",
+      "on-danger": "paper-ink",
       "disabled-bg": "paper-tint",
-      "disabled-fg": "paper-muted"
+      "disabled-fg": "paper-muted",
+      "danger-text": "#ad352b",
+      "overlay": "rgb(58 34 27 / 0.45)",
+      "on-accent": "warm-paper",
+      "inverse-bg": "paper-ink",
+      "inverse-fg": "paper-ground"
     },
     "dark": {
       "bg": "ember-ground",
@@ -35,26 +40,134 @@
       "danger": "#f28b82",
       "on-danger": "ember-ground",
       "disabled-bg": "ember-raised",
-      "disabled-fg": "ember-muted"
+      "disabled-fg": "ember-muted",
+      "danger-text": "#f28b82",
+      "overlay": "rgb(0 0 0 / 0.6)",
+      "on-accent": "ember-on-accent",
+      "inverse-bg": "ember-text",
+      "inverse-fg": "ember-ground"
     }
   },
   "additions": {
-    "danger": "Kiln has no danger color. warm-blush-deep and paper-accent sit too close to the brand rust, so an error would read as emphasis. Proposed values, pending design review."
+    "danger": "Kiln has no danger color. #f28b82 chosen by the design owner, used as a fill with dark text (6.2:1 light, 7.0:1 dark).",
+    "danger-text": "#f28b82 is 2.2:1 as text on the light ground, so light theme uses #ad352b, same hue darkened to 5.8:1. Its hue is close to paper-accent, so never signal an error by color alone.",
+    "overlay": "Dialog backdrop. Kiln has none; warm ink at 45% (light) and black at 60% (dark)."
   },
   "contrast": [
-    { "fg": "fg", "bg": "bg", "min": 4.5 },
-    { "fg": "fg", "bg": "surface", "min": 4.5 },
-    { "fg": "fg-muted", "bg": "bg", "min": 4.5 },
-    { "fg": "fg-muted", "bg": "surface", "min": 4.5 },
-    { "fg": "on-primary", "bg": "primary", "min": 4.5 },
-    { "fg": "on-primary", "bg": "primary-hover", "min": 4.5 },
-    { "fg": "on-danger", "bg": "danger", "min": 4.5 },
-    { "fg": "danger", "bg": "bg", "min": 4.5 },
-    { "fg": "accent", "bg": "bg", "min": 4.5 },
-    { "fg": "border-strong", "bg": "bg", "min": 3, "why": "WCAG 1.4.11: control boundaries need 3:1" },
-    { "fg": "focus-ring", "bg": "bg", "min": 3, "why": "WCAG 2.4.13 focus indicator" },
-    { "fg": "focus-ring", "bg": "surface", "min": 3 },
-    { "fg": "disabled-fg", "bg": "disabled-bg", "min": 3, "why": "Disabled text is exempt from WCAG, but keep it legible" }
+    {
+      "fg": "fg",
+      "bg": "bg",
+      "min": 4.5
+    },
+    {
+      "fg": "fg",
+      "bg": "surface",
+      "min": 4.5
+    },
+    {
+      "fg": "fg-muted",
+      "bg": "bg",
+      "min": 4.5
+    },
+    {
+      "fg": "fg-muted",
+      "bg": "surface",
+      "min": 4.5
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
+      "min": 4.5
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary-hover",
+      "min": 4.5
+    },
+    {
+      "fg": "accent",
+      "bg": "bg",
+      "min": 4.5
+    },
+    {
+      "fg": "border-strong",
+      "bg": "bg",
+      "min": 3,
+      "why": "WCAG 1.4.11: control boundaries need 3:1"
+    },
+    {
+      "fg": "focus-ring",
+      "bg": "bg",
+      "min": 3,
+      "why": "WCAG 2.4.13 focus indicator"
+    },
+    {
+      "fg": "focus-ring",
+      "bg": "surface",
+      "min": 3
+    },
+    {
+      "fg": "disabled-fg",
+      "bg": "disabled-bg",
+      "min": 3,
+      "why": "Disabled text is exempt from WCAG, but keep it legible"
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "min": 4.5
+    },
+    {
+      "fg": "danger-text",
+      "bg": "bg",
+      "min": 4.5
+    },
+    {
+      "fg": "danger-text",
+      "bg": "surface",
+      "min": 4.5
+    },
+    {
+      "fg": "danger-text",
+      "bg": "surface-muted",
+      "min": 4.5
+    },
+    {
+      "fg": "fg",
+      "bg": "surface-muted",
+      "min": 4.5,
+      "why": "highlighted Select item"
+    },
+    {
+      "fg": "accent",
+      "bg": "surface",
+      "min": 3,
+      "why": "Select item check mark (graphic)"
+    },
+    {
+      "fg": "border-strong",
+      "bg": "surface",
+      "min": 3,
+      "why": "control border on a card"
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "min": 4.5,
+      "why": "checkbox check mark and switch thumb on the checked fill"
+    },
+    {
+      "fg": "on-accent",
+      "bg": "border-strong",
+      "min": 3,
+      "why": "switch thumb on the unchecked track"
+    },
+    {
+      "fg": "inverse-fg",
+      "bg": "inverse-bg",
+      "min": 4.5,
+      "why": "tooltip text"
+    }
   ],
   "radius": {
     "chip": "4px",

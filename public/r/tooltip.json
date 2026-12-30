@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Kiln tooltip (inverse bubble, 400ms hover delay) on UI SDK Tooltip.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "tooltip/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Tooltip: UI SDK Tooltip (opens on hover after a delay and at once on\n// focus, Escape, names or describes its trigger) with Kiln styles.\n// See @ui-sdk/vue/docs/components/tooltip.md. Plain text only inside.\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@ui-sdk/vue/tooltip\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./tooltip.css\"\n\n/** Kiln default: opens after 400ms of hover (UI SDK default is 600ms). */\nexport const KTooltip = styled(Tooltip, \"\", { delay: 400 })\nexport const KTooltipTrigger = TooltipTrigger\nexport const KTooltipContent = styled(TooltipContent, \"k-tooltip\")\n"
+    },
+    {
+      "path": "tooltip/tooltip.css",
+      "type": "registry:ui",
+      "content": "@layer kiln.components {\n  .k-tooltip {\n    box-sizing: border-box;\n    max-width: 280px;\n    margin: 0;\n    padding: var(--kiln-space-2xs) var(--kiln-space-xs);\n    border: 0;\n    border-radius: var(--kiln-radius-chip);\n    background: var(--kiln-color-inverse-bg);\n    color: var(--kiln-color-inverse-fg);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-caption);\n    line-height: 1.5;\n    letter-spacing: 0.02em;\n    transform-origin: var(--transform-origin);\n    transition:\n      opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-tooltip:is([data-starting-style], [data-ending-style]) {\n    opacity: 0;\n    scale: 0.92;\n  }\n}\n"
+    }
+  ]
+}

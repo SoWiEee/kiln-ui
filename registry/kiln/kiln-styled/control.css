@@ -1,0 +1,38 @@
+/* Shared look for text controls (Input, Textarea): border, surface, focus
+   ring, invalid and disabled states. */
+@layer kiln.components {
+  .k-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: var(--kiln-space-xs) var(--kiln-space-sm);
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .k-control::placeholder {
+    color: var(--kiln-color-fg-muted);
+    opacity: 1;
+  }
+  .k-control:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-control[aria-invalid="true"] {
+    border-color: var(--kiln-color-danger-text);
+    border-width: 2px;
+  }
+  .k-control[data-disabled] {
+    background: var(--kiln-color-disabled-bg);
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+  .k-control[data-readonly] {
+    background: var(--kiln-color-surface-muted);
+  }
+}

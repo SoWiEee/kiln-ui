@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "Kiln text input and input group with a clear button, on UI SDK Input.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "input/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Input: UI SDK Input (native <input>, Field wiring, clear button) with\n// Kiln styles. See @ui-sdk/vue/docs/components/input.md.\nimport { Input, InputClear, InputGroup } from \"@ui-sdk/vue/input\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/control.css\"\nimport \"./input.css\"\n\nexport const KInput = styled(Input, \"k-control k-input\")\n/** Holds an input with text or buttons around it, drawn as one control. */\nexport const KInputGroup = styled(InputGroup, \"k-input-group\")\n/** Empties the input. Give it an aria-label in the page's language. */\nexport const KInputClear = styled(InputClear, \"k-input-clear\")\n"
+    },
+    {
+      "path": "input/input.css",
+      "type": "registry:ui",
+      "content": "@layer kiln.components {\n  .k-input-group {\n    position: relative;\n    display: flex;\n    align-items: center;\n    width: 100%;\n  }\n  .k-input-group .k-input {\n    padding-inline-end: calc(var(--kiln-space-sm) + 28px);\n  }\n  .k-input-clear {\n    position: absolute;\n    inset-inline-end: var(--kiln-space-xs);\n    display: inline-grid;\n    place-items: center;\n    width: 28px;\n    height: 28px;\n    padding: 0;\n    border: 0;\n    border-radius: var(--kiln-radius-pill);\n    background: transparent;\n    color: var(--kiln-color-fg-muted);\n    font: inherit;\n    cursor: pointer;\n    transition: opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),\n      scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  .k-input-clear:hover {\n    background: var(--kiln-color-surface-muted);\n    color: var(--kiln-color-fg);\n  }\n  .k-input-clear:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 1px;\n  }\n  /* Hidden while empty, so it is never a dead control. */\n  .k-input-clear:not([data-filled]) {\n    opacity: 0;\n    scale: 0.6;\n    pointer-events: none;\n    visibility: hidden;\n  }\n}\n"
+    }
+  ]
+}

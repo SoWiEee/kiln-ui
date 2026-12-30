@@ -1,10 +1,21 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import KButton from "@kiln/button/KButton.vue"
+import {
+  KToast,
+  KToastAction,
+  KToastClose,
+  KToastDescription,
+  KToastRegion,
+  KToastTitle,
+} from "@kiln/toast"
+import ButtonSection from "./sections/ButtonSection.vue"
+import DialogSection from "./sections/DialogSection.vue"
+import FeedbackSection from "./sections/FeedbackSection.vue"
+import FormSection from "./sections/FormSection.vue"
+import SelectSection from "./sections/SelectSection.vue"
 
-const presses = ref(0)
 const theme = ref<"light" | "dark">("light")
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function toggleTheme() {
   theme.value = theme.value === "light" ? "dark" : "light"
@@ -15,27 +26,25 @@ function toggleTheme() {
 <template>
   <main class="page">
     <h1>Kiln UI</h1>
-
-    <section aria-labelledby="buttons">
-      <h2 id="buttons">Button</h2>
-      <div class="row">
-        <KButton data-testid="primary" @click="presses++">主要按鈕</KButton>
-        <KButton variant="secondary">次要按鈕</KButton>
-        <KButton variant="ghost">文字按鈕</KButton>
-        <KButton variant="danger">刪除</KButton>
-        <KButton size="sm">小按鈕</KButton>
-        <KButton disabled>停用</KButton>
-        <KButton data-testid="pending" pending-announcement="儲存中" @click="() => wait(800)">
-          儲存
-        </KButton>
-      </div>
-      <p data-testid="presses">按了 {{ presses }} 次</p>
-    </section>
+    <ButtonSection />
+    <DialogSection />
+    <SelectSection />
+    <FormSection />
+    <FeedbackSection />
 
     <KButton variant="secondary" data-testid="theme" @click="toggleTheme">
       切換為{{ theme === "light" ? "深色" : "淺色" }}
     </KButton>
   </main>
+
+  <KToastRegion aria-label="通知">
+    <KToast>
+      <KToastTitle />
+      <KToastDescription />
+      <KToastAction />
+      <KToastClose aria-label="關閉通知">✕</KToastClose>
+    </KToast>
+  </KToastRegion>
 </template>
 
 <style>
@@ -49,10 +58,34 @@ function toggleTheme() {
   font-size: var(--kiln-text-display);
   letter-spacing: 0.06em;
 }
+.page section {
+  margin-bottom: var(--kiln-space-l);
+}
 .row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--kiln-space-s);
   align-items: center;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kiln-space-s);
+}
+.stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiln-space-xs);
+}
+.form {
+  max-width: 420px;
+  align-items: stretch;
+}
+.group-label {
+  margin: 0;
+  font-size: var(--kiln-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 </style>
