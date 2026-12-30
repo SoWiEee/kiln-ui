@@ -73,6 +73,11 @@ export const KCalendar = defineComponent({
   },
   setup(props, { attrs, slots }) {
     const month = () => kilnMonth({ previous: props.previousLabel, next: props.nextLabel })()
-    return () => h(Calendar, mergeProps(attrs, { class: "k-calendar" }), { default: slots.default ?? month })
+    // Kiln default: narrow weekday headers (日 一 二, S M T). zh-TW's short form
+    // (週日 週一) crowds a 7-column grid; screen readers still hear full names.
+    return () =>
+      h(Calendar, mergeProps({ weekdayFormat: "narrow" }, attrs, { class: "k-calendar" }), {
+        default: slots.default ?? month,
+      })
   },
 })

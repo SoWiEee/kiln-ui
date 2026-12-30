@@ -31,7 +31,8 @@ export {
   CalendarNext as KDatePickerNext,
   CalendarPrevious as KDatePickerPrevious,
 } from "@ui-sdk/vue/date-picker"
-export const KDatePicker = refined(DatePicker, "k-date-picker")
+/** Kiln default: narrow weekday headers, as on KCalendar. */
+export const KDatePicker = refined(DatePicker, "k-date-picker", { weekdayFormat: "narrow" })
 export const KDatePickerInput = refined(DatePickerInput, "k-control k-date-picker-input")
 /** Draws Kiln's calendar icon. Give it an aria-label, like 選擇日期. */
 export const KDatePickerTrigger = refined(DatePickerTrigger, "k-icon-button k-date-picker-trigger")

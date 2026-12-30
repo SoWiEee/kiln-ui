@@ -36,20 +36,27 @@ const shown = computed(() => {
     .filter((g) => g.entries.length)
 })
 
-// The entry in view is marked in the sidebar with aria-current.
+// The entry in view is marked in the sidebar with aria-current: the last
+// section whose top has passed a line 30% down the window.
 const current = ref("")
-let observer: IntersectionObserver | undefined
+let frame = 0
+function track() {
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(() => {
+    const line = innerHeight * 0.3
+    let id = ""
+    for (const el of document.querySelectorAll<HTMLElement>(".doc")) {
+      if (el.getBoundingClientRect().top <= line) id = el.id
+      else break
+    }
+    current.value = id
+  })
+}
 onMounted(() => {
-  observer = new IntersectionObserver(
-    (seen) => {
-      const top = seen.filter((s) => s.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-      if (top) current.value = top.target.id
-    },
-    { rootMargin: "0px 0px -70% 0px" },
-  )
-  document.querySelectorAll(".doc").forEach((el) => observer!.observe(el))
+  addEventListener("scroll", track, { passive: true })
+  track()
 })
-onUnmounted(() => observer?.disconnect())
+onUnmounted(() => removeEventListener("scroll", track))
 
 const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
 </script>

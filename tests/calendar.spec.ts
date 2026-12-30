@@ -12,6 +12,12 @@ test("the heading shows the month in zh-TW and days read as bare numbers", async
   await expect(selected(page)).toHaveText("11")
 })
 
+test("weekday headers are narrow (日 一 二) and read in full", async ({ page }) => {
+  const headers = grid(page).getByRole("columnheader")
+  await expect(headers.first()).toHaveText("日")
+  await expect(headers.first()).toHaveAccessibleName(/星期日/)
+})
+
 test("previous and next change the month; their names are Chinese", async ({ page }) => {
   await cal(page).getByRole("button", { name: "下個月" }).click()
   await expect(cal(page)).toContainText("2026年12月")
