@@ -6,8 +6,9 @@
    KProse (or any element with class k-prose) and its plain elements are styled.
 
    Three things keep the usual "prose" problems away:
-   - @scope stops at any Kiln part ([data-kiln]). A KCard, KCallout or KTabs placed
-     in the article keeps its own look; nothing here reaches inside it.
+   - @scope stops at any Kiln part ([data-kiln]) and any UI SDK part ([data-slot]).
+     A KCard, KCallout or a plain UI SDK slider placed in the article keeps its own
+     look; nothing here reaches inside it.
    - :where() keeps every selector at zero specificity, so a class you add wins.
    - Blocks are spaced by the column's gap, not margins, so there are no first-child,
      last-child or collapsing-margin special cases. Headings add room above.
@@ -36,7 +37,7 @@
     overflow-wrap: break-word;
   }
 
-  @scope (.k-prose) to ([data-kiln]:not(:scope)) {
+  @scope (.k-prose) to (:is([data-kiln], [data-slot]):not(:scope)) {
     :where(:scope > *) {
       margin: 0;
     }

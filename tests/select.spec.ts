@@ -6,8 +6,9 @@ test.beforeEach(async ({ page }) => {
 })
 
 const combobox = (page: Page) => page.getByRole("combobox", { name: "角色" })
-const listbox = (page: Page) => page.getByRole("listbox")
-const option = (page: Page, name: string) => page.getByRole("option", { name })
+// Named, because the page holds other listboxes (Listbox, Command, Color Picker).
+const listbox = (page: Page) => page.getByRole("listbox", { name: "角色" })
+const option = (page: Page, name: string) => listbox(page).getByRole("option", { name })
 
 test("is a combobox named by its label, showing the placeholder", async ({ page }) => {
   await expect(combobox(page)).toBeVisible()

@@ -1,0 +1,34 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-date-picker-input {
+    font-variant-numeric: tabular-nums;
+  }
+  .k-date-picker-input[data-invalid] {
+    border-color: var(--kiln-color-danger-text);
+    box-shadow: inset 0 0 0 1px var(--kiln-color-danger-text);
+  }
+  .k-date-picker-trigger { --k-icon: var(--kiln-icon-calendar); }
+  .k-date-picker-clear { --k-icon: var(--kiln-icon-x); }
+  .k-date-picker-clear[data-empty] { visibility: hidden; }
+  /* web.css draws its own icons in these buttons; Kiln's come from .k-icon-button. */
+  :is(.k-date-picker-trigger, .k-date-picker-clear)::after { content: none; }
+  :is(.k-date-picker-trigger, .k-date-picker-clear) > svg { display: none; }
+  .k-date-picker-hint {
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+  }
+  .k-date-picker-content {
+    padding: var(--kiln-space-s);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    box-shadow: var(--kiln-shadow-popup);
+    transform-origin: var(--transform-origin);
+    transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle),
+      scale var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+  }
+  .k-date-picker-content:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+}

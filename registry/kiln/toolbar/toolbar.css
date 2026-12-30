@@ -1,0 +1,68 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-toolbar {
+    --k-toolbar-pad: var(--kiln-space-2xs);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+    padding: var(--k-toolbar-pad);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: calc(var(--kiln-radius-control) + var(--k-toolbar-pad));
+    background: var(--kiln-color-surface);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-toolbar[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .k-toolbar-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+  }
+  /* A toggle group inside a toolbar drops its own frame: the toolbar is the frame. */
+  .k-toolbar .k-toggle-group {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .k-toolbar .k-toggle {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0 var(--kiln-space-xs);
+  }
+  .k-toolbar-separator {
+    align-self: stretch;
+    width: 1px;
+    margin: var(--kiln-space-2xs) var(--kiln-space-2xs);
+    background: var(--kiln-color-border);
+  }
+  .k-toolbar[data-orientation="vertical"] .k-toolbar-separator {
+    width: auto;
+    height: 1px;
+  }
+  .k-toolbar-link {
+    padding: 0 var(--kiln-space-xs);
+    border-radius: var(--kiln-radius-chip);
+    color: var(--kiln-color-accent);
+    font-weight: 500;
+    text-underline-offset: 0.2em;
+  }
+  .k-toolbar-link:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-toolbar-input {
+    width: auto;
+    min-height: 32px;
+    padding-block: 0;
+  }
+  .k-toolbar-input:only-child,
+  .k-toolbar .k-toolbar-input {
+    flex: 1;
+    min-width: 8rem;
+  }
+}

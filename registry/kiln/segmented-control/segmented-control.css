@@ -1,0 +1,70 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-segmented {
+    --k-segmented-pad: 3px;
+    position: relative;
+    display: inline-flex;
+    padding: var(--k-segmented-pad);
+    border-radius: calc(var(--kiln-radius-control) + var(--k-segmented-pad));
+    background: var(--kiln-color-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--kiln-color-border);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    isolation: isolate;
+  }
+  .k-segmented[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+  .k-segmented-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kiln-space-xs);
+    min-height: 34px;
+    margin: 0;
+    padding: 0 var(--kiln-space-s);
+    border: 0;
+    border-radius: var(--kiln-radius-control);
+    background: transparent;
+    color: var(--kiln-color-fg-muted);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-segmented-item:hover:not([data-disabled], [data-checked]) {
+    color: var(--kiln-color-fg);
+  }
+  .k-segmented-item[data-checked] {
+    color: var(--kiln-color-fg);
+  }
+  .k-segmented-item:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 0;
+  }
+  .k-segmented-item[data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+  /* Physical coordinates, as UI SDK measures them. */
+  .k-segmented-indicator {
+    position: absolute;
+    z-index: 0;
+    left: var(--segmented-control-indicator-left);
+    top: var(--segmented-control-indicator-top);
+    width: var(--segmented-control-indicator-width);
+    height: var(--segmented-control-indicator-height);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    /* A hairline in border-strong marks the checked item; Kiln adds no shadow here. */
+    box-shadow: 0 0 0 1px var(--kiln-color-border-strong);
+    transition-property: left, top, width, height;
+    transition-duration: var(--kiln-duration-snappy);
+    transition-timing-function: var(--kiln-ease-snappy);
+  }
+  .k-segmented-indicator:not([data-visible]) {
+    display: none;
+  }
+}

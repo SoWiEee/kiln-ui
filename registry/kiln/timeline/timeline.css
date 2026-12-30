@@ -1,0 +1,80 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-timeline {
+    display: grid;
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-timeline[data-orientation="horizontal"] {
+    grid-template-columns: repeat(var(--timeline-count, 1), minmax(0, 1fr));
+  }
+  .k-timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: var(--kiln-space-s);
+    align-content: start;
+    padding-block-end: var(--kiln-space-m);
+    border-radius: var(--kiln-radius-control);
+    outline: none;
+  }
+  .k-timeline-item:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 4px;
+  }
+  .k-timeline-item > :not(.k-timeline-marker, .k-timeline-connector) {
+    grid-column: 2;
+  }
+  .k-timeline-marker {
+    grid-column: 1;
+    grid-row: 1;
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    margin: 0.45em 4px 0;
+    border: 2px solid var(--kiln-color-border-strong);
+    border-radius: 50%;
+    background: var(--kiln-color-surface);
+  }
+  .k-timeline-marker[data-complete] {
+    border-color: var(--kiln-color-accent);
+    background: var(--kiln-color-accent);
+  }
+  .k-timeline-marker[data-current] {
+    border-color: var(--kiln-color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kiln-color-accent) 25%, transparent);
+  }
+  .k-timeline-connector {
+    position: absolute;
+    top: calc(0.45em + 16px);
+    bottom: 4px;
+    inset-inline-start: 9px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--kiln-color-border);
+  }
+  .k-timeline-connector[data-complete] {
+    background: var(--kiln-color-accent);
+  }
+  .k-timeline-item[data-last] > .k-timeline-connector,
+  .k-timeline-item:last-child > .k-timeline-connector {
+    display: none;
+  }
+  .k-timeline-title {
+    font-weight: 500;
+  }
+  .k-timeline-title[data-upcoming] {
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-timeline-time {
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-timeline-description {
+    margin-top: var(--kiln-space-2xs);
+    color: var(--kiln-color-fg-muted);
+    line-height: 1.7;
+  }
+}

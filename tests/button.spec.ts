@@ -28,8 +28,11 @@ test("pending button shows data-pending until its promise settles", async ({ pag
 })
 
 test("keyboard focus shows the Kiln focus ring", async ({ page }) => {
-  await page.keyboard.press("Tab")
+  // Keyboard focus, not script focus: step off the button and Tab back onto it.
   const button = page.getByTestId("primary")
+  await button.focus()
+  await page.keyboard.press("Shift+Tab")
+  await page.keyboard.press("Tab")
   await expect(button).toBeFocused()
   const outline = await button.evaluate((el) => getComputedStyle(el).outlineStyle)
   expect(outline).toBe("solid")

@@ -1,0 +1,86 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: var(--kiln-space-s);
+    row-gap: var(--kiln-space-xs);
+    width: 100%;
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-slider[data-orientation="vertical"] {
+    grid-template-columns: auto;
+    justify-items: center;
+  }
+  .k-slider-value {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-slider-control {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    touch-action: none;
+    cursor: pointer;
+  }
+  .k-slider-control[data-orientation="vertical"] {
+    justify-content: center;
+    width: 28px;
+    height: 10rem;
+  }
+  .k-slider-control[data-disabled] {
+    cursor: not-allowed;
+  }
+  .k-slider-track {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    border-radius: var(--kiln-radius-pill);
+    background: var(--kiln-color-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--kiln-color-border);
+  }
+  .k-slider-track[data-orientation="vertical"] {
+    width: 6px;
+    height: 100%;
+  }
+  .k-slider-indicator {
+    border-radius: inherit;
+    background: var(--kiln-color-accent);
+  }
+  .k-slider-track[data-orientation="horizontal"] .k-slider-indicator {
+    height: 100%;
+  }
+  .k-slider-track[data-orientation="vertical"] .k-slider-indicator {
+    width: 100%;
+  }
+  .k-slider-thumb {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--kiln-color-accent);
+    border-radius: 50%;
+    background: var(--kiln-color-surface);
+    transition: scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-slider-thumb[data-dragging] {
+    scale: 1.1;
+  }
+  .k-slider-thumb:has(:focus-visible) {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-slider-thumb[data-disabled] {
+    border-color: var(--kiln-color-disabled-fg);
+  }
+  .k-slider-track[data-disabled] .k-slider-indicator {
+    background: var(--kiln-color-disabled-fg);
+  }
+}

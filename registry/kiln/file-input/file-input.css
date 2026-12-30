@@ -1,0 +1,74 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-file-input {
+    display: grid;
+    gap: var(--kiln-space-s);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-file-input-dropzone {
+    display: grid;
+    justify-items: center;
+    gap: var(--kiln-space-s);
+    padding: var(--kiln-space-l) var(--kiln-space-m);
+    border: 1px dashed var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg-muted);
+    text-align: center;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      border-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-file-input-dropzone > * {
+    margin: 0;
+  }
+  .k-file-input-dropzone[data-dragging] {
+    border-style: solid;
+    border-color: var(--kiln-color-accent);
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
+    color: var(--kiln-color-fg);
+  }
+  .k-file-input-dropzone[data-drag-reject] {
+    border-color: var(--kiln-color-danger-text);
+  }
+  .k-file-input-dropzone:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-file-input-dropzone[data-disabled] {
+    background: var(--kiln-color-disabled-bg);
+    color: var(--kiln-color-disabled-fg);
+  }
+  .k-file-input-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .k-file-input-list:empty {
+    display: none;
+  }
+  .k-file-input-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--kiln-space-s);
+    min-height: 44px;
+    padding: 0 var(--kiln-space-xs) 0 var(--kiln-space-sm);
+    border-block-end: 1px solid var(--kiln-color-border);
+  }
+  .k-file-input-item > :first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* The size column: muted, tabular, right-aligned so sizes line up. */
+  .k-file-input-item > :nth-child(2) {
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .k-file-input-remove { --k-icon: var(--kiln-icon-x); }
+}

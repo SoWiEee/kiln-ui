@@ -6,7 +6,8 @@ test.beforeEach(async ({ page }) => {
 })
 
 const input = (page: Page) => page.getByRole("combobox", { name: "城市" })
-const listbox = (page: Page) => page.getByRole("listbox")
+// Named, because the page holds other listboxes (Listbox, Command, Color Picker).
+const listbox = (page: Page) => page.getByRole("listbox", { name: "城市" })
 const option = (page: Page, name: string) => listbox(page).getByRole("option", { name })
 
 test("is a combobox named by its label", async ({ page }) => {

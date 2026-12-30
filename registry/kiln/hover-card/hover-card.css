@@ -1,0 +1,42 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-hover-card-trigger {
+    border-radius: 2px;
+    color: var(--kiln-color-accent);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .k-hover-card-trigger:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-hover-card {
+    box-sizing: border-box;
+    width: min(320px, var(--available-width, 320px));
+    margin: 0;
+    padding: var(--kiln-space-s);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    box-shadow: var(--kiln-shadow-popup);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    line-height: 1.7;
+    transform-origin: var(--transform-origin);
+    transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle),
+      scale var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+  }
+  .k-hover-card:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+  .k-hover-card > * {
+    margin: 0;
+  }
+  .k-hover-card > * + * {
+    margin-top: var(--kiln-space-xs);
+  }
+}

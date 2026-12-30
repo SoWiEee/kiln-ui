@@ -20,3 +20,23 @@ export function styled<T extends Component | string>(
     },
   }) as never
 }
+
+// refined() is styled() for the few large, rarely used widgets (Color Picker,
+// Image Cropper, Resizable, Waterfall and the like). It adds the Kiln class but
+// not data-kiln, so UI SDK's web.css still lays the widget out, in Kiln colors
+// through kiln-bridge, and the Kiln class only refines it (kiln.components is a
+// later layer, so it wins). A refined part needs kiln-bridge/web.css loaded.
+export function refined<T extends Component | string>(
+  component: T,
+  className: string,
+  defaults: Record<string, unknown> = {},
+): T extends string ? Component : T {
+  const name = typeof component === "string" ? component : (component as { name?: string }).name
+  return defineComponent({
+    name: `KilnRefined${name ?? "Part"}`,
+    inheritAttrs: false,
+    setup(_, { attrs, slots }) {
+      return () => h(component as Component, mergeProps(defaults, attrs, { class: className }), slots)
+    },
+  }) as never
+}

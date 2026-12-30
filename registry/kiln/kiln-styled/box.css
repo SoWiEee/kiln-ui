@@ -1,0 +1,106 @@
+/* Kiln box: one control drawn around several parts (Number Input, Password
+   Input, Date and Time Input). It borrows .k-control's look and moves the focus
+   ring to the box, so the ring wraps the whole field, buttons included.
+   .k-box-input is a bare native input inside it; .k-icon-button a 28px button
+   that draws the Kiln icon named in --k-icon. */
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-box {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+    width: 100%;
+    min-height: 40px;
+    padding: 0 var(--kiln-space-2xs);
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    line-height: 1.5;
+  }
+  .k-box:has(:focus-visible:not(.k-icon-button)) {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-box:is([data-invalid], :has([aria-invalid="true"])) {
+    border-color: var(--kiln-color-danger-text);
+    box-shadow: inset 0 0 0 1px var(--kiln-color-danger-text);
+  }
+  .k-box[data-disabled] {
+    background: var(--kiln-color-disabled-bg);
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+  .k-box[data-readonly] {
+    background: var(--kiln-color-surface-muted);
+  }
+  .k-box-input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    margin: 0;
+    padding: 0 var(--kiln-space-xs);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: 0.02em;
+    outline: none;
+  }
+  .k-box-input::placeholder {
+    color: var(--kiln-color-fg-muted);
+    opacity: 1;
+  }
+  .k-box-input:disabled {
+    cursor: not-allowed;
+  }
+
+  .k-icon-button {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kiln-radius-chip);
+    background: transparent;
+    color: var(--kiln-color-fg-muted);
+    cursor: pointer;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      transform var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-icon-button::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask: var(--k-icon) center / contain no-repeat;
+  }
+  .k-icon-button:hover:not([data-disabled], :disabled) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+    color: var(--kiln-color-fg);
+  }
+  .k-icon-button:active:not([data-disabled], :disabled) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
+    transform: scale(0.94);
+  }
+  .k-icon-button:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 1px;
+  }
+  .k-icon-button:is([data-disabled], :disabled) {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    .k-icon-button::before {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+}

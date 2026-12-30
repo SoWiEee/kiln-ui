@@ -1,0 +1,52 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-carousel {
+    font-family: var(--kiln-font-sans);
+    color: var(--kiln-color-fg);
+  }
+  .k-carousel-viewport {
+    border-radius: var(--kiln-radius-card);
+  }
+  .k-carousel-viewport:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-carousel-item {
+    border-radius: var(--kiln-radius-card);
+  }
+  .k-carousel-step {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: 50%;
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+  }
+  .k-carousel-previous { --k-icon: var(--kiln-icon-arrow-left); }
+  .k-carousel-next { --k-icon: var(--kiln-icon-arrow-right); }
+  .k-carousel-step::before { rotate: none; }
+  .k-carousel-step:dir(rtl)::before { scale: -1 1; }
+  .k-carousel[data-orientation="vertical"] .k-carousel-step::before { rotate: 90deg; }
+  /* web.css draws its own arrows; Kiln's come from .k-icon-button. */
+  .k-carousel-step::after { content: none; }
+  .k-carousel-dot {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: 50%;
+    background: var(--kiln-color-surface);
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      border-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  /* The current slide's dot is filled, the others hollow: fill, not hue alone. */
+  .k-carousel-dot[data-selected] {
+    border-color: var(--kiln-color-accent);
+    background: var(--kiln-color-accent);
+  }
+  .k-carousel-dot:focus-visible,
+  .k-carousel-play:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}

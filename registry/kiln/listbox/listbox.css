@@ -1,0 +1,46 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-listbox {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-height: 320px;
+    overflow: auto;
+    padding: var(--kiln-space-2xs);
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    outline: none;
+  }
+  .k-listbox[data-orientation="horizontal"] {
+    flex-direction: row;
+  }
+  .k-listbox:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-listbox-item {
+    box-sizing: border-box;
+    min-height: 36px;
+  }
+  .k-listbox-item[data-selected] {
+    font-weight: 500;
+  }
+  .k-listbox[data-modality="keyboard"] .k-listbox-item[data-highlighted] {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-listbox[data-disabled] {
+    background: var(--kiln-color-disabled-bg);
+    color: var(--kiln-color-disabled-fg);
+  }
+  .k-listbox-item-icon {
+    display: inline-flex;
+    width: 1.125em;
+    color: var(--kiln-color-fg-muted);
+  }
+}

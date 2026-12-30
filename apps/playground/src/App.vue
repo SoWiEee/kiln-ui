@@ -1,53 +1,102 @@
 <script setup lang="ts">
-import { ref } from "vue"
-import KButton from "@kiln/button/KButton.vue"
+import { computed, onMounted, onUnmounted, ref, type Component } from "vue"
+import KIcon from "@kiln/icon/KIcon.vue"
+import { KInput } from "@kiln/input"
 import "@kiln/kiln-styled/texture.css"
-import {
-  KToast,
-  KToastAction,
-  KToastClose,
-  KToastDescription,
-  KToastRegion,
-  KToastTitle,
-} from "@kiln/toast"
-import ButtonSection from "./sections/ButtonSection.vue"
-import DialogSection from "./sections/DialogSection.vue"
-import FeedbackSection from "./sections/FeedbackSection.vue"
-import FormSection from "./sections/FormSection.vue"
-import SelectSection from "./sections/SelectSection.vue"
-import BridgeSection from "./sections/BridgeSection.vue"
-import ComboboxSection from "./sections/ComboboxSection.vue"
-import ContentSection from "./sections/ContentSection.vue"
-import DisclosureSection from "./sections/DisclosureSection.vue"
-import OverlaySection from "./sections/OverlaySection.vue"
+import { KToast, KToastAction, KToastClose, KToastDescription, KToastRegion, KToastTitle } from "@kiln/toast"
+import { KToggle } from "@kiln/toggle"
+import { entries, groups, itemCount, registryBase } from "./catalog"
+import DemoBlock from "./DemoBlock.vue"
 
-const theme = ref<"light" | "dark">("light")
+const demos = import.meta.glob<Component>("./demos/*.vue", { eager: true, import: "default" })
+const sources = import.meta.glob<string>("./demos/*.vue", { eager: true, query: "?raw", import: "default" })
+const demo = (id: string) => demos[`./demos/${id}.vue`]
+const source = (id: string) => sources[`./demos/${id}.vue`] ?? ""
+for (const e of entries) if (!demo(e.id)) throw new Error(`playground: no demo file for ${e.id}`)
 
-function toggleTheme() {
-  theme.value = theme.value === "light" ? "dark" : "light"
-  document.documentElement.dataset.theme = theme.value
+const dark = ref(false)
+function setDark(value: boolean) {
+  dark.value = value
+  document.documentElement.dataset.theme = value ? "dark" : "light"
 }
+
+const query = ref("")
+const shown = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return groups
+    .map((g) => ({ ...g, entries: g.entries.filter((e) => !q || `${e.title} ${e.items.join(" ")}`.toLowerCase().includes(q)) }))
+    .filter((g) => g.entries.length)
+})
+
+// The entry in view is marked in the sidebar with aria-current.
+const current = ref("")
+let observer: IntersectionObserver | undefined
+onMounted(() => {
+  observer = new IntersectionObserver(
+    (seen) => {
+      const top = seen.filter((s) => s.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+      if (top) current.value = top.target.id
+    },
+    { rootMargin: "0px 0px -70% 0px" },
+  )
+  document.querySelectorAll(".doc").forEach((el) => observer!.observe(el))
+})
+onUnmounted(() => observer?.disconnect())
+
+const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
 </script>
 
 <template>
+  <a class="skip" href="#content">跳到內容</a>
   <div class="k-grain shell">
-  <main class="page">
-    <h1>Kiln UI</h1>
-    <ButtonSection />
-    <DialogSection />
-    <SelectSection />
-    <FormSection />
-    <FeedbackSection />
-    <ComboboxSection />
-    <DisclosureSection />
-    <OverlaySection />
-    <ContentSection />
-    <BridgeSection />
+    <aside class="side">
+      <div class="brand">
+        <span class="wordmark">Kiln UI</span>
+        <KToggle :pressed="dark" aria-label="深色主題" data-size="sm" data-testid="theme" @pressed-change="setDark">
+          <KIcon :name="dark ? 'moon' : 'sun'" />
+        </KToggle>
+      </div>
+      <KInput v-model="query" type="search" class="side-search" aria-label="篩選元件" placeholder="篩選元件" />
+      <nav aria-label="元件目錄" class="side-nav">
+        <div v-for="g in shown" :key="g.title" class="side-group">
+          <p class="side-group-title">{{ g.title }}</p>
+          <ul>
+            <li v-for="e in g.entries" :key="e.id">
+              <a :href="`#${e.id}`" :lang="e.lang" :aria-current="current === e.id ? 'location' : undefined">{{ e.title }}</a>
+            </li>
+          </ul>
+        </div>
+        <p v-if="!shown.length" class="side-empty">沒有符合的元件</p>
+      </nav>
+    </aside>
 
-    <KButton variant="secondary" data-testid="theme" @click="toggleTheme">
-      切換為{{ theme === "light" ? "深色" : "淺色" }}
-    </KButton>
-  </main>
+    <main id="content" class="main" tabindex="-1">
+      <header class="intro">
+        <h1>Kiln UI</h1>
+        <p class="lead">
+          UI SDK 的行為與無障礙，配上 Kiln 窯色的紙、墨與彈簧動態。用 shadcn-vue 把原始碼複製進你的 Vue 專案，之後隨你改。
+        </p>
+        <dl class="facts">
+          <div><dt>registry 項目</dt><dd>{{ itemCount }}</dd></div>
+          <div><dt>示範</dt><dd>{{ entries.length }}</dd></div>
+          <div><dt>UI SDK</dt><dd>0.1.0-beta.26</dd></div>
+        </dl>
+        <p class="intro-step">先裝主題，再裝要用的元件：</p>
+        <code class="intro-command">{{ themeInstall }}</code>
+      </header>
+
+      <template v-for="g in groups" :key="g.title">
+        <p class="group-title">{{ g.title }}</p>
+        <DemoBlock
+          v-for="e in g.entries"
+          :key="e.id"
+          :entry="e"
+          :index="entries.indexOf(e)"
+          :demo="demo(e.id)"
+          :source="source(e.id)"
+        />
+      </template>
+    </main>
   </div>
 
   <KToastRegion aria-label="通知">
@@ -62,26 +111,180 @@ function toggleTheme() {
 
 <style>
 .shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
   min-height: 100vh;
 }
-.page {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: var(--kiln-space-xl) var(--kiln-space-m);
+.skip {
+  position: absolute;
+  top: var(--kiln-space-xs);
+  left: var(--kiln-space-xs);
+  z-index: 10;
+  padding: var(--kiln-space-xs) var(--kiln-space-s);
+  border-radius: var(--kiln-radius-control);
+  background: var(--kiln-color-inverse-bg);
+  color: var(--kiln-color-inverse-fg);
+  translate: 0 -200%;
 }
-.page h1 {
+.skip:focus-visible {
+  translate: 0 0;
+  outline: 2px solid var(--kiln-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiln-space-s);
+  height: 100vh;
+  overflow-y: auto;
+  padding: var(--kiln-space-m) var(--kiln-space-s);
+  border-right: 1px solid var(--kiln-color-border);
+  background: var(--kiln-color-surface);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--kiln-space-xs);
+}
+.wordmark {
+  font-family: var(--kiln-font-serif);
+  font-size: var(--kiln-text-subtitle);
+  font-weight: 700;
+}
+.side-search {
+  min-height: 36px;
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiln-space-m);
+}
+.side-group-title {
+  margin: 0 0 var(--kiln-space-2xs);
+  padding-inline: var(--kiln-space-xs);
+  color: var(--kiln-color-fg-muted);
+  font-size: var(--kiln-text-caption);
+  font-weight: 600;
+}
+.side-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.side-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-inline: var(--kiln-space-xs);
+  border-radius: var(--kiln-radius-control);
+  color: var(--kiln-color-fg);
+  text-decoration: none;
+  transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+}
+.side-nav a:hover {
+  background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+}
+.side-nav a[aria-current] {
+  background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--kiln-color-accent);
+}
+.side-nav a:focus-visible {
+  outline: 2px solid var(--kiln-color-focus-ring);
+  outline-offset: -2px;
+}
+.side-empty {
+  margin: 0;
+  padding-inline: var(--kiln-space-xs);
+  color: var(--kiln-color-fg-muted);
+}
+
+.main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: var(--kiln-space-xxl) var(--kiln-space-xl);
+  outline: none;
+}
+.intro h1 {
+  margin: 0;
   font-family: var(--kiln-font-serif);
   font-size: var(--kiln-text-display);
-  letter-spacing: 0.06em;
+  line-height: 1.15;
 }
-.page section {
-  margin-bottom: var(--kiln-space-l);
+.lead {
+  max-width: 34em;
+  margin: var(--kiln-space-s) 0 0;
+  font-size: var(--kiln-text-subtitle);
+  line-height: 1.7;
 }
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kiln-space-l);
+  margin: var(--kiln-space-l) 0 0;
+}
+.facts div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.facts dt {
+  color: var(--kiln-color-fg-muted);
+  font-size: var(--kiln-text-caption);
+}
+.facts dd {
+  margin: 0;
+  font-family: var(--kiln-font-numeral);
+  font-size: var(--kiln-text-title);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.intro-step {
+  margin: var(--kiln-space-l) 0 var(--kiln-space-xs);
+  color: var(--kiln-color-fg-muted);
+}
+.intro-command {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: var(--kiln-space-s) var(--kiln-space-m);
+  border-radius: var(--kiln-radius-control);
+  background: var(--kiln-color-inverse-bg);
+  color: var(--kiln-color-inverse-fg);
+  font-family: var(--kiln-font-mono);
+  font-size: var(--kiln-text-caption);
+  line-height: 1.7;
+}
+.group-title {
+  margin: var(--kiln-space-xxl) 0 0;
+  padding-bottom: var(--kiln-space-xs);
+  border-bottom: 2px solid var(--kiln-color-fg);
+  color: var(--kiln-color-fg);
+  font-family: var(--kiln-font-serif);
+  font-size: var(--kiln-text-subtitle);
+  font-weight: 600;
+}
+.group-title + .doc {
+  border-top: 0;
+}
+
+/* Helpers the demos share. */
 .row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--kiln-space-s);
   align-items: center;
+}
+.row.tight {
+  gap: var(--kiln-space-2xs);
 }
 .stack {
   display: flex;
@@ -95,13 +298,33 @@ function toggleTheme() {
   gap: var(--kiln-space-xs);
 }
 .form {
-  max-width: 420px;
+  width: min(420px, 100%);
   align-items: stretch;
+}
+.w-wide {
+  width: 100%;
+}
+.muted {
+  color: var(--kiln-color-fg-muted);
 }
 .group-label {
   margin: 0;
   font-size: var(--kiln-text-caption);
   font-weight: 600;
-  letter-spacing: 0.04em;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--kiln-color-border);
+  }
+  .main {
+    padding: var(--kiln-space-l) var(--kiln-space-m);
+  }
 }
 </style>

@@ -1,0 +1,38 @@
+/* Kiln bar: the track and fill shared by Progress and Meter. */
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    row-gap: var(--kiln-space-xs);
+    column-gap: var(--kiln-space-s);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-bar-label {
+    font-weight: 500;
+  }
+  .k-bar-value {
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-bar-track {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--kiln-radius-pill);
+    background: var(--kiln-color-surface-muted);
+    /* The empty track needs an edge: surface-muted alone is too close to the page. */
+    box-shadow: inset 0 0 0 1px var(--kiln-color-border);
+  }
+  .k-bar-indicator {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--kiln-color-accent);
+    transition: width var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+  }
+}

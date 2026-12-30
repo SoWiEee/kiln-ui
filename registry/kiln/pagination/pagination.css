@@ -1,0 +1,75 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-pagination {
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .k-pagination-link {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kiln-space-xs);
+    min-width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0 var(--kiln-space-xs);
+    border: 0;
+    border-radius: var(--kiln-radius-control);
+    background: transparent;
+    color: var(--kiln-color-fg);
+    font: inherit;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-pagination-link:hover:not([data-disabled], [data-current]) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  .k-pagination-link[data-current] {
+    background: var(--kiln-color-accent);
+    color: var(--kiln-color-on-accent);
+  }
+  .k-pagination-link:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-pagination-link[data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+  .k-pagination-step {
+    padding: 0 var(--kiln-space-sm);
+  }
+  .k-pagination-previous::before,
+  .k-pagination-next::after {
+    content: "";
+    width: 1.125em;
+    height: 1.125em;
+    background-color: currentColor;
+  }
+  .k-pagination-previous::before { mask: var(--kiln-icon-arrow-left) center / contain no-repeat; }
+  .k-pagination-next::after { mask: var(--kiln-icon-arrow-right) center / contain no-repeat; }
+  .k-pagination-previous:dir(rtl)::before,
+  .k-pagination-next:dir(rtl)::after {
+    scale: -1 1;
+  }
+  .k-pagination-ellipsis {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    color: var(--kiln-color-fg-muted);
+  }
+}

@@ -1,0 +1,21 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-trigger-menu-list {
+    margin: 0;
+    padding: 0;
+    outline: none;
+  }
+  .k-trigger-menu-item-icon {
+    display: inline-flex;
+    width: 1.125em;
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-trigger-menu-note {
+    padding: var(--kiln-space-xs) var(--kiln-space-sm);
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+  }
+  .k-trigger-menu-note:empty {
+    display: none;
+  }
+}

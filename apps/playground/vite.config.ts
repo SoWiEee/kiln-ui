@@ -17,8 +17,13 @@ export default defineConfig({
     include: [
       "@ui-sdk/core/testing",
       ...[
-        "accordion", "alert-dialog", "button", "checkbox", "combobox", "dialog", "drawer", "field", "input", "menu",
-        "popover", "progress", "radio", "select", "slider", "switch", "tabs", "textarea", "toast", "tooltip",
+        "accordion", "alert-dialog", "autocomplete", "avatar", "button", "calendar", "carousel", "checkbox",
+        "collapsible", "color-picker", "combobox", "command", "date-input", "date-picker", "dialog", "drawer",
+        "field", "file-input", "hover-card", "image-cropper", "input", "label", "listbox", "menu", "menubar",
+        "meter", "navigation-menu", "number-input", "otp-input", "pagination", "password-input", "popover",
+        "progress", "radio", "rating", "resizable", "scroll-area", "segmented-control", "select", "separator",
+        "slider", "stepper", "switch", "tabs", "textarea", "time-input", "timeline", "toast", "toggle",
+        "token-input", "toolbar", "tooltip", "tree", "trigger-menu", "waterfall",
       ].map(
         (name) => `@ui-sdk/vue/${name}`,
       ),

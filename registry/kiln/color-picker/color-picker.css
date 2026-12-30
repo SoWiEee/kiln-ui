@@ -1,0 +1,33 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-color-picker {
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-color-picker-area,
+  .k-color-picker-canvas {
+    border-radius: var(--kiln-radius-control);
+  }
+  .k-color-picker-thumb:focus-visible,
+  .k-color-picker-thumb:has(:focus-visible) {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-color-picker-swatch,
+  .k-color-picker-swatch-item {
+    border-radius: var(--kiln-radius-chip);
+  }
+  .k-color-picker-swatch-item:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-color-picker-input,
+  .k-color-picker-channel {
+    font-family: var(--kiln-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-color-picker-eye-dropper { --k-icon: var(--kiln-icon-pipette); }
+  /* web.css draws its own eye dropper icon; Kiln's comes from .k-icon-button. */
+  .k-color-picker-eye-dropper::after { content: none; }
+}

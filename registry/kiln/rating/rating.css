@@ -1,0 +1,55 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-rating {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .k-rating-item {
+    --k-rating-size: 24px;
+    position: relative;
+    display: inline-block;
+    width: var(--k-rating-size);
+    height: var(--k-rating-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kiln-radius-chip);
+    background: linear-gradient(
+      to right,
+      var(--kiln-color-accent) calc(var(--rating-fill, 0) * 100%),
+      var(--kiln-color-border-strong) 0
+    );
+    mask: var(--kiln-icon-star) center / contain no-repeat;
+    cursor: pointer;
+    transition: scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-rating-item:dir(rtl) {
+    background: linear-gradient(
+      to left,
+      var(--kiln-color-accent) calc(var(--rating-fill, 0) * 100%),
+      var(--kiln-color-border-strong) 0
+    );
+  }
+  .k-rating-item[data-highlighted] {
+    scale: 1.08;
+  }
+  .k-rating-item:is([data-readonly], [data-disabled]) {
+    cursor: default;
+    scale: 1;
+  }
+  /* The mask clips an outline, so the focus ring is drawn on the root around the focused star. */
+  .k-rating:has(.k-rating-item:focus-visible) {
+    border-radius: var(--kiln-radius-control);
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 4px;
+  }
+  .k-rating-item[data-disabled] {
+    background: var(--kiln-color-disabled-fg);
+  }
+  @media (forced-colors: active) {
+    .k-rating-item {
+      forced-color-adjust: none;
+      background: linear-gradient(to right, Highlight calc(var(--rating-fill, 0) * 100%), GrayText 0);
+    }
+  }
+}

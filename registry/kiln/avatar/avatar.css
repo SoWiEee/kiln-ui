@@ -1,0 +1,31 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-avatar {
+    --k-avatar-size: 40px;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--k-avatar-size);
+    height: var(--k-avatar-size);
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--kiln-color-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--kiln-color-border);
+    vertical-align: middle;
+  }
+  .k-avatar[data-size="sm"] { --k-avatar-size: 32px; }
+  .k-avatar[data-size="lg"] { --k-avatar-size: 56px; }
+  .k-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .k-avatar-fallback {
+    color: var(--kiln-color-fg-muted);
+    font-family: var(--kiln-font-sans);
+    font-size: calc(var(--k-avatar-size) * 0.4);
+    font-weight: 500;
+    line-height: 1;
+  }
+}
