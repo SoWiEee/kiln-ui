@@ -54,3 +54,11 @@ Do not mark a test skipped or loosen an assertion to get a green run. If UI SDK 
 ## Versions
 
 `@ui-sdk/core` and `@ui-sdk/vue` are beta and pinned to an exact version, the same in `registry/package.json`, `apps/playground/package.json` and the `dependencies` of every registry item. Upgrade them all at once, in a pull request of its own, and run the full test suite.
+
+## Repository format: SHA-256
+
+This repository uses SHA-256 git objects, on purpose. Tools that assume SHA-1 fail against it with "mismatched algorithms" or "couldn't find remote ref".
+
+- In GitHub Actions, never use `actions/checkout`. Copy the manual checkout step from `.github/workflows/ci.yml` (`git init --object-format=sha256`, then fetch `github.ref`).
+- Before adding any action or tool that clones, fetches or reads commits (deploy, release, changelog bots), check that it supports SHA-256. If it doesn't, say so in the pull request instead of working around it silently.
+- Local clones need git 2.42 or newer.
