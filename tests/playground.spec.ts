@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { settle } from "./helpers"
 
 test.beforeEach(async ({ page }) => page.goto("/"))
 
@@ -41,4 +42,29 @@ test.describe("on a phone", () => {
     await expect(toc(page)).toBeHidden()
     await expect(page).toHaveURL(/#slider$/)
   })
+})
+
+test("copying shows a check and says so to screen readers", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  const doc = page.locator("#tree")
+  const button = doc.getByRole("button", { name: "複製 Tree 的安裝指令" })
+  await button.click()
+  await expect(doc.getByRole("status")).toHaveText("已複製 Tree 的安裝指令")
+  await expect(button.locator(".k-icon-swap")).toHaveAttribute("data-swapped", "")
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("public/r/tree.json")
+})
+
+test("the theme switch turns the sun into the moon", async ({ page }) => {
+  const toggle = page.getByTestId("theme")
+  const swap = toggle.locator(".k-icon-swap")
+  await expect(swap).not.toHaveAttribute("data-swapped")
+  await toggle.click()
+  await expect(swap).toHaveAttribute("data-swapped", "")
+  await settle(page)
+  const opacities = await swap.locator(".k-icon").evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity))
+  expect(opacities).toEqual(["0", "1"])
+  // The icon shows the state; the pressed toggle stays unfilled (one accent in the chrome).
+  await page.mouse.move(0, 0)
+  await settle(page)
+  expect(await toggle.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)")
 })

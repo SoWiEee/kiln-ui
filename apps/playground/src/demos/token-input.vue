@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldLabel } from "@ui-sdk/vue/field"
+import { KField, KFieldLabel } from "@kiln/field"
 import { KTokenInput, KTokenInputEditor, KTokenInputToken, KTokenInputTokenRemove } from "@kiln/token-input"
 import { KTriggerMenu, KTriggerMenuContent, KTriggerMenuItem, KTriggerMenuList } from "@kiln/trigger-menu"
 
@@ -12,8 +12,8 @@ const people = [
 
 <template>
   <div class="stack form">
-    <Field>
-      <FieldLabel>留言</FieldLabel>
+    <KField>
+      <KFieldLabel>留言</KFieldLabel>
       <KTokenInput :get-token-description="() => '同學'" data-testid="token-input">
         <KTokenInputEditor placeholder="輸入 @ 標記同學" data-testid="token-editor" />
         <KTriggerMenu :triggers="[{ char: '@', type: 'mention', items: people }]">
@@ -37,6 +37,6 @@ const people = [
           </KTokenInputToken>
         </template>
       </KTokenInput>
-    </Field>
+    </KField>
   </div>
 </template>

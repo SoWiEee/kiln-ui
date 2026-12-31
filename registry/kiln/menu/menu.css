@@ -1,0 +1,24 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  /* A submenu trigger ends in Kiln's chevron, pointing where the submenu opens. */
+  .k-menu-sub-trigger::after {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: auto;
+    background-color: var(--kiln-color-fg-muted);
+    mask: var(--kiln-icon-chevron-right) center / contain no-repeat;
+  }
+  .k-menu-sub-trigger:dir(rtl)::after {
+    scale: -1 1;
+  }
+  /* While its submenu is open the trigger keeps the pressed wash, so the path
+     from the item to the panel stays visible. */
+  .k-menu-sub-trigger[data-open] {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), var(--kiln-color-surface));
+  }
+  .k-menu-sub-trigger[data-disabled]::after {
+    background-color: var(--kiln-color-disabled-fg);
+  }
+}

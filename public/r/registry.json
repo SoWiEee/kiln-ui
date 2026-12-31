@@ -311,7 +311,7 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
-      "description": "Kiln menu button on UI SDK Menu, sharing the popup look with Select.",
+      "description": "Kiln menu button on UI SDK Menu, sharing the popup look with Select. Submenus keep a safe triangle so the pointer can travel diagonally into them.",
       "dependencies": [
         "@ui-sdk/vue@0.1.0-beta.26",
         "@ui-sdk/core@0.1.0-beta.26"
@@ -324,6 +324,10 @@
       "files": [
         {
           "path": "registry/kiln/menu/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/menu/menu.css",
           "type": "registry:ui"
         }
       ]
@@ -395,7 +399,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
-      "description": "Kiln line icon (Keyline drawings at Kiln's stroke weight), painted in the text color. Decorative unless given a label.",
+      "description": "Kiln line icon (Keyline drawings at Kiln's stroke weight), painted in the text color. Decorative unless given a label. KIconSwap turns one icon into another with a short blur, for copy into check or sun into moon.",
       "dependencies": [
         "vue"
       ],
@@ -410,6 +414,10 @@
         },
         {
           "path": "registry/kiln/icon/names.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/icon/KIconSwap.vue",
           "type": "registry:ui"
         }
       ]
@@ -1058,6 +1066,10 @@
         },
         {
           "path": "registry/kiln/file-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/file-input/leave.ts",
           "type": "registry:ui"
         }
       ]

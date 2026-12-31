@@ -13,7 +13,7 @@ Read this file before changing anything.
 | `registry/kiln/kiln-styled/` | `styled()` and `refined()` wrap a UI SDK part with a Kiln class and default props (see "styled or refined" below). Shared CSS: `popup.css` (Select, Menu panels and items), `choice.css` (labels around Checkbox, Radio, Switch), `control.css` (Input, Textarea), `box.css` (`.k-box` input groups and `.k-icon-button`, which draws `--k-icon`), `bar.css` (Progress and Meter tracks), `icon.css`, `texture.css`. Reuse these before writing new CSS. |
 | `registry/kiln/kiln-bridge/` | `web.css` is UI SDK's own stylesheet rebuilt so every selector skips `[data-kiln]`, in Kiln colors through `ui-sdk-theme.css`. It styles raw UI SDK parts and the layout of refined components. `scripts/build-ui-sdk-theme.mjs` writes it; never edit it by hand. |
 | `registry.json` | The registry items. `scripts/build-registry.mjs` writes `public/r/*.json` from it. |
-| `apps/playground` | Vite app the tests run against, laid out as a component catalog. `src/demos/<name>.vue` holds one demo per registry entry; `src/catalog.ts` lists them in groups with their titles and descriptions (from `registry.json`); `src/DemoBlock.vue` shows each with its install command and its source. Add every new UI SDK entry to `optimizeDeps.include` in `vite.config.ts`, or the dev server reloads mid-test. |
+| `apps/playground` | Vite app the tests run against, laid out as a component catalog. `src/demos/<name>.vue` holds one demo per registry entry; `src/catalog.ts` lists them in groups with their titles and descriptions (from `registry.json`); `src/DemoBlock.vue` shows each with its install command and its source. `apps/playground/DIRECTION.md` is the catalog's design direction (the unslop pass); read it before changing how the catalog looks. Demos use the Kiln parts (`KField`, not UI SDK's raw `Field`), except the kiln-bridge demo, whose point is the raw parts. Add every new UI SDK entry to `optimizeDeps.include` in `vite.config.ts`, or the dev server reloads mid-test. |
 | `tests/` | Playwright tests, one spec per component. |
 
 ## Before writing a component
@@ -69,7 +69,8 @@ These follow [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, C
 - Transitions use only the named presets: `var(--kiln-duration-<name>) var(--kiln-ease-<name>)` with `gentle`, `snappy` or `bouncy`. Never write spring numbers or a cubic-bezier in a component.
 - `gentle` for surfaces (dialogs, popovers, sheets), `snappy` for presses and toggles, `bouncy` at most once per screen.
 - Reduced motion sets every duration to `0ms` through the tokens. Do not add a separate override in a component.
-- Move things with `translate`, never by animating `left` or `top`. Indicators that UI SDK positions with `--*-left`/`--*-top` variables read them into `translate`. Size changes (`width`, `height`) are allowed only where little or nothing else reflows: an absolutely positioned indicator, a fill inside a fixed-size track (Progress, Meter), a disclosure panel's height (Accordion, Collapsible, Tree), a toast leaving the stack, and the Navigation Menu viewport that UI SDK sizes.
+- Move things with `translate`, never by animating `left` or `top`. Indicators that UI SDK positions with `--*-left`/`--*-top` variables read them into `translate`. Size changes (`width`, `height`) are allowed only where little or nothing else reflows: an absolutely positioned indicator, a fill inside a fixed-size track (Progress, Meter), a disclosure panel's height (Accordion, Collapsible, Tree), a toast leaving the stack, a File Input row leaving the list (`file-input/leave.ts` holds UI SDK's removal until it has faded), and the Navigation Menu viewport that UI SDK sizes.
+- An icon that changes meaning (copy into check, sun into moon, eye into eye-off) swaps with a short blur: `KIconSwap`, or the `.k-icon-swap` rules in `kiln-styled/icon.css` for icons drawn in pseudo-elements. Never snap one mask to another.
 - Nothing loops forever, except the OTP caret blink, and that only under `prefers-reduced-motion: no-preference`.
 - To change the feel of the whole library, change `packages/motion/src/index.ts` and rebuild. Nowhere else.
 
@@ -97,6 +98,7 @@ Test-writing traps already hit here:
 - Measure colors after `settle()`: a hover or state transition still running gives an in-between color.
 - `checkPattern(..., "dialog")` assumes a modal dialog. Don't use it on non-modal popups (Popover, Date Picker); test Escape and focus return directly.
 - After opening a menu or dialog, call `focusInside()` before `checkPattern`: focus moves in a frame or two later, `settle()` returns at once under reduced motion, and CI is slower than local.
+- `checkPattern(..., "menu")` treats a submenu trigger as a menu button and expects Enter on a submenu item to return focus to it. UI SDK closes the whole menu and returns focus to the root button, as the APG menu pattern says. Run the pattern on the root menu and assert the trigger's `aria-haspopup`, `aria-expanded` and `aria-controls` directly.
 - Playwright turns on file chooser interception asynchronously; call `page.waitForEvent("filechooser")` before loading the page.
 - Before pushing, run new specs with `--repeat-each=3` to catch timing races; CI is slower than local.
 

@@ -80,6 +80,47 @@ test.describe("Checkbox", () => {
   test("meets the UI SDK checkbox pattern", async ({ page }) => {
     await checkPattern(terms(page), "checkbox")
   })
+
+  // The check draws like a pen: the short leg first, then the long one. Read the
+  // clip at fixed points of the paused transition: inset(top right ...) where
+  // top hides the long leg and right hides the short one.
+  test("checking draws the check, short leg first", async ({ page }, testInfo) => {
+    await terms(page).click()
+    const indicator = terms(page).locator("[data-slot=checkbox-indicator]")
+    if (testInfo.project.name.includes("reduced-motion")) {
+      expect(await indicator.evaluate((el) => el.getAnimations().length)).toBe(0)
+      expect(await indicator.evaluate((el) => getComputedStyle(el).clipPath)).toBe("inset(0% 0% 0px 0px)")
+      return
+    }
+    const clipAt = (fraction: number) =>
+      indicator.evaluate((el, f) => {
+        const draw = el.getAnimations().find((a) => (a as CSSTransition).transitionProperty === "--k-check-draw")!
+        draw.pause()
+        draw.currentTime = Number(draw.effect!.getComputedTiming().duration) * f
+        return getComputedStyle(el).clipPath
+      }, fraction)
+    const early = await clipAt(0.1)
+    expect(early).toMatch(/^inset\(calc\(100% - 2px\) ([0-9.]+)% /)
+    const right = Number(early.match(/\) ([0-9.]+)%/)![1])
+    expect(right).toBeGreaterThan(0)
+    expect(right).toBeLessThan(100)
+    const later = await clipAt(0.25)
+    expect(later).not.toContain("calc(100% - 2px)")
+    expect(later).toMatch(/ 0% 0px 0px\)$/)
+    expect(await clipAt(1)).toBe("inset(0% 0% 0px 0px)")
+  })
+
+  test("unchecking fades the check out without undrawing it", async ({ page }) => {
+    await terms(page).click()
+    await settle(page)
+    await terms(page).click()
+    const props = await page.evaluate(() =>
+      [...document.querySelectorAll("[data-slot=checkbox-indicator]")].flatMap((el) =>
+        el.getAnimations().map((a) => (a as CSSTransition).transitionProperty),
+      ),
+    )
+    expect(props).not.toContain("--k-check-draw")
+  })
 })
 
 test.describe("Switch", () => {

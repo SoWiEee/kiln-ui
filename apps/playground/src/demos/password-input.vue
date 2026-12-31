@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldLabel } from "@ui-sdk/vue/field"
+import { KField, KFieldLabel } from "@kiln/field"
 import {
   KPasswordInput,
   KPasswordInputCapsLock,
@@ -10,13 +10,13 @@ import {
 
 <template>
   <div class="stack form">
-    <Field>
-      <FieldLabel>密碼</FieldLabel>
+    <KField>
+      <KFieldLabel>密碼</KFieldLabel>
       <KPasswordInput name="password" data-testid="password">
         <KPasswordInputControl data-testid="password-control" />
         <KPasswordInputToggle aria-label="顯示密碼" data-testid="password-toggle" />
       </KPasswordInput>
       <KPasswordInputCapsLock>大寫鎖定已開啟</KPasswordInputCapsLock>
-    </Field>
+    </KField>
   </div>
 </template>

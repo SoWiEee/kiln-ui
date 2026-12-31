@@ -199,3 +199,104 @@ for (const theme of ["light", "dark"] as const) {
     await expectNoAxeViolations(page)
   })
 }
+
+test.describe("Menu submenu", () => {
+  const trigger = (page: Page) => page.getByRole("button", { name: "更多動作" })
+  const share = (page: Page) => page.getByRole("menuitem", { name: "分享", exact: true })
+  const sub = (page: Page) => page.getByTestId("menu-share")
+  const subItem = (page: Page, name: string) => sub(page).getByRole("menuitem", { name })
+
+  test("hovering the trigger opens the submenu beside it", async ({ page }) => {
+    await trigger(page).click()
+    await share(page).hover()
+    await expect(sub(page)).toBeVisible()
+    await expect(share(page)).toHaveAttribute("aria-expanded", "true")
+    await settle(page)
+    const t = (await share(page).boundingBox())!
+    const s = (await sub(page).boundingBox())!
+    expect(s.x).toBeGreaterThanOrEqual(t.x + t.width - 8)
+    expect(Math.abs(s.y - t.y)).toBeLessThan(16)
+  })
+
+  test("ArrowRight opens and focuses the first item; ArrowLeft and Escape close only the submenu", async ({ page }) => {
+    await trigger(page).click()
+    await share(page).hover()
+    await page.mouse.move(0, 0)
+    await share(page).focus()
+    await page.keyboard.press("ArrowRight")
+    await expect(subItem(page, "複製連結")).toBeFocused()
+    await page.keyboard.press("ArrowLeft")
+    await expect(sub(page)).toBeHidden()
+    await expect(share(page)).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(subItem(page, "複製連結")).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(sub(page)).toBeHidden()
+    await expect(share(page)).toBeFocused()
+    await expect(page.getByTestId("menu")).toBeVisible()
+  })
+
+  test("choosing a submenu item runs it and closes the whole menu", async ({ page }) => {
+    await trigger(page).click()
+    await share(page).hover()
+    await subItem(page, "嵌入程式碼").click()
+    await expect(page.getByTestId("last-action")).toHaveText("最近的動作：embed")
+    await expect(page.getByRole("menu")).toHaveCount(0)
+  })
+
+  test("a diagonal path across other items keeps the submenu open (safe triangle)", async ({ page }) => {
+    await trigger(page).click()
+    await share(page).hover()
+    await expect(sub(page)).toBeVisible()
+    await settle(page)
+    const from = (await share(page).boundingBox())!
+    const to = (await subItem(page, "嵌入程式碼").boundingBox())!
+    const del = (await page.getByRole("menuitem", { name: "刪除" }).boundingBox())!
+    // The straight line from 分享 to the last submenu item crosses the rows below 分享.
+    expect(to.y).toBeGreaterThan(from.y + from.height)
+    expect(del.x + del.width).toBeGreaterThan(from.x + from.width / 2)
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 })
+    await expect(sub(page)).toBeVisible()
+    await expect(subItem(page, "嵌入程式碼")).toHaveAttribute("data-highlighted", "")
+  })
+
+  test("the trigger draws Kiln's chevron and keeps a wash while its submenu is open", async ({ page }) => {
+    await trigger(page).click()
+    expect(await share(page).evaluate((el) => getComputedStyle(el, "::after").maskImage)).toContain("data:image/svg+xml")
+    await share(page).hover()
+    await expect(share(page)).toHaveAttribute("data-open", "")
+    await page.mouse.move(0, 0)
+    await expect(sub(page)).toBeVisible()
+    await settle(page)
+    expect(await share(page).evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)")
+  })
+
+  // checkPattern run on the submenu treats its trigger as a menu button and
+  // expects Enter on an item to return focus there. Choosing an item closes the
+  // whole menu and returns focus to the root button instead, as APG asks (the
+  // test above checks that). So the pattern check runs on the root menu, and the
+  // trigger's own attributes are checked here.
+  test("the menu with a submenu meets the UI SDK menu pattern", async ({ page }) => {
+    await trigger(page).click()
+    await focusInside(page.getByTestId("menu"))
+    await checkPattern(page.getByTestId("menu"), "menu")
+    await expect(share(page)).toHaveAttribute("aria-haspopup", "menu")
+    await expect(share(page)).toHaveAttribute("aria-expanded", "false")
+    await share(page).focus()
+    await page.keyboard.press("ArrowRight")
+    await expect(share(page)).toHaveAttribute("aria-expanded", "true")
+    await expect(share(page)).toHaveAttribute("aria-controls", (await sub(page).getAttribute("id"))!)
+  })
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`open submenu has no axe violations in ${theme} theme`, async ({ page }) => {
+      await setTheme(page, theme)
+      await trigger(page).click()
+      await share(page).hover()
+      await expect(sub(page)).toBeVisible()
+      await settle(page)
+      await expectNoAxeViolations(page)
+    })
+  }
+})
