@@ -85,6 +85,8 @@
    in their pseudo-elements, so they grow instead. */
 @layer kiln.components {
   @media (pointer: coarse) {
-    .k-button { min-height: 44px; }
+    /* [data-size] too: the small size is more specific than .k-button alone. */
+    .k-button,
+    .k-button[data-size] { min-height: 44px; }
   }
 }
