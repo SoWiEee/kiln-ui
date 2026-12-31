@@ -1,0 +1,23 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-kbd {
+    display: inline-block;
+    min-width: 1.75em;
+    box-sizing: border-box;
+    padding: 0 var(--kiln-space-2xs);
+    border: 1px solid var(--kiln-color-border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--kiln-radius-chip);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-mono);
+    font-size: var(--kiln-text-caption);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .k-kbd-group {
+    display: inline-flex;
+    gap: var(--kiln-space-2xs);
+    font: inherit;
+  }
+}

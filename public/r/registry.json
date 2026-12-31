@@ -1569,6 +1569,187 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A table with sortable columns and row selection.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/data-table/KDataTable.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/data-table/data-table.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One number with its name and how it changed.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/stat/KStat.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/stat/stat.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "registry:ui",
+      "title": "Status",
+      "description": "A shape and a word for the state of something.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/status/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/status/status.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What to show when there is nothing yet, with the next step.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/empty/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/empty/empty.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A still placeholder for content that is loading.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/skeleton/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/skeleton/skeleton.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key or a keyboard shortcut.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/kbd/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kbd/kbd.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Links showing where the current page sits.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/breadcrumb/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/breadcrumb/breadcrumb.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies a value and says whether it worked.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/copy-button/KCopyButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/copy-button/copy-button.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password Strength",
+      "description": "A strength meter and checklist following NIST SP 800-63B.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+        "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/meter.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/password-strength/KPasswordStrength.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/password-strength/password-strength.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

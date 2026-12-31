@@ -1,0 +1,24 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy Button",
+  "description": "Copies a value and says whether it worked.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/button.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "copy-button/KCopyButton.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\n// Kiln Copy Button: copies `value`, turns the copy mark into a check and says so\n// to screen readers. When the clipboard refuses (no permission, not https), it\n// says it failed instead of pretending.\nimport { onBeforeUnmount, ref } from \"vue\"\nimport KButton from \"../button/KButton.vue\"\nimport KIconSwap from \"../icon/KIconSwap.vue\"\nimport \"./copy-button.css\"\n\n// Attributes go to the button: the live region next to it is not the caller's.\ndefineOptions({ inheritAttrs: false })\n\nconst props = withDefaults(\n  defineProps<{\n    value: string\n    label?: string\n    copiedLabel?: string\n    failedLabel?: string\n    variant?: \"primary\" | \"secondary\" | \"ghost\"\n    size?: \"sm\" | \"md\"\n  }>(),\n  { label: \"複製\", copiedLabel: \"已複製\", failedLabel: \"複製失敗\", variant: \"secondary\", size: \"sm\" },\n)\nconst emit = defineEmits<{ copy: [value: string]; error: [error: unknown] }>()\n\nconst state = ref<\"idle\" | \"copied\" | \"failed\">(\"idle\")\nlet timer: ReturnType<typeof setTimeout> | undefined\n\nasync function copy() {\n  clearTimeout(timer)\n  try {\n    await navigator.clipboard.writeText(props.value)\n    state.value = \"copied\"\n    emit(\"copy\", props.value)\n  } catch (error) {\n    state.value = \"failed\"\n    emit(\"error\", error)\n  }\n  timer = setTimeout(() => (state.value = \"idle\"), 2000)\n}\nonBeforeUnmount(() => clearTimeout(timer))\n</script>\n\n<template>\n  <KButton v-bind=\"$attrs\" class=\"k-copy-button\" :variant=\"variant\" :size=\"size\" :data-state=\"state\" @click=\"copy\">\n    <KIconSwap from=\"copy\" to=\"check\" :swapped=\"state === 'copied'\" />\n    {{ state === \"copied\" ? copiedLabel : state === \"failed\" ? failedLabel : label }}\n  </KButton>\n  <span class=\"k-copy-status\" role=\"status\">{{ state === \"copied\" ? copiedLabel : state === \"failed\" ? failedLabel : \"\" }}</span>\n</template>\n"
+    },
+    {
+      "path": "copy-button/copy-button.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-copy-status {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n  }\n}\n"
+    }
+  ]
+}

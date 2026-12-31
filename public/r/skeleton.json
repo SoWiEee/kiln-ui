@@ -1,0 +1,23 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "A still placeholder for content that is loading.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "skeleton/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Skeleton: a placeholder in the shape of content that is still loading.\n// It is still: Kiln has no looping motion. It is hidden from assistive\n// technology, so set aria-busy=\"true\" on the region that is loading and say\n// what is loading in words. Size it with CSS (width, height).\n// Shapes: text (default, one line), block, circle.\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./skeleton.css\"\n\nexport const KSkeleton = styled(\"div\", \"k-skeleton\", { \"data-shape\": \"text\", \"aria-hidden\": \"true\" })\n"
+    },
+    {
+      "path": "skeleton/skeleton.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-skeleton {\n    display: block;\n    width: 100%;\n    border-radius: var(--kiln-radius-chip);\n    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), var(--kiln-color-surface));\n  }\n  .k-skeleton[data-shape=\"text\"] { height: 0.9em; }\n  .k-skeleton[data-shape=\"block\"] { height: 96px; border-radius: var(--kiln-radius-card); }\n  .k-skeleton[data-shape=\"circle\"] { width: 40px; height: 40px; border-radius: var(--kiln-radius-pill); }\n  @media (forced-colors: active) {\n    .k-skeleton { border: 1px solid GrayText; }\n  }\n}\n"
+    }
+  ]
+}

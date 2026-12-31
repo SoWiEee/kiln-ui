@@ -42,6 +42,15 @@ const zh: Record<string, string> = {
   rating: "星等評分，可以半顆星。唯讀時整組是一張有名字的圖。",
   "file-input": "點選或拖放檔案，列出檔名與大小，可以逐一移除。",
   "token-input": "可以插入標記的多行輸入，例如輸入 @ 標記同學。Backspace 刪掉整個標記。",
+  "password-strength": "新密碼的強度條與檢查清單。依 NIST SP 800-63B 看長度與常見密碼，不要求大小寫和符號。",
+  "data-table": "可排序、可勾選列的表格。數字照數值排，文字照語系排，空值永遠在最後。",
+  stat: "儀表板上的一個數字。增減寫成文字加箭頭，不用紅綠色評好壞。",
+  status: "用形狀加文字表示狀態，顏色只是輔助。",
+  empty: "還沒有資料時的畫面，說明缺什麼並給下一步。",
+  skeleton: "載入中的靜止佔位，不閃爍。",
+  kbd: "鍵盤按鍵與快捷鍵。",
+  breadcrumb: "麵包屑導覽，標出目前所在的頁面。",
+  "copy-button": "複製文字到剪貼簿，成功或失敗都會說出來。",
   "trigger-menu": "在輸入框打出觸發字元（例如 #）就跳出選單，選了會插入文字。",
   "color-picker": "色域、色相滑桿、色碼與預設色，全部可以用鍵盤操作。",
   dialog: "強制回應的對話框。焦點鎖在框內，Esc 關閉後回到觸發的按鈕。",
@@ -95,7 +104,7 @@ function entry(id: string, extra: Partial<Entry> = {}): Entry {
 export const groups: Group[] = [
   {
     title: "基礎",
-    entries: ["button", "icon", "badge", "card", "avatar", "separator", "label"].map((id) => entry(id)),
+    entries: ["button", "icon", "badge", "card", "avatar", "separator", "label", "kbd"].map((id) => entry(id)),
   },
   {
     title: "表單",
@@ -109,7 +118,7 @@ export const groups: Group[] = [
       ...[
         "select", "combobox", "autocomplete", "number-input", "password-input", "otp-input", "date-input",
         "time-input", "slider", "segmented-control", "toggle", "rating", "file-input", "token-input",
-        "trigger-menu", "color-picker",
+        "trigger-menu", "color-picker", "password-strength",
       ].map((id) => entry(id)),
     ],
   },
@@ -121,13 +130,17 @@ export const groups: Group[] = [
   },
   {
     title: "導覽與揭露",
-    entries: ["navigation-menu", "tabs", "accordion", "collapsible", "pagination", "stepper", "toolbar", "tree", "listbox"].map(
+    entries: ["navigation-menu", "tabs", "accordion", "collapsible", "breadcrumb", "pagination", "stepper", "toolbar", "tree", "listbox"].map(
       (id) => entry(id),
     ),
   },
   {
     title: "回饋",
-    entries: ["toast", "callout", "progress", "meter"].map((id) => entry(id)),
+    entries: ["toast", "callout", "progress", "meter", "skeleton", "empty"].map((id) => entry(id)),
+  },
+  {
+    title: "資料展示",
+    entries: ["data-table", "stat", "status", "copy-button"].map((id) => entry(id)),
   },
   {
     title: "長文與內容",

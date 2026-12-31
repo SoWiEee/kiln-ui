@@ -1,0 +1,23 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Links showing where the current page sits.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "breadcrumb/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Breadcrumb: where this page sits. Plain HTML, so links behave as links.\n//\n// <KBreadcrumb> (a nav named 麵包屑導覽) > <KBreadcrumbList> > <KBreadcrumbItem>,\n// each holding a <KBreadcrumbLink href> or, last, a <KBreadcrumbPage>. The\n// separators are drawn in CSS, so screen readers do not read them.\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./breadcrumb.css\"\n\nexport const KBreadcrumb = styled(\"nav\", \"k-breadcrumb\", { \"aria-label\": \"麵包屑導覽\" })\nexport const KBreadcrumbList = styled(\"ol\", \"k-breadcrumb-list\")\nexport const KBreadcrumbItem = styled(\"li\", \"k-breadcrumb-item\")\nexport const KBreadcrumbLink = styled(\"a\", \"k-breadcrumb-link\")\nexport const KBreadcrumbPage = styled(\"span\", \"k-breadcrumb-page\", { \"aria-current\": \"page\" })\n"
+    },
+    {
+      "path": "breadcrumb/breadcrumb.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-breadcrumb { font-family: var(--kiln-font-sans); font-size: var(--kiln-text-caption); }\n  .k-breadcrumb-list { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }\n  .k-breadcrumb-item { display: inline-flex; align-items: center; }\n  .k-breadcrumb-item + .k-breadcrumb-item::before {\n    content: \"\";\n    width: 14px;\n    height: 14px;\n    margin-inline: var(--kiln-space-2xs);\n    background-color: var(--kiln-color-fg-muted);\n    mask: var(--kiln-icon-chevron-right) center / contain no-repeat;\n  }\n  .k-breadcrumb-item + .k-breadcrumb-item:dir(rtl)::before { rotate: 180deg; }\n  .k-breadcrumb-link {\n    display: inline-flex;\n    align-items: center;\n    min-height: 24px;\n    border-radius: var(--kiln-radius-chip);\n    color: var(--kiln-color-fg-muted);\n    text-underline-offset: 3px;\n  }\n  .k-breadcrumb-link:hover { color: var(--kiln-color-fg); }\n  .k-breadcrumb-link:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }\n  .k-breadcrumb-page { color: var(--kiln-color-fg); font-weight: 500; }\n  @media (pointer: coarse) {\n    .k-breadcrumb-link { min-height: 44px; }\n  }\n}\n"
+    }
+  ]
+}

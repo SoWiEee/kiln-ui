@@ -12,6 +12,7 @@ test("the page is in coarse-pointer mode", async ({ page }) => {
 const targets: [string, (p: import("@playwright/test").Page) => import("@playwright/test").Locator][] = [
   ["button", (p) => p.getByTestId("primary")],
   ["small button", (p) => p.getByTestId("collapsible").getByRole("button", { name: "課程介紹" })],
+  ["small KButton", (p) => p.getByTestId("copy-button")],
   ["number input step", (p) => p.getByRole("button", { name: "增加" })],
   ["password toggle", (p) => p.getByRole("button", { name: "顯示密碼" })],
   ["tab", (p) => p.getByRole("tab").first()],

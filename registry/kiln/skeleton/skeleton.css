@@ -1,0 +1,15 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-skeleton {
+    display: block;
+    width: 100%;
+    border-radius: var(--kiln-radius-chip);
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), var(--kiln-color-surface));
+  }
+  .k-skeleton[data-shape="text"] { height: 0.9em; }
+  .k-skeleton[data-shape="block"] { height: 96px; border-radius: var(--kiln-radius-card); }
+  .k-skeleton[data-shape="circle"] { width: 40px; height: 40px; border-radius: var(--kiln-radius-pill); }
+  @media (forced-colors: active) {
+    .k-skeleton { border: 1px solid GrayText; }
+  }
+}

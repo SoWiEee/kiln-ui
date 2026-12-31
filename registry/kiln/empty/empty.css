@@ -1,0 +1,27 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--kiln-space-xs);
+    box-sizing: border-box;
+    padding: var(--kiln-space-xl) var(--kiln-space-m);
+    border: 1px dashed var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-card);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    text-align: center;
+  }
+  .k-empty-icon { color: var(--kiln-color-fg-muted); font-size: var(--kiln-text-title); }
+  .k-empty-title {
+    margin: 0;
+    font-family: var(--kiln-font-serif);
+    font-size: var(--kiln-text-subtitle);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .k-empty-description { max-width: 32em; margin: 0; color: var(--kiln-color-fg-muted); line-height: 1.7; }
+  .k-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kiln-space-xs); margin-top: var(--kiln-space-xs); }
+}
