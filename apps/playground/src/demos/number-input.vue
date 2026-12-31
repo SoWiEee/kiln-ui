@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldLabel } from "@ui-sdk/vue/field"
+import { KField, KFieldLabel } from "@kiln/field"
 import {
   KNumberInput,
   KNumberInputControl,
@@ -10,8 +10,8 @@ import {
 </script>
 
 <template>
-  <Field>
-    <FieldLabel>每日分鐘數</FieldLabel>
+  <KField>
+    <KFieldLabel>每日分鐘數</KFieldLabel>
     <KNumberInput name="minutes" :default-value="20" :min="5" :max="60" :step="5" data-testid="number-input">
       <KNumberInputGroup>
         <KNumberInputDecrement aria-label="減少" data-testid="number-decrement" />
@@ -19,5 +19,5 @@ import {
         <KNumberInputIncrement aria-label="增加" data-testid="number-increment" />
       </KNumberInputGroup>
     </KNumberInput>
-  </Field>
+  </KField>
 </template>

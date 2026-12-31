@@ -15,6 +15,7 @@ import {
   FileInputTrigger,
 } from "@ui-sdk/vue/file-input"
 import { styled } from "../kiln-styled/styled"
+import { onItemKeydown, onRemoveClick } from "./leave"
 import "../button/button.css"
 import "../kiln-styled/box.css"
 import "./file-input.css"
@@ -25,6 +26,9 @@ export const KFileInputDropzone = styled(FileInputDropzone, "k-file-input-dropzo
 /** Looks like a secondary Kiln button. */
 export const KFileInputTrigger = styled(FileInputTrigger, "k-button", { "data-variant": "secondary" })
 export const KFileInputList = styled(FileInputList, "k-file-input-list")
-export const KFileInputItem = styled(FileInputItem, "k-file-input-item")
+/** Kiln default: a removed row fades out, then closes its gap (see leave.ts). */
+export const KFileInputItem = styled(FileInputItem, "k-file-input-item", { onKeydown: onItemKeydown })
 /** Give it an aria-label that names the file, like 移除 notes.pdf. */
-export const KFileInputItemRemove = styled(FileInputItemRemove, "k-icon-button k-file-input-remove")
+export const KFileInputItemRemove = styled(FileInputItemRemove, "k-icon-button k-file-input-remove", {
+  onClick: onRemoveClick,
+})

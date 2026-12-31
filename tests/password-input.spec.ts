@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { css, keyboardFocus } from "./helpers"
+import { css, keyboardFocus, settle } from "./helpers"
 
 test.beforeEach(async ({ page }) => page.goto("/"))
 
@@ -27,10 +27,19 @@ test("Tab moves from the field to the toggle; Space and Enter on it keep focus",
   await expect(toggle(page)).toBeFocused()
 })
 
-test("the toggle swaps Kiln's eye for eye-off", async ({ page }) => {
-  const before = await css(toggle(page), "mask-image", "::before")
+test("the toggle turns Kiln's eye into eye-off with a short blur", async ({ page }, testInfo) => {
+  const eye = (pseudo: "::before" | "::after") => css(toggle(page), "opacity", pseudo)
+  expect(await css(toggle(page), "mask-image", "::before")).toContain("data:image/svg+xml")
+  expect(await css(toggle(page), "mask-image", "::after")).toContain("data:image/svg+xml")
+  expect([await eye("::before"), await eye("::after")]).toEqual(["1", "0"])
   await toggle(page).click()
-  expect(await css(toggle(page), "mask-image", "::before")).not.toBe(before)
+  if (!testInfo.project.name.includes("reduced-motion")) {
+    // Mid-swap the outgoing eye is blurred.
+    expect(await css(toggle(page), "filter", "::before")).toMatch(/blur\(/)
+  }
+  await page.mouse.move(0, 0)
+  await settle(page)
+  expect([await eye("::before"), await eye("::after")]).toEqual(["0", "1"])
 })
 
 test("the Caps Lock note stays hidden until Caps Lock is on", async ({ page }) => {

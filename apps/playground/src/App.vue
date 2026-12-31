@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, type Component } from "vue"
 import KIcon from "@kiln/icon/KIcon.vue"
+import KIconSwap from "@kiln/icon/KIconSwap.vue"
 import KButton from "@kiln/button/KButton.vue"
 import { KInput } from "@kiln/input"
 import "@kiln/kiln-styled/texture.css"
@@ -67,8 +68,8 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
     <aside class="side">
       <div class="brand">
         <span class="wordmark">Kiln UI</span>
-        <KToggle :pressed="dark" aria-label="深色主題" data-size="sm" data-testid="theme" @pressed-change="setDark">
-          <KIcon :name="dark ? 'moon' : 'sun'" />
+        <KToggle class="theme-toggle" :pressed="dark" aria-label="深色主題" data-size="sm" data-testid="theme" @pressed-change="setDark">
+          <KIconSwap from="sun" to="moon" :swapped="dark" />
         </KToggle>
       </div>
       <KButton
@@ -79,7 +80,7 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
         @click="tocOpen = !tocOpen"
       >
         元件目錄
-        <KIcon :name="tocOpen ? 'minus' : 'plus'" />
+        <KIconSwap from="plus" to="minus" :swapped="tocOpen" />
       </KButton>
       <div id="toc" class="side-body" :data-open="tocOpen || undefined" @click="closeTocOnLink">
       <KInput v-model="query" type="search" class="side-search" aria-label="篩選元件" placeholder="篩選元件" />
@@ -103,11 +104,7 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
         <p class="lead">
           UI SDK 的行為與無障礙，配上 Kiln 窯色的紙、墨與彈簧動態。用 <span class="nowrap">shadcn-vue</span> 把原始碼複製進你的 Vue 專案，之後隨你改。
         </p>
-        <dl class="facts">
-          <div><dt>registry 項目</dt><dd>{{ itemCount }}</dd></div>
-          <div><dt>示範</dt><dd>{{ entries.length }}</dd></div>
-          <div><dt>UI SDK</dt><dd>0.1.0-beta.26</dd></div>
-        </dl>
+        <p class="facts">{{ itemCount }} 個 registry 項目 · {{ entries.length }} 個示範 · UI SDK 0.1.0-beta.26</p>
         <p class="intro-step">先裝主題，再裝要用的元件：</p>
         <code class="intro-command">{{ themeInstall }}</code>
       </header>
@@ -131,7 +128,7 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
       <KToastTitle />
       <KToastDescription />
       <KToastAction />
-      <KToastClose aria-label="關閉通知">✕</KToastClose>
+      <KToastClose aria-label="關閉通知"><KIcon name="x" /></KToastClose>
     </KToast>
   </KToastRegion>
 </template>
@@ -191,8 +188,17 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
   flex-direction: column;
   gap: var(--kiln-space-m);
 }
+/* The sun turning into the moon already shows the state; a filled pressed
+   toggle would be a second accent in the chrome (DIRECTION.md). */
+.theme-toggle[data-pressed] {
+  background: transparent;
+  color: var(--kiln-color-fg);
+}
+.theme-toggle[data-pressed]:hover {
+  background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+}
 .side-group-title {
-  margin: 0 0 var(--kiln-space-2xs);
+  margin: 0 0 var(--kiln-space-xs);
   padding-inline: var(--kiln-space-xs);
   color: var(--kiln-color-fg-muted);
   font-size: var(--kiln-text-caption);
@@ -255,25 +261,10 @@ const themeInstall = `npx shadcn-vue@latest add ${registryBase}/kiln-theme.json`
   line-height: 1.7;
 }
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--kiln-space-l);
-  margin: var(--kiln-space-l) 0 0;
-}
-.facts div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.facts dt {
+  margin: var(--kiln-space-s) 0 0;
   color: var(--kiln-color-fg-muted);
   font-size: var(--kiln-text-caption);
-}
-.facts dd {
-  margin: 0;
-  font-family: var(--kiln-font-numeral);
-  font-size: var(--kiln-text-title);
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
 }
 .intro-step {
   margin: var(--kiln-space-l) 0 var(--kiln-space-xs);

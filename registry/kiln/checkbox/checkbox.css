@@ -1,4 +1,11 @@
 @layer ui-sdk, kiln.tokens, kiln.components;
+
+/* How much of the check is drawn, from 0 to 1. Registered so it can transition. */
+@property --k-check-draw {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
 @layer kiln.components {
   .k-checkbox {
     box-sizing: border-box;
@@ -42,7 +49,15 @@
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
     rotate: 45deg;
-    transition: scale var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+    /* The check draws itself: first the short leg (the bottom border, before the
+       45deg turn), then the long one (the right border), as a pen would. One
+       number drives both, so it runs on the snappy spring as one stroke; clamp()
+       keeps the spring's overshoot from drawing past the end. */
+    --k-check-short: clamp(0, var(--k-check-draw) * 3, 1);
+    --k-check-long: clamp(0, (var(--k-check-draw) * 3 - 1) / 2, 1);
+    clip-path: inset(calc((1 - var(--k-check-long)) * (100% - 2px)) calc((1 - var(--k-check-short)) * 100%) 0 0);
+    transition: --k-check-draw var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      scale var(--kiln-duration-snappy) var(--kiln-ease-snappy),
       opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
   .k-checkbox-indicator[data-indeterminate] {
@@ -51,8 +66,15 @@
     margin-top: 0;
     border-right: 0;
     rotate: 0deg;
+    clip-path: none;
   }
-  .k-checkbox-indicator:is([data-starting-style], [data-ending-style]) {
+  /* Checking draws the check; unchecking fades it out (an eraser would read as
+     a second, opposite action). */
+  .k-checkbox-indicator[data-starting-style]:not([data-indeterminate]) {
+    --k-check-draw: 0;
+  }
+  .k-checkbox-indicator[data-indeterminate][data-starting-style],
+  .k-checkbox-indicator[data-ending-style] {
     opacity: 0;
     scale: 0.4;
   }

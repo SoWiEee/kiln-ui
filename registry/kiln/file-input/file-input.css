@@ -57,6 +57,23 @@
     min-height: 44px;
     padding: 0 var(--kiln-space-xs) 0 var(--kiln-space-sm);
     border-block-end: 1px solid var(--kiln-color-border);
+    overflow: hidden;
+  }
+  /* A removed row (leave.ts sets data-leaving): it fades and slides a few
+     pixels first, then the gap closes, so the eye sees what went before the
+     rows below move up. Only this row's height changes; nothing else animates. */
+  .k-file-input-item[data-leaving] {
+    min-height: 0;
+    height: 0 !important;
+    border-block-end-width: 0;
+    opacity: 0;
+    translate: var(--kiln-space-xs) 0;
+    pointer-events: none;
+    transition:
+      opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      translate var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      height var(--kiln-duration-snappy) var(--kiln-ease-snappy) calc(var(--kiln-duration-snappy) * 0.4),
+      border-block-end-width var(--kiln-duration-snappy) var(--kiln-ease-snappy) calc(var(--kiln-duration-snappy) * 0.4);
   }
   .k-file-input-item > :first-child {
     overflow: hidden;

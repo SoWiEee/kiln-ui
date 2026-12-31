@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldLabel } from "@ui-sdk/vue/field"
+import { KField, KFieldLabel } from "@kiln/field"
 import {
   KDatePicker,
   KDatePickerContent,
@@ -10,8 +10,8 @@ import {
 </script>
 
 <template>
-  <Field>
-    <FieldLabel>截止日</FieldLabel>
+  <KField>
+    <KFieldLabel>截止日</KFieldLabel>
     <KDatePicker default-value="2026-11-30" locale="zh-TW" data-testid="date-picker">
       <div class="row tight">
         <KDatePickerInput data-testid="date-picker-input" />
@@ -20,5 +20,5 @@ import {
       <KDatePickerHint />
       <KDatePickerContent data-testid="date-picker-content" />
     </KDatePicker>
-  </Field>
+  </KField>
 </template>

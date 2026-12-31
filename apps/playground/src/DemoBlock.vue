@@ -4,6 +4,7 @@
 // from what the preview runs; test ids are taken out of the shown copy.
 import { computed, ref, type Component } from "vue"
 import KButton from "@kiln/button/KButton.vue"
+import KIconSwap from "@kiln/icon/KIconSwap.vue"
 import { KBadge } from "@kiln/badge"
 import { KCollapsible, KCollapsiblePanel, KCollapsibleTrigger } from "@kiln/collapsible"
 import { type Entry, registryBase } from "./catalog"
@@ -45,15 +46,19 @@ async function copy(what: "install" | "code") {
     <div class="doc-install">
       <code class="doc-command">{{ install }}</code>
       <KButton variant="ghost" size="sm" :aria-label="`複製 ${entry.title} 的安裝指令`" @click="copy('install')">
+        <KIconSwap from="copy" to="check" :swapped="copied === 'install'" />
         {{ copied === "install" ? "已複製" : "複製" }}
       </KButton>
     </div>
+
+    <p class="visually-hidden" role="status">{{ copied ? `已複製 ${entry.title} 的${copied === "install" ? "安裝指令" : "程式碼"}` : "" }}</p>
 
     <KCollapsible class="doc-code">
       <KCollapsibleTrigger data-size="sm">程式碼</KCollapsibleTrigger>
       <KCollapsiblePanel>
         <div class="doc-source">
           <KButton class="doc-copy" variant="secondary" size="sm" :aria-label="`複製 ${entry.title} 的程式碼`" @click="copy('code')">
+            <KIconSwap from="copy" to="check" :swapped="copied === 'code'" />
             {{ copied === "code" ? "已複製" : "複製" }}
           </KButton>
           <pre tabindex="0" :aria-label="`${entry.title} 範例原始碼`"><code>{{ code }}</code></pre>
@@ -64,6 +69,14 @@ async function copy(what: "install" | "code") {
 </template>
 
 <style scoped>
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .doc {
   scroll-margin-top: var(--kiln-space-l);
   padding-block: var(--kiln-space-xl) 0;

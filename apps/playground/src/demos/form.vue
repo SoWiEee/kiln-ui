@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import KButton from "@kiln/button/KButton.vue"
+import KIcon from "@kiln/icon/KIcon.vue"
 import { KCheckbox, KCheckboxIndicator, KCheckboxLabel } from "@kiln/checkbox"
 import { KField, KFieldDescription, KFieldError, KFieldLabel } from "@kiln/field"
 import { KInput, KInputClear, KInputGroup } from "@kiln/input"
@@ -35,7 +36,7 @@ function submit(event: Event) {
       <KFieldLabel>搜尋</KFieldLabel>
       <KInputGroup>
         <KInput placeholder="輸入關鍵字" data-testid="search" />
-        <KInputClear aria-label="清除搜尋" data-testid="search-clear">✕</KInputClear>
+        <KInputClear aria-label="清除搜尋" data-testid="search-clear"><KIcon name="x" /></KInputClear>
       </KInputGroup>
     </KField>
 

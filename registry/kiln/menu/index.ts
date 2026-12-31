@@ -11,11 +11,15 @@ import {
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
   MenuTrigger,
 } from "@ui-sdk/vue/menu"
 import { styled } from "../kiln-styled/styled"
 import "../button/button.css"
 import "../kiln-styled/popup.css"
+import "./menu.css"
 
 export const KMenu = Menu
 /** Looks like a Kiln button. Pass data-variant to change it (default secondary). */
@@ -30,3 +34,11 @@ export const KMenuItemIndicator = styled(MenuItemIndicator, "k-popup-indicator")
 export const KMenuGroup = MenuGroup
 export const KMenuGroupLabel = styled(MenuGroupLabel, "k-popup-group-label")
 export const KMenuSeparator = styled(MenuSeparator, "k-popup-separator")
+/**
+ * Submenus. UI SDK keeps a submenu open while the pointer travels diagonally
+ * toward it (a safe triangle), so items it crosses on the way don't steal it.
+ * The trigger draws Kiln's chevron; put only its label inside.
+ */
+export const KMenuSub = MenuSub
+export const KMenuSubTrigger = styled(MenuSubTrigger, "k-popup-item k-menu-sub-trigger")
+export const KMenuSubContent = styled(MenuSubContent, "k-popup k-menu-content")
