@@ -1,0 +1,23 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "empty",
+  "type": "registry:ui",
+  "title": "Empty",
+  "description": "What to show when there is nothing yet, with the next step.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "empty/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Empty: what a list, table or page shows when it has nothing yet. Say what\n// is missing and give the next step as a button in KEmptyActions.\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./empty.css\"\n\nexport const KEmpty = styled(\"div\", \"k-empty\")\n/** Wraps a decorative KIcon. */\nexport const KEmptyIcon = styled(\"div\", \"k-empty-icon\", { \"aria-hidden\": \"true\" })\nexport const KEmptyTitle = styled(\"p\", \"k-empty-title\")\nexport const KEmptyDescription = styled(\"p\", \"k-empty-description\")\nexport const KEmptyActions = styled(\"div\", \"k-empty-actions\")\n"
+    },
+    {
+      "path": "empty/empty.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-empty {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: var(--kiln-space-xs);\n    box-sizing: border-box;\n    padding: var(--kiln-space-xl) var(--kiln-space-m);\n    border: 1px dashed var(--kiln-color-border-strong);\n    border-radius: var(--kiln-radius-card);\n    color: var(--kiln-color-fg);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    text-align: center;\n  }\n  .k-empty-icon { color: var(--kiln-color-fg-muted); font-size: var(--kiln-text-title); }\n  .k-empty-title {\n    margin: 0;\n    font-family: var(--kiln-font-serif);\n    font-size: var(--kiln-text-subtitle);\n    font-weight: 700;\n    line-height: 1.4;\n  }\n  .k-empty-description { max-width: 32em; margin: 0; color: var(--kiln-color-fg-muted); line-height: 1.7; }\n  .k-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kiln-space-xs); margin-top: var(--kiln-space-xs); }\n}\n"
+    }
+  ]
+}

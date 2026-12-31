@@ -1,0 +1,34 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-caption);
+  }
+  /* Neutral is a ring, active a disc, danger a square: the shapes differ too. */
+  .k-status::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-pill);
+  }
+  .k-status[data-tone="active"]::before {
+    border-color: var(--kiln-color-accent);
+    background: var(--kiln-color-accent);
+  }
+  .k-status[data-tone="danger"]::before {
+    border-color: var(--kiln-color-danger-text);
+    border-radius: 1px;
+    background: var(--kiln-color-danger-text);
+  }
+  @media (forced-colors: active) {
+    .k-status::before { border-color: CanvasText; forced-color-adjust: none; }
+    .k-status:is([data-tone="active"], [data-tone="danger"])::before { background: CanvasText; }
+  }
+}

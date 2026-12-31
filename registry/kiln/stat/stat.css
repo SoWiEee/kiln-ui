@@ -1,0 +1,28 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiln-space-2xs);
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--kiln-space-m);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+  }
+  .k-stat > dd { margin: 0; }
+  .k-stat-label { color: var(--kiln-color-fg-muted); font-size: var(--kiln-text-caption); font-weight: 500; }
+  .k-stat-value {
+    font-family: var(--kiln-font-numeral);
+    font-size: var(--kiln-text-title);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .k-stat-note { color: var(--kiln-color-fg-muted); font-size: var(--kiln-text-caption); }
+  .k-stat-delta { margin-right: var(--kiln-space-2xs); color: var(--kiln-color-fg); font-weight: 500; }
+  .k-stat-delta[data-trend="up"] > .k-stat-arrow { rotate: -45deg; }
+  .k-stat-delta[data-trend="down"] > .k-stat-arrow { rotate: 45deg; }
+}

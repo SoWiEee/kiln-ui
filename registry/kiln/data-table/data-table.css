@@ -1,0 +1,76 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-data-table {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+  }
+  .k-data-table:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  .k-data-table table { width: 100%; border-collapse: collapse; }
+  .k-data-table caption {
+    padding: var(--kiln-space-s) var(--kiln-space-s) var(--kiln-space-xs);
+    font-weight: 700;
+    text-align: start;
+  }
+  .k-data-table th,
+  .k-data-table td {
+    height: 44px;
+    padding: 0 var(--kiln-space-s);
+    border-top: 1px solid var(--kiln-color-border);
+    text-align: start;
+    white-space: nowrap;
+  }
+  .k-data-table th { color: var(--kiln-color-fg-muted); font-size: var(--kiln-text-caption); font-weight: 500; }
+  .k-data-table [data-align="end"] { font-variant-numeric: tabular-nums; text-align: end; }
+  .k-data-table tbody tr:hover {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
+  }
+  .k-data-table tbody tr[data-selected] {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), var(--kiln-color-surface));
+  }
+  .k-data-table .k-data-table-select { width: 1px; padding-inline-end: 0; }
+  .k-data-table-check { display: inline-grid; vertical-align: middle; place-items: center; min-width: 24px; min-height: 24px; }
+  .k-data-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kiln-radius-chip);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .k-data-table-sort:hover { color: var(--kiln-color-fg); }
+  .k-data-table-sort:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  /* The arrow keeps its room while hidden, so sorting never shifts a column. */
+  .k-data-table-arrow {
+    width: 14px;
+    height: 14px;
+    background-color: currentColor;
+    mask: var(--kiln-icon-chevron-down) center / contain no-repeat;
+    opacity: 0;
+    transition: rotate var(--kiln-duration-snappy) var(--kiln-ease-snappy), opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  th[aria-sort] .k-data-table-arrow { opacity: 1; }
+  th[aria-sort] .k-data-table-sort { color: var(--kiln-color-fg); }
+  th[aria-sort="ascending"] .k-data-table-arrow { rotate: 180deg; }
+  .k-data-table .k-data-table-empty { color: var(--kiln-color-fg-muted); text-align: center; }
+  @media (pointer: coarse) {
+    .k-data-table-sort { min-height: 44px; }
+    .k-data-table-check { min-width: 44px; min-height: 44px; }
+  }
+  @media (forced-colors: active) {
+    .k-data-table-arrow { background-color: CanvasText; forced-color-adjust: none; }
+    .k-data-table tbody tr[data-selected] { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+}
