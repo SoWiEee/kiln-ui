@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "token-input",
+  "type": "registry:ui",
+  "title": "Token Input",
+  "description": "Text mixed with chip tokens for people, files and tags.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "token-input/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Token Input: UI SDK TokenInput (editable text mixed with tokens for\n// people, files and tags; the caret steps past a token in one press; undo and\n// redo) with Kiln styles. See @ui-sdk/vue/docs/components/token-input.md.\n//\n// The editor is a Kiln text control; tokens are chips on the muted surface. Put\n// a KTriggerMenu inside for suggestions. A selected token takes the accent.\nimport { TokenInput, TokenInputEditor, TokenInputToken, TokenInputTokenRemove } from \"@ui-sdk/vue/token-input\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/control.css\"\nimport \"../kiln-styled/box.css\"\nimport \"./token-input.css\"\n\nexport const KTokenInput = styled(TokenInput, \"k-token-input\")\nexport const KTokenInputEditor = styled(TokenInputEditor, \"k-control k-token-input-editor\")\nexport const KTokenInputToken = styled(TokenInputToken, \"k-token\")\n/** Draws Kiln's x. Give it an aria-label that names the token. */\nexport const KTokenInputTokenRemove = styled(TokenInputTokenRemove, \"k-icon-button k-token-remove\")\n"
+    },
+    {
+      "path": "token-input/token-input.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-token-input {\n    display: block;\n    width: 100%;\n  }\n  .k-token-input-editor {\n    min-height: 80px;\n    white-space: pre-wrap;\n    overflow-wrap: anywhere;\n    line-height: 1.8;\n  }\n  .k-token-input-editor[data-empty]::before {\n    content: attr(aria-placeholder);\n    color: var(--kiln-color-fg-muted);\n    pointer-events: none;\n  }\n  .k-token-input-editor:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-token {\n    display: inline-flex;\n    align-items: center;\n    gap: 2px;\n    margin: 0 1px;\n    padding: 0 var(--kiln-space-xs);\n    border-radius: var(--kiln-radius-chip);\n    background: var(--kiln-color-surface-muted);\n    box-shadow: inset 0 0 0 1px var(--kiln-color-border);\n    color: var(--kiln-color-fg);\n    font-size: 0.95em;\n    font-weight: 500;\n    line-height: 1.6;\n    vertical-align: baseline;\n  }\n  .k-token[data-selected] {\n    background: var(--kiln-color-accent);\n    box-shadow: none;\n    color: var(--kiln-color-on-accent);\n  }\n  .k-token[data-pending] {\n    color: var(--kiln-color-fg-muted);\n  }\n  /* Needs the user: a danger edge; the token's own label must say why in words. */\n  .k-token[data-unresolved] {\n    box-shadow: inset 0 0 0 1px var(--kiln-color-danger-text);\n  }\n  .k-token-remove {\n    --k-icon: var(--kiln-icon-x);\n    width: 18px;\n    height: 18px;\n    color: inherit;\n  }\n  .k-token-remove::before {\n    width: 12px;\n    height: 12px;\n  }\n}\n"
+    }
+  ]
+}

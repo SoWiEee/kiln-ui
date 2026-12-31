@@ -1,0 +1,17 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-image-cropper-viewport {
+    border-radius: var(--kiln-radius-card);
+  }
+  .k-image-cropper-selection:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 0;
+  }
+  .k-image-cropper-handle {
+    border-radius: var(--kiln-radius-chip);
+  }
+  .k-image-cropper-handle:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 1px;
+  }
+}

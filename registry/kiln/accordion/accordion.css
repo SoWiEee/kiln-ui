@@ -1,0 +1,82 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-accordion {
+    border-block-start: 1px solid var(--kiln-color-border);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-accordion-item {
+    border-block-end: 1px solid var(--kiln-color-border);
+  }
+  .k-accordion-header {
+    margin: 0;
+    font: inherit;
+  }
+  .k-accordion-trigger {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kiln-space-s);
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: var(--kiln-space-sm) var(--kiln-space-xs);
+    border: 0;
+    border-radius: var(--kiln-radius-control);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-accordion-trigger::after {
+    content: "";
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    background-color: var(--kiln-color-fg-muted);
+    mask: var(--kiln-icon-chevron-down) center / contain no-repeat;
+    transition: rotate var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-accordion-trigger[data-open]::after {
+    rotate: 180deg;
+  }
+  .k-accordion-trigger:hover:not([data-disabled]) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  .k-accordion-trigger:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-accordion-trigger[data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .k-accordion-panel {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+  }
+  .k-accordion-panel:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+  }
+  .k-accordion-content {
+    padding: 0 var(--kiln-space-xs) var(--kiln-space-s);
+    color: var(--kiln-color-fg-muted);
+    line-height: 1.8;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-accordion-trigger { min-height: 44px; }
+  }
+}

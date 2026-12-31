@@ -10,9 +10,10 @@ Read this file before changing anything.
 | `packages/tokens` | `@kiln-ui/tokens`. `src/kiln.tokens.json` is the Kiln palette, copied from the Kiln design system. `src/semantic.json` maps it to the semantic tokens components use. `pnpm build` writes `dist/kiln.css`. |
 | `packages/motion` | `@kiln-ui/motion`. Named spring presets, and the CSS `linear()` easings made from them. |
 | `registry/kiln/<name>/` | Component source. `shadcn-vue add` copies these files into a project. |
-| `registry/kiln/kiln-styled/` | `styled()` wraps a UI SDK part with a Kiln class and default props. Shared CSS: `popup.css` (Select, Menu panels and items), `choice.css` (labels around Checkbox, Radio, Switch), `control.css` (Input, Textarea). Reuse these before writing new CSS. |
+| `registry/kiln/kiln-styled/` | `styled()` and `refined()` wrap a UI SDK part with a Kiln class and default props (see "styled or refined" below). Shared CSS: `popup.css` (Select, Menu panels and items), `choice.css` (labels around Checkbox, Radio, Switch), `control.css` (Input, Textarea), `box.css` (`.k-box` input groups and `.k-icon-button`, which draws `--k-icon`), `bar.css` (Progress and Meter tracks), `icon.css`, `texture.css`. Reuse these before writing new CSS. |
+| `registry/kiln/kiln-bridge/` | `web.css` is UI SDK's own stylesheet rebuilt so every selector skips `[data-kiln]`, in Kiln colors through `ui-sdk-theme.css`. It styles raw UI SDK parts and the layout of refined components. `scripts/build-ui-sdk-theme.mjs` writes it; never edit it by hand. |
 | `registry.json` | The registry items. `scripts/build-registry.mjs` writes `public/r/*.json` from it. |
-| `apps/playground` | Vite app the tests run against. Each component lives in a file under `src/sections/`. Add every new UI SDK entry to `optimizeDeps.include` in `vite.config.ts`, or the dev server reloads mid-test. |
+| `apps/playground` | Vite app the tests run against, laid out as a component catalog. `src/demos/<name>.vue` holds one demo per registry entry; `src/catalog.ts` lists them in groups with their titles and descriptions (from `registry.json`); `src/DemoBlock.vue` shows each with its install command and its source. Add every new UI SDK entry to `optimizeDeps.include` in `vite.config.ts`, or the dev server reloads mid-test. |
 | `tests/` | Playwright tests, one spec per component. |
 
 ## Before writing a component
@@ -26,6 +27,12 @@ Read this file before changing anything.
 - Export each UI SDK part under a `K` name from `registry/kiln/<name>/index.ts`, wrapped with `styled(Part, "k-<name>-<part>")`. Put the CSS in `<name>.css` next to it and import it from `index.ts`.
 - A part that looks like a button reuses `../button/button.css` and the `k-button` class, with `data-variant` as a default prop.
 - Kiln defaults for behavior go in `styled()`'s defaults (for example `virtualFocus: true` on Select). Document each one in a comment above the export; callers can still override it.
+
+### styled or refined
+
+- `styled(Part, class, defaults)` adds the class and `data-kiln`. `web.css` skips anything with `data-kiln`, so Kiln CSS draws the part alone. Use it by default.
+- `refined(Part, class, defaults)` adds the class without `data-kiln`. `web.css` lays the widget out (in Kiln colors) and the Kiln class refines it, winning because `kiln.components` comes after `ui-sdk`. Use it only for widgets whose layout is mostly geometry UI SDK already gets right: Color Picker, Calendar, Date Picker, Carousel, Resizable, Image Cropper. Check `web.css` has rules for the component first (Waterfall has none, so it is `styled`).
+- Every Kiln CSS file starts with `@layer ui-sdk, kiln.tokens, kiln.components;` so the layer order holds whichever file loads first.
 
 ## Registry folder names
 
@@ -41,12 +48,29 @@ shadcn-vue strips a file's folder when the path contains any alias name from the
 - Checked and on states (checkbox, radio, switch) use `--kiln-color-accent` with `--kiln-color-on-accent`, never the brand tangerine: tangerine is under 3:1 against the page, and WCAG 1.4.11 needs 3:1 for state.
 - Never signal an error by color alone. `--kiln-color-danger-text` is close in hue to the brand rust, so an error always carries words (and a mark or icon). `--kiln-color-danger` is a fill and takes `--kiln-color-on-danger` text.
 - Popups in the top layer (dialog content) need explicit `position: fixed; inset: 0; margin: auto`. The UI SDK layer resets the native popover inset.
+- Hover and press are ink blends: `color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), <surface>)` (or `--kiln-state-press`). No opacity tricks, no new colors.
+- Nested corners are concentric: an inner radius is the outer radius minus the padding between them.
+- Invalid fields show a border plus an `inset 0 0 0 1px` shadow, never a wider border, so nothing shifts.
+- Icons are Keyline masks: `mask: var(--kiln-icon-<name>)` with `background-color` for the ink. The names are in `packages/tokens/src/icons.json`; add one there (from Keyline, with its license) before using it.
+- Body text pairs meet 7:1 (the tokens build checks it). Toast keeps color for errors only; other toasts are neutral. Callout keeps a color per kind (info, tip, warning), each with its icon and words: a toast interrupts, so only an error earns color, while a callout sits in the text and its color helps tell the kinds apart. Decided by the maintainer; do not make them match.
+- Prose styles are scoped with `@scope (.k-prose) to (:is([data-kiln], [data-slot]):not(:scope))`, so they stop at any component inside, wrapped or raw.
+
+### Type and touch (from unslop's CJK and signs checklists)
+
+These follow [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0, adapted for Traditional Chinese.
+
+- Three weights only: 400 body, 500 for labels and controls, 700 for headings and strong text. No 600, no 800 or 900.
+- No `letter-spacing` on Chinese text, labels included. A tracked bold label is a Latin habit.
+- No italic: CJK fonts have none, and the browser slants the glyphs. Use weight or color.
+- On `(pointer: coarse)` every target is at least 44px. Kiln parts grow (`min-height`, or `width` and `height` for icon buttons); they can't use web.css's hit-area pseudo-element because their icons live in `::before` and `::after`. `tests/touch.spec.ts` checks the main ones.
 
 ## Motion rules
 
 - Transitions use only the named presets: `var(--kiln-duration-<name>) var(--kiln-ease-<name>)` with `gentle`, `snappy` or `bouncy`. Never write spring numbers or a cubic-bezier in a component.
 - `gentle` for surfaces (dialogs, popovers, sheets), `snappy` for presses and toggles, `bouncy` at most once per screen.
 - Reduced motion sets every duration to `0ms` through the tokens. Do not add a separate override in a component.
+- Move things with `translate`, never by animating `left` or `top`. Indicators that UI SDK positions with `--*-left`/`--*-top` variables read them into `translate`. Size changes (`width`, `height`) are allowed only where little or nothing else reflows: an absolutely positioned indicator, a fill inside a fixed-size track (Progress, Meter), a disclosure panel's height (Accordion, Collapsible, Tree), a toast leaving the stack, and the Navigation Menu viewport that UI SDK sizes.
+- Nothing loops forever, except the OTP caret blink, and that only under `prefers-reduced-motion: no-preference`.
 - To change the feel of the whole library, change `packages/motion/src/index.ts` and rebuild. Nowhere else.
 
 ## Tokens
@@ -58,7 +82,7 @@ shadcn-vue strips a file's folder when the path contains any alias name from the
 
 A component is done only when all of these hold:
 
-1. It has a section in `apps/playground/src/App.vue`.
+1. It has a demo in `apps/playground/src/demos/<name>.vue` and an entry in `src/catalog.ts`. Put test ids on the demo freely: the catalog strips `data-testid` from the source it shows.
 2. `tests/<name>.spec.ts` covers mouse, keyboard (every key its UI SDK docs list under Accessibility or Tested Behavior), focus visibility, layout that matters (a dialog is centered), and axe in both themes with the component open. Where `@ui-sdk/core/testing` has a pattern for it, call `checkPattern` through `tests/helpers.ts`. Run against the `chromium-reduced-motion` project too.
 3. It has an item in `registry.json`, and `pnpm build` has refreshed `public/r/`.
 4. `pnpm build && pnpm test` passes.
@@ -68,6 +92,12 @@ Test-writing traps already hit here:
 - A tooltip opens on keyboard focus only. Reach its trigger with Tab; `locator.focus()` is script focus and leaves it closed.
 - Playwright can't press a CJK key: `type()` sends insertText and `press()` rejects it. For typeahead, dispatch a `keydown` with that `key` on the focused element.
 - Wait for motion with `settle()` from `tests/helpers.ts`. A canceled transition rejects `animation.finished`, so never wait on those promises directly.
+- Role names match by substring: `getByRole("textbox", { name: "搜尋" })` also finds "搜尋練習". Name things on the page so they don't collide, or pass `exact: true`. The page holds several listboxes, so always name the one you mean.
+- `locator.focus()` is script focus and doesn't match `:focus-visible` everywhere. For keyboard focus, use `keyboardFocus()` from `tests/helpers.ts` (focus, Shift+Tab, Tab). The first Tab on the page lands on the skip link.
+- Measure colors after `settle()`: a hover or state transition still running gives an in-between color.
+- `checkPattern(..., "dialog")` assumes a modal dialog. Don't use it on non-modal popups (Popover, Date Picker); test Escape and focus return directly.
+- After opening a menu or dialog, call `focusInside()` before `checkPattern`: focus moves in a frame or two later, `settle()` returns at once under reduced motion, and CI is slower than local.
+- Playwright turns on file chooser interception asynchronously; call `page.waitForEvent("filechooser")` before loading the page.
 - Before pushing, run new specs with `--repeat-each=3` to catch timing races; CI is slower than local.
 
 Do not mark a test skipped or loosen an assertion to get a green run. If UI SDK behaves differently from its docs, stop and report it.

@@ -21,7 +21,7 @@
     {
       "path": "textarea/textarea.css",
       "type": "registry:ui",
-      "content": "@layer kiln.components {\n  .k-textarea {\n    min-height: 96px;\n    resize: vertical;\n    line-height: 1.7;\n  }\n}\n"
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-textarea {\n    min-height: 96px;\n    resize: vertical;\n    line-height: 1.7;\n  }\n}\n"
     }
   ]
 }

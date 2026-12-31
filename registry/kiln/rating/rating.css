@@ -1,0 +1,57 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-rating {
+    display: inline-flex;
+    gap: 2px;
+  }
+  /* The star is drawn in ::before: a mask on the item itself would clip the
+     pointer, and the half-star radios inside it would miss presses. */
+  .k-rating-item {
+    --k-rating-size: 24px;
+    --k-rating-on: var(--kiln-color-accent);
+    --k-rating-off: var(--kiln-color-border-strong);
+    position: relative;
+    display: inline-block;
+    width: var(--k-rating-size);
+    height: var(--k-rating-size);
+    cursor: pointer;
+    transition: scale var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-rating-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--k-rating-on) calc(var(--rating-fill, 0) * 100%), var(--k-rating-off) 0);
+    mask: var(--kiln-icon-star) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .k-rating-item:dir(rtl)::before {
+    background: linear-gradient(to left, var(--k-rating-on) calc(var(--rating-fill, 0) * 100%), var(--k-rating-off) 0);
+  }
+  .k-rating-item[data-highlighted] {
+    scale: 1.08;
+  }
+  .k-rating-item:is([data-readonly], [data-disabled]) {
+    cursor: default;
+    scale: 1;
+  }
+  .k-rating-item[data-disabled] {
+    --k-rating-on: var(--kiln-color-disabled-fg);
+  }
+  /* Focus sits on a half-star radio inside a star; the ring goes around the whole rating. */
+  .k-rating:has(:focus-visible) {
+    border-radius: var(--kiln-radius-control);
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 4px;
+  }
+  .k-rating :focus-visible {
+    outline: none;
+  }
+  @media (forced-colors: active) {
+    .k-rating-item {
+      forced-color-adjust: none;
+      --k-rating-on: Highlight;
+      --k-rating-off: GrayText;
+    }
+  }
+}

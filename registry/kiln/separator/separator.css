@@ -1,0 +1,17 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-separator {
+    flex: none;
+    margin: 0;
+    border: 0;
+    background: var(--kiln-color-border);
+  }
+  .k-separator[data-orientation="horizontal"] {
+    height: 1px;
+    width: 100%;
+  }
+  .k-separator[data-orientation="vertical"] {
+    width: 1px;
+    align-self: stretch;
+  }
+}

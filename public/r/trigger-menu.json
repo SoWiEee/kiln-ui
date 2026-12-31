@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "trigger-menu",
+  "type": "registry:ui",
+  "title": "Trigger Menu",
+  "description": "Suggestions at the caret after @, / or #.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "trigger-menu/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Trigger Menu: UI SDK TriggerMenu (suggestions open at the caret when a\n// trigger such as @, / or # is typed; arrow keys, Enter, Escape) with Kiln\n// styles. See @ui-sdk/vue/docs/components/trigger-menu.md.\n//\n// The input is a Kiln text control, the menu a Kiln popup. KTokenInput uses\n// these parts for its suggestions.\nimport {\n  TriggerMenu,\n  TriggerMenuContent,\n  TriggerMenuEmpty,\n  TriggerMenuGroup,\n  TriggerMenuGroupLabel,\n  TriggerMenuHint,\n  TriggerMenuInput,\n  TriggerMenuItem,\n  TriggerMenuItemIcon,\n  TriggerMenuItems,\n  TriggerMenuList,\n  TriggerMenuSeparator,\n  TriggerMenuStatus,\n} from \"@ui-sdk/vue/trigger-menu\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/control.css\"\nimport \"../kiln-styled/popup.css\"\nimport \"./trigger-menu.css\"\n\nexport const KTriggerMenu = TriggerMenu\nexport const KTriggerMenuInput = styled(TriggerMenuInput, \"k-control k-trigger-menu-input\")\n/** Kiln default: 4px from the caret. */\nexport const KTriggerMenuContent = styled(TriggerMenuContent, \"k-popup k-trigger-menu-content\", { sideOffset: 4 })\nexport const KTriggerMenuList = styled(TriggerMenuList, \"k-trigger-menu-list\")\nexport const KTriggerMenuItems = TriggerMenuItems\nexport const KTriggerMenuItem = styled(TriggerMenuItem, \"k-popup-item\")\nexport const KTriggerMenuItemIcon = styled(TriggerMenuItemIcon, \"k-trigger-menu-item-icon\")\nexport const KTriggerMenuEmpty = styled(TriggerMenuEmpty, \"k-trigger-menu-note\")\nexport const KTriggerMenuStatus = styled(TriggerMenuStatus, \"k-trigger-menu-note\")\nexport const KTriggerMenuHint = styled(TriggerMenuHint, \"k-trigger-menu-note\")\nexport const KTriggerMenuGroup = TriggerMenuGroup\nexport const KTriggerMenuGroupLabel = styled(TriggerMenuGroupLabel, \"k-popup-group-label\")\nexport const KTriggerMenuSeparator = styled(TriggerMenuSeparator, \"k-popup-separator\")\n"
+    },
+    {
+      "path": "trigger-menu/trigger-menu.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-trigger-menu-list {\n    margin: 0;\n    padding: 0;\n    outline: none;\n  }\n  .k-trigger-menu-item-icon {\n    display: inline-flex;\n    width: 1.125em;\n    color: var(--kiln-color-fg-muted);\n  }\n  .k-trigger-menu-note {\n    padding: var(--kiln-space-xs) var(--kiln-space-sm);\n    color: var(--kiln-color-fg-muted);\n    font-size: var(--kiln-text-caption);\n  }\n  .k-trigger-menu-note:empty {\n    display: none;\n  }\n}\n"
+    }
+  ]
+}

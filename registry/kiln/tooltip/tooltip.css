@@ -1,3 +1,4 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-tooltip {
     box-sizing: border-box;
@@ -11,7 +12,6 @@
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-caption);
     line-height: 1.5;
-    letter-spacing: 0.02em;
     transform-origin: var(--transform-origin);
     transition:
       opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy),
@@ -20,5 +20,10 @@
   .k-tooltip:is([data-starting-style], [data-ending-style]) {
     opacity: 0;
     scale: 0.92;
+  }
+  /* The next tooltip along a toolbar opens at once (UI SDK groups them), so it
+     skips the animation and reads as one tooltip following the pointer. */
+  .k-tooltip[data-instant] {
+    transition: none;
   }
 }

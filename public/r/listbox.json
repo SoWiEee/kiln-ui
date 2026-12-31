@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "listbox",
+  "type": "registry:ui",
+  "title": "Listbox",
+  "description": "An always-visible list using the popup item look.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "listbox/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Listbox: UI SDK Listbox (an always-visible list for one or several\n// choices: arrow keys, typeahead, Shift and Ctrl selection, form value) with\n// Kiln styles. See @ui-sdk/vue/docs/components/listbox.md.\n//\n// A framed list using the popup item look. Selected items draw Kiln's check and\n// set their text in medium weight, so the state never rests on color alone.\nimport {\n  Listbox,\n  ListboxGroup,\n  ListboxGroupLabel,\n  ListboxItem,\n  ListboxItemIcon,\n  ListboxItemIndicator,\n  ListboxItems,\n  ListboxSeparator,\n} from \"@ui-sdk/vue/listbox\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/popup.css\"\nimport \"../combobox/combobox.css\"\nimport \"./listbox.css\"\n\nexport const KListbox = styled(Listbox, \"k-listbox\")\nexport const KListboxItems = ListboxItems\nexport const KListboxItem = styled(ListboxItem, \"k-popup-item k-listbox-item\")\nexport const KListboxItemIcon = styled(ListboxItemIcon, \"k-listbox-item-icon\")\n/** Draws a check on selected items. */\nexport const KListboxItemIndicator = styled(ListboxItemIndicator, \"k-popup-indicator k-combobox-indicator\")\nexport const KListboxGroup = ListboxGroup\nexport const KListboxGroupLabel = styled(ListboxGroupLabel, \"k-popup-group-label\")\nexport const KListboxSeparator = styled(ListboxSeparator, \"k-popup-separator\")\n"
+    },
+    {
+      "path": "listbox/listbox.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-listbox {\n    box-sizing: border-box;\n    display: flex;\n    flex-direction: column;\n    gap: 1px;\n    max-height: 320px;\n    overflow: auto;\n    padding: var(--kiln-space-2xs);\n    border: 1px solid var(--kiln-color-border-strong);\n    border-radius: var(--kiln-radius-control);\n    background: var(--kiln-color-surface);\n    color: var(--kiln-color-fg);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n    outline: none;\n  }\n  .k-listbox[data-orientation=\"horizontal\"] {\n    flex-direction: row;\n  }\n  .k-listbox:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-listbox-item {\n    box-sizing: border-box;\n    min-height: 36px;\n  }\n  .k-listbox-item[data-selected] {\n    font-weight: 500;\n  }\n  .k-listbox[data-modality=\"keyboard\"] .k-listbox-item[data-highlighted] {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: -2px;\n  }\n  .k-listbox[data-disabled] {\n    background: var(--kiln-color-disabled-bg);\n    color: var(--kiln-color-disabled-fg);\n  }\n  .k-listbox-item-icon {\n    display: inline-flex;\n    width: 1.125em;\n    color: var(--kiln-color-fg-muted);\n  }\n}\n\n/* Touch: a 44px target for fingers, as in popup.css (this file's min-height\n   comes later in the same layer, so it repeats the rule). */\n@layer kiln.components {\n  @media (pointer: coarse) {\n    .k-listbox-item { min-height: 44px; }\n  }\n}\n"
+    }
+  ]
+}

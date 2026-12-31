@@ -1,0 +1,83 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-scroll-area {
+    /* UI SDK registers the overflow variables as not inherited, so read them
+       here, on the root, and hand the pseudo-elements plain variables. */
+    --k-fade-top: min(24px, var(--scroll-area-overflow-y-start, 0px));
+    --k-fade-bottom: min(24px, var(--scroll-area-overflow-y-end, 0px));
+    position: relative;
+    overflow: hidden;
+  }
+  .k-scroll-area-viewport {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+  .k-scroll-area-viewport:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  /* Edge fades: grow with how much content is past each edge, up to 24px. */
+  .k-scroll-area::before,
+  .k-scroll-area::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .k-scroll-area::before {
+    top: 0;
+    height: var(--k-fade-top);
+    background: linear-gradient(var(--k-scroll-area-bg, var(--kiln-color-bg)), transparent);
+  }
+  .k-scroll-area::after {
+    bottom: 0;
+    height: var(--k-fade-bottom);
+    background: linear-gradient(transparent, var(--k-scroll-area-bg, var(--kiln-color-bg)));
+  }
+  .k-scroll-area-scrollbar {
+    z-index: 2;
+    display: flex;
+    padding: 2px;
+    opacity: 0;
+    transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+    touch-action: none;
+    user-select: none;
+  }
+  .k-scroll-area-scrollbar[data-visible] {
+    opacity: 1;
+  }
+  .k-scroll-area-scrollbar[data-orientation="vertical"] {
+    width: 10px;
+  }
+  .k-scroll-area-scrollbar[data-orientation="horizontal"] {
+    height: 10px;
+  }
+  .k-scroll-area-thumb {
+    flex: 1;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--kiln-color-fg) 28%, transparent);
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-scroll-area-scrollbar:hover .k-scroll-area-thumb,
+  .k-scroll-area-thumb[data-dragging] {
+    background: color-mix(in srgb, var(--kiln-color-fg) 48%, transparent);
+  }
+  .k-scroll-area-to-end {
+    --k-icon: var(--kiln-icon-chevron-down);
+    position: absolute;
+    inset-block-end: var(--kiln-space-s);
+    inset-inline-end: var(--kiln-space-s);
+    z-index: 3;
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: 50%;
+    background: var(--kiln-color-surface);
+    box-shadow: var(--kiln-shadow-popup);
+    transition: opacity var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-scroll-area-to-end:not([data-visible]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

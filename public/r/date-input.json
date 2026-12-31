@@ -1,0 +1,32 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "date-input",
+  "type": "registry:ui",
+  "title": "Date Input",
+  "description": "A typed date, one Kiln segment per part.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "date-input/date-input.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-segmented-field {\n    gap: 0;\n    width: auto;\n    padding: 0 var(--kiln-space-sm);\n    font-variant-numeric: tabular-nums;\n    cursor: text;\n  }\n  /* Each editable segment is a small native input: strip its own box and size\n     it to its text (field-sizing where supported, else by unit). */\n  .k-segment {\n    /* At least 24px each way: WCAG 2.2 target size. */\n    box-sizing: border-box;\n    width: max(2ch, 24px);\n    min-width: max(2ch, 24px);\n    min-height: 28px;\n    margin: 0;\n    border: 0;\n    background: transparent;\n    font: inherit;\n    text-align: center;\n    field-sizing: content;\n    appearance: none;\n    padding: 2px 1px;\n    border-radius: var(--kiln-radius-chip);\n    color: var(--kiln-color-fg);\n    outline: none;\n    caret-color: transparent;\n  }\n  .k-segment[data-type=\"year\"] {\n    width: calc(4ch + 4px);\n  }\n  .k-segment[data-type=\"dayPeriod\"] {\n    width: auto;\n    min-width: 2em;\n  }\n  .k-segment[data-type=\"literal\"] {\n    width: auto;\n    min-width: 0;\n    padding: 0 2px;\n    color: var(--kiln-color-fg-muted);\n  }\n  .k-segment[data-empty] {\n    color: var(--kiln-color-fg-muted);\n  }\n  /* The focused segment is the selection: accent fill, on-accent ink. */\n  .k-segment:focus {\n    background: var(--kiln-color-accent);\n    color: var(--kiln-color-on-accent);\n  }\n  .k-segmented-field:has(.k-segment:focus-visible) {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n  .k-segment[data-disabled] {\n    color: var(--kiln-color-disabled-fg);\n  }\n}\n"
+    },
+    {
+      "path": "date-input/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Date Input: UI SDK DateInput (one spinbutton per date part in the\n// locale's order: digits, arrows, Page Up and Down, paste, form value in ISO)\n// with Kiln styles. See @ui-sdk/vue/docs/components/date-input.md.\n//\n// KDateInput renders its segments as KDateInputSegment, so every part is a Kiln\n// part. Pass your own default slot to change them, as in UI SDK's Custom\n// Rendering. Digits are tabular, so the field does not shift while typing.\nimport { DateInput, DateInputSegment } from \"@ui-sdk/vue/date-input\"\nimport { segmented } from \"./segmented\"\nimport \"../kiln-styled/box.css\"\nimport \"./date-input.css\"\n\nexport const KDateInputSegment = segmented.part(DateInputSegment)\nexport const KDateInput = segmented.root(DateInput, KDateInputSegment, \"k-date-input\")\n"
+    },
+    {
+      "path": "date-input/segmented.ts",
+      "type": "registry:ui",
+      "content": "// Shared by Kiln Date Input and Time Input: a root that renders each segment\n// UI SDK gives it as a Kiln segment, unless the caller passes a default slot.\nimport { type Component, defineComponent, h, mergeProps } from \"vue\"\nimport { styled } from \"../kiln-styled/styled\"\n\ntype Segment = { key: string; editable: boolean }\n\nexport const segmented = {\n  part(component: Component) {\n    return styled(component, \"k-segment\")\n  },\n  root(component: Component, segment: Component, className: string) {\n    return defineComponent({\n      name: `Kiln${(component as { name?: string }).name ?? \"Segmented\"}`,\n      inheritAttrs: false,\n      setup(_, { attrs, slots }) {\n        return () =>\n          h(component, mergeProps(attrs, { class: `k-box k-segmented-field ${className}`, \"data-kiln\": \"\" }), {\n            default:\n              slots.default ??\n              (({ state }: { state: { segments: Segment[] } }) =>\n                state.segments.map((s) => h(segment, { key: s.key, segment: s }))),\n          })\n      },\n    })\n  },\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "Content on a paper sheet, set apart by the light step between surface and page. Optional deckle (torn paper) edge for static cards.",
+  "dependencies": [
+    "vue"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "card/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Card: content on a paper sheet, separated from the page by the light\n// difference between surface and page, not by a shadow (Kiln: 「靠色底 vs 白卡\n// 的明暗差做層次，幾乎不用陰影」). A plain container: no UI SDK part.\n//\n// texture=\"deckle\" gives the sheet Kiln's torn-paper edge (template A). Use it on\n// static cards only; it is off by default because Kiln's B and C templates, which\n// the light and dark themes follow, use straight edges.\nimport { defineComponent, h, onMounted, type PropType } from \"vue\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/texture.css\"\nimport { ensureDeckleFilters } from \"./deckle\"\nimport \"./card.css\"\n\nexport const KCard = defineComponent({\n  name: \"KCard\",\n  inheritAttrs: false,\n  props: {\n    /** The element to render: article for standalone content, section, li, or div. */\n    as: { type: String, default: \"div\" },\n    texture: { type: String as PropType<\"deckle\" | undefined>, default: undefined },\n  },\n  setup(props, { attrs, slots }) {\n    onMounted(() => {\n      if (props.texture === \"deckle\") ensureDeckleFilters()\n    })\n    return () =>\n      h(\n        props.as,\n        { ...attrs, class: [\"k-card\", attrs.class], \"data-kiln\": \"\", \"data-texture\": props.texture },\n        slots.default?.(),\n      )\n  },\n})\nexport const KCardTitle = styled(\"h3\", \"k-card-title\")\nexport const KCardDescription = styled(\"p\", \"k-card-description\")\n/** Media at the top of a card. Its corners follow the card's, less the padding. */\nexport const KCardMedia = styled(\"div\", \"k-card-media\")\nexport const KCardFooter = styled(\"div\", \"k-card-footer\")\n"
+    },
+    {
+      "path": "card/card.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-card {\n    --k-card-pad: var(--kiln-space-m);\n    box-sizing: border-box;\n    display: flex;\n    flex-direction: column;\n    gap: var(--kiln-space-xs);\n    padding: var(--k-card-pad);\n    border: 1px solid var(--kiln-color-border);\n    border-radius: var(--kiln-radius-card);\n    background: var(--kiln-color-surface);\n    color: var(--kiln-color-fg);\n    font-family: var(--kiln-font-sans);\n    font-size: var(--kiln-text-body);\n  }\n  .k-card[data-texture=\"deckle\"] {\n    background: transparent;\n    border-color: transparent;\n  }\n  .k-card-title {\n    margin: 0;\n    font-family: var(--kiln-font-serif);\n    font-size: var(--kiln-text-subtitle);\n    font-weight: 700;\n    line-height: 1.4;\n  }\n  .k-card-description {\n    margin: 0;\n    color: var(--kiln-color-fg-muted);\n    line-height: 1.7;\n  }\n  /* Concentric corners: an inset child's radius is the card's radius less the\n     gap between them, so the gap stays even through the bend. */\n  .k-card-media {\n    overflow: hidden;\n    margin-bottom: var(--kiln-space-xs);\n    border-radius: max(var(--kiln-radius-chip), calc(var(--kiln-radius-card) - var(--k-card-pad)));\n  }\n  .k-card-media > :is(img, video, svg) {\n    display: block;\n    width: 100%;\n    height: auto;\n  }\n  .k-card-footer {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: var(--kiln-space-xs);\n    margin-top: var(--kiln-space-xs);\n  }\n  /* A card that is one big link: the whole sheet takes the hover tint. */\n  a.k-card {\n    text-decoration: none;\n    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);\n  }\n  a.k-card:hover {\n    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));\n  }\n  a.k-card:focus-visible {\n    outline: 2px solid var(--kiln-color-focus-ring);\n    outline-offset: 2px;\n  }\n}\n"
+    },
+    {
+      "path": "card/deckle.ts",
+      "type": "registry:ui",
+      "content": "// The two SVG filters Kiln's deckle edge uses (from the Kiln design system's\n// bundle.js). CSS can reference a filter only in the same document, so they are\n// injected once into <body>. Safe to call many times; does nothing on the server.\nconst FILTERS =\n  '<svg id=\"kiln-filters\" width=\"0\" height=\"0\" style=\"position:absolute;width:0;height:0\" aria-hidden=\"true\" focusable=\"false\">' +\n  '<filter id=\"kiln-deckle\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\">' +\n  '<feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"7\" result=\"w\"/>' +\n  '<feTurbulence type=\"fractalNoise\" baseFrequency=\"0.6\" numOctaves=\"1\" seed=\"3\" result=\"f\"/>' +\n  '<feDisplacementMap in=\"SourceGraphic\" in2=\"w\" scale=\"9\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"d\"/>' +\n  '<feDisplacementMap in=\"d\" in2=\"f\" scale=\"3.5\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter>' +\n  \"</svg>\"\n\nexport function ensureDeckleFilters(): void {\n  if (typeof document === \"undefined\" || document.getElementById(\"kiln-filters\")) return\n  const holder = document.createElement(\"div\")\n  holder.innerHTML = FILTERS\n  document.body.appendChild(holder.firstChild as Node)\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-command {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+  }
+  .k-command-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 var(--kiln-space-sm);
+    padding-inline-start: calc(var(--kiln-space-sm) + 26px);
+    border: 0;
+    border-block-end: 1px solid var(--kiln-color-border);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+  /* The search icon, drawn by the root so it never takes a tab stop. It sits
+     beside the input, which is the root's first part. */
+  .k-command::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    inset-inline-start: var(--kiln-space-sm);
+    width: 18px;
+    height: 18px;
+    background-color: var(--kiln-color-fg-muted);
+    mask: var(--kiln-icon-search) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .k-command-input::placeholder {
+    color: var(--kiln-color-fg-muted);
+    opacity: 1;
+  }
+  .k-command:has(.k-command-input:focus-visible) {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-command-list {
+    max-height: 320px;
+    overflow: auto;
+    padding: var(--kiln-space-2xs);
+    outline: none;
+  }
+  .k-command[data-modality="keyboard"] .k-command-item[data-highlighted],
+  .k-command-list[data-modality="keyboard"] .k-command-item[data-highlighted] {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-command-item-icon {
+    display: inline-flex;
+    width: 1.125em;
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-command-item-icon[data-mirror]:dir(rtl) {
+    scale: -1 1;
+  }
+  .k-command-shortcut {
+    margin-inline-start: auto;
+    padding: 1px 6px;
+    border: 1px solid var(--kiln-color-border-strong);
+    border-block-end-width: 2px;
+    border-radius: var(--kiln-radius-chip);
+    color: var(--kiln-color-fg-muted);
+    font-family: var(--kiln-font-mono);
+    font-size: var(--kiln-text-caption);
+    line-height: 1.4;
+  }
+}

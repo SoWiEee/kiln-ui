@@ -1,0 +1,115 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-tree {
+    margin: 0;
+    padding: 0;
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+    list-style: none;
+    outline: none;
+  }
+  .k-tree-item {
+    outline: none;
+  }
+  .k-tree-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--kiln-space-xs);
+    height: 36px;
+    padding-inline: calc(var(--kiln-space-xs) + (var(--tree-level, 1) - 1) * 20px) var(--kiln-space-xs);
+    border-radius: var(--kiln-radius-control);
+    cursor: default;
+    user-select: none;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  /* A leaf has no chevron: indent it by the chevron and its gap, so names line up. */
+  .k-tree-item:not([data-branch]) > .k-tree-label {
+    padding-inline-start: calc(var(--kiln-space-xs) + (var(--tree-level, 1) - 1) * 20px + 16px + var(--kiln-space-xs));
+  }
+  .k-tree-label:hover {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  .k-tree-item[data-selected] > .k-tree-label {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
+    font-weight: 500;
+  }
+  .k-tree-item:focus-visible > .k-tree-label {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-tree-item[data-current] > .k-tree-label::before {
+    content: "";
+    position: absolute;
+    inset-block: 6px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--kiln-color-accent);
+  }
+  .k-tree-item[data-disabled] > .k-tree-label {
+    color: var(--kiln-color-disabled-fg);
+  }
+  .k-tree-indicator {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: transparent;
+    font-size: 0;
+  }
+  .k-tree-indicator::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background-color: var(--kiln-color-fg-muted);
+    mask: var(--kiln-icon-chevron-right) center / contain no-repeat;
+    transition: rotate var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-tree-item[data-expanded] > .k-tree-label .k-tree-indicator::before {
+    rotate: 90deg;
+  }
+  .k-tree-indicator:dir(rtl)::before {
+    scale: -1 1;
+  }
+  .k-tree-item[data-loading] > .k-tree-label .k-tree-indicator::before {
+    opacity: 0.4;
+  }
+  .k-tree-checkbox {
+    width: 18px;
+    height: 18px;
+  }
+  .k-tree-checkbox[data-checked]::after,
+  .k-tree-checkbox[data-indeterminate]::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: var(--kiln-color-on-accent);
+    mask: var(--kiln-icon-check) center / contain no-repeat;
+  }
+  .k-tree-checkbox[data-indeterminate]::after {
+    mask-image: var(--kiln-icon-minus);
+  }
+  .k-tree-group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    height: var(--tree-group-height);
+    overflow: hidden;
+    transition: height var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+  }
+  .k-tree-group:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-tree-label { height: 44px; }
+  }
+}

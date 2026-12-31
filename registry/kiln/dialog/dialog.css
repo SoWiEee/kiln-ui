@@ -1,8 +1,11 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-dialog-backdrop {
     position: fixed;
     inset: 0;
     background: var(--kiln-color-overlay);
+    /* Stage the focus: a light blur pushes the page back behind the dialog. */
+    backdrop-filter: blur(3px);
     transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle);
   }
   .k-dialog-backdrop:is([data-starting-style], [data-ending-style]) {
@@ -56,14 +59,12 @@
     font-family: var(--kiln-font-serif);
     font-size: var(--kiln-text-subtitle);
     font-weight: 700;
-    letter-spacing: 0.04em;
     line-height: 1.4;
   }
   .k-dialog-description {
     margin: 0;
     color: var(--kiln-color-fg-muted);
     line-height: 1.6;
-    letter-spacing: 0.02em;
   }
   .k-dialog-footer {
     display: flex;

@@ -1,0 +1,59 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-token-input {
+    display: block;
+    width: 100%;
+  }
+  .k-token-input-editor {
+    min-height: 80px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+  }
+  .k-token-input-editor[data-empty]::before {
+    content: attr(aria-placeholder);
+    color: var(--kiln-color-fg-muted);
+    pointer-events: none;
+  }
+  .k-token-input-editor:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-token {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 1px;
+    padding: 0 var(--kiln-space-xs);
+    border-radius: var(--kiln-radius-chip);
+    background: var(--kiln-color-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--kiln-color-border);
+    color: var(--kiln-color-fg);
+    font-size: 0.95em;
+    font-weight: 500;
+    line-height: 1.6;
+    vertical-align: baseline;
+  }
+  .k-token[data-selected] {
+    background: var(--kiln-color-accent);
+    box-shadow: none;
+    color: var(--kiln-color-on-accent);
+  }
+  .k-token[data-pending] {
+    color: var(--kiln-color-fg-muted);
+  }
+  /* Needs the user: a danger edge; the token's own label must say why in words. */
+  .k-token[data-unresolved] {
+    box-shadow: inset 0 0 0 1px var(--kiln-color-danger-text);
+  }
+  .k-token-remove {
+    --k-icon: var(--kiln-icon-x);
+    width: 18px;
+    height: 18px;
+    color: inherit;
+  }
+  .k-token-remove::before {
+    width: 12px;
+    height: 12px;
+  }
+}

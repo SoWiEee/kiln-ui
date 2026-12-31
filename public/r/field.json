@@ -21,7 +21,7 @@
     {
       "path": "field/field.css",
       "type": "registry:ui",
-      "content": "@layer kiln.components {\n  .k-field {\n    display: flex;\n    flex-direction: column;\n    gap: var(--kiln-space-xs);\n    font-family: var(--kiln-font-sans);\n  }\n  .k-field-label {\n    font-size: var(--kiln-text-caption);\n    font-weight: 600;\n    letter-spacing: 0.04em;\n    color: var(--kiln-color-fg);\n  }\n  .k-field-description {\n    margin: 0;\n    font-size: var(--kiln-text-caption);\n    color: var(--kiln-color-fg-muted);\n  }\n  .k-field-error {\n    margin: 0;\n    font-size: var(--kiln-text-caption);\n    font-weight: 600;\n    color: var(--kiln-color-danger-text);\n  }\n  .k-field-error::before {\n    /* A mark before the words, so the error reads as an error without color. */\n    content: \"! \";\n    font-weight: 700;\n  }\n}\n"
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-field {\n    display: flex;\n    flex-direction: column;\n    gap: var(--kiln-space-xs);\n    font-family: var(--kiln-font-sans);\n  }\n  .k-field-label {\n    font-size: var(--kiln-text-caption);\n    font-weight: 500;\n    color: var(--kiln-color-fg);\n  }\n  .k-field-description {\n    margin: 0;\n    font-size: var(--kiln-text-caption);\n    color: var(--kiln-color-fg-muted);\n  }\n  .k-field-error {\n    margin: 0;\n    font-size: var(--kiln-text-caption);\n    font-weight: 500;\n    color: var(--kiln-color-danger-text);\n  }\n  .k-field-error::before {\n    /* A mark before the words, so the error reads as an error without color. */\n    content: \"! \";\n    font-weight: 700;\n  }\n}\n"
     }
   ]
 }

@@ -1,5 +1,6 @@
 /* Shared look for popup lists (Select, Menu): the panel, its items, groups
    and separators. Components add their own class next to these. */
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-popup {
     box-sizing: border-box;
@@ -35,8 +36,9 @@
     user-select: none;
     outline: none;
   }
+  /* Hover and keyboard highlight: ink mixed into the panel's own surface. */
   .k-popup-item[data-highlighted] {
-    background: var(--kiln-color-surface-muted);
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
   }
   .k-popup[data-modality="keyboard"] .k-popup-item[data-highlighted] {
     outline: 2px solid var(--kiln-color-focus-ring);
@@ -59,12 +61,20 @@
     padding: var(--kiln-space-xs) var(--kiln-space-sm) var(--kiln-space-2xs);
     font-size: var(--kiln-text-caption);
     font-weight: 700;
-    letter-spacing: 0.12em;
     color: var(--kiln-color-fg-muted);
   }
   .k-popup-separator {
     height: 1px;
     margin: var(--kiln-space-2xs) 0;
     background: var(--kiln-color-border);
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-popup-item { min-height: 44px; }
   }
 }

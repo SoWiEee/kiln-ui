@@ -1,0 +1,19 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "kiln-fonts",
+  "type": "registry:ui",
+  "title": "Kiln fonts",
+  "description": "Noto Sans TC, Noto Serif TC and Bodoni Moda from Fontsource, sliced so a page downloads only the characters it uses. Import before kiln.css.",
+  "dependencies": [
+    "@fontsource-variable/noto-sans-tc@6.0.1",
+    "@fontsource-variable/noto-serif-tc@6.0.1",
+    "@fontsource-variable/bodoni-moda@6.0.1"
+  ],
+  "files": [
+    {
+      "path": "kiln-fonts/fonts.css",
+      "type": "registry:ui",
+      "content": "/* Kiln fonts: Noto Sans TC (body), Noto Serif TC (headings), Bodoni Moda (numerals).\n   Fontsource serves each in unicode-range slices, so a page downloads only the\n   Chinese characters it uses. Import this before kiln.css. To self-host other\n   files, drop this import and keep the family names in --kiln-font-*. */\n@import \"@fontsource-variable/noto-sans-tc\";\n@import \"@fontsource-variable/noto-serif-tc\";\n@import \"@fontsource-variable/bodoni-moda\";\n"
+    }
+  ]
+}

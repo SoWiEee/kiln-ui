@@ -1,0 +1,13 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-progress .k-bar-track[data-indeterminate] {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--kiln-color-surface-muted) 0 6px,
+      var(--kiln-color-border) 6px 12px
+    );
+  }
+  .k-progress .k-bar-indicator[data-indeterminate] {
+    display: none;
+  }
+}

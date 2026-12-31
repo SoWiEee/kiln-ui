@@ -1,0 +1,22 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "meter",
+  "type": "registry:ui",
+  "title": "Meter",
+  "description": "A reading in a known range, drawn as an accent bar.",
+  "dependencies": [
+    "@ui-sdk/vue@0.1.0-beta.26",
+    "@ui-sdk/core@0.1.0-beta.26"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "meter/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Meter: UI SDK Meter (a measurement in a known range, like storage used)\n// with Kiln styles. See @ui-sdk/vue/docs/components/meter.md.\n//\n// Same bar as KProgress. A meter is a reading, not a task, so use it for quotas\n// and scores and KProgress for things that finish.\nimport { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from \"@ui-sdk/vue/meter\"\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/bar.css\"\n\nexport const KMeter = styled(Meter, \"k-bar k-meter\")\nexport const KMeterLabel = styled(MeterLabel, \"k-bar-label\")\nexport const KMeterValue = styled(MeterValue, \"k-bar-value\")\nexport const KMeterTrack = styled(MeterTrack, \"k-bar-track\")\nexport const KMeterIndicator = styled(MeterIndicator, \"k-bar-indicator\")\n"
+    }
+  ]
+}

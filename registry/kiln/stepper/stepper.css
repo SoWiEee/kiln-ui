@@ -1,0 +1,124 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-stepper {
+    display: grid;
+    gap: var(--kiln-space-m);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-stepper-list {
+    display: flex;
+    gap: var(--kiln-space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .k-stepper-list[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+  .k-stepper-item {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--kiln-space-xs);
+    align-items: center;
+  }
+  .k-stepper-trigger {
+    grid-row: span 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .k-stepper-trigger:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-stepper-trigger[data-disabled] {
+    cursor: not-allowed;
+  }
+  .k-stepper-indicator {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: 50%;
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg-muted);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-caption);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      border-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-stepper-indicator[data-current] {
+    border: 2px solid var(--kiln-color-accent);
+    color: var(--kiln-color-fg);
+  }
+  .k-stepper-indicator[data-complete] {
+    border-color: var(--kiln-color-accent);
+    background: var(--kiln-color-accent);
+    color: transparent;
+  }
+  /* A done step swaps its number for a check. */
+  .k-stepper-indicator[data-complete]::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: var(--kiln-color-on-accent);
+    mask: var(--kiln-icon-check) center / contain no-repeat;
+  }
+  .k-stepper-indicator { position: relative; }
+  .k-stepper-title {
+    font-weight: 500;
+  }
+  .k-stepper-title:is([data-upcoming], [data-disabled]) {
+    color: var(--kiln-color-fg-muted);
+  }
+  .k-stepper-description {
+    grid-column: 2;
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+  }
+  .k-stepper-separator {
+    flex: 1;
+    height: 1px;
+    margin-inline-start: var(--kiln-space-xs);
+    background: var(--kiln-color-border-strong);
+  }
+  .k-stepper-separator[data-complete] {
+    background: var(--kiln-color-accent);
+  }
+  .k-stepper-item:has(> .k-stepper-separator) {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+  .k-stepper-item > .k-stepper-separator {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .k-stepper-panel:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 4px;
+    border-radius: var(--kiln-radius-chip);
+  }
+  .k-stepper-panel {
+    line-height: 1.8;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-stepper-trigger { min-width: 44px; min-height: 44px; }
+  }
+}

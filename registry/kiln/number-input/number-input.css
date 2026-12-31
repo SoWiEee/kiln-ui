@@ -1,0 +1,31 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-number-input {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--kiln-space-xs);
+    width: 100%;
+  }
+  .k-number-input-group {
+    max-width: 12rem;
+  }
+  .k-number-input-control {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .k-number-input-decrement { --k-icon: var(--kiln-icon-minus); }
+  .k-number-input-increment { --k-icon: var(--kiln-icon-plus); }
+  .k-number-input-scrub-area {
+    cursor: ew-resize;
+    user-select: none;
+  }
+  .k-number-input-scrub-area[data-orientation="vertical"] {
+    cursor: ns-resize;
+  }
+  .k-number-input-scrub-cursor {
+    width: 16px;
+    height: 16px;
+    background-color: var(--kiln-color-fg);
+    mask: var(--kiln-icon-arrow-right) center / contain no-repeat;
+  }
+}

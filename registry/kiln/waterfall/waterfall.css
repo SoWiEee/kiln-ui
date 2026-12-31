@@ -1,0 +1,111 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-waterfall {
+    --k-waterfall-label: 12rem;
+    display: grid;
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-caption);
+    color: var(--kiln-color-fg);
+    outline: none;
+  }
+  .k-waterfall-header-row,
+  .k-waterfall-row {
+    display: grid;
+    grid-template-columns: var(--k-waterfall-label) minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: center;
+    min-height: 32px;
+    border-bottom: 1px solid var(--kiln-color-border);
+  }
+  .k-waterfall-header-row {
+    min-height: 28px;
+    color: var(--kiln-color-fg-muted);
+    font-weight: 500;
+  }
+  .k-waterfall-row {
+    border-radius: var(--kiln-radius-chip);
+    outline: none;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-waterfall-row:hover {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  .k-waterfall-row[data-selected] {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
+  }
+  .k-waterfall-row:focus-visible,
+  .k-waterfall-row :focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-waterfall-row-header {
+    display: flex;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+    min-width: 0;
+    padding-inline: calc(var(--kiln-space-xs) + (var(--waterfall-level, 1) - 1) * 16px) var(--kiln-space-xs);
+    overflow: hidden;
+    font-family: var(--kiln-font-mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    outline: none;
+  }
+  .k-waterfall-indicator {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background-color: var(--kiln-color-fg-muted);
+    mask: var(--kiln-icon-chevron-right) center / contain no-repeat;
+    transition: rotate var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-waterfall-indicator[data-expanded] {
+    rotate: 90deg;
+  }
+  .k-waterfall-cell {
+    padding-inline: var(--kiln-space-xs);
+    color: var(--kiln-color-fg-muted);
+    font-family: var(--kiln-font-mono);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  /* The bar is the time-axis cell; the span is drawn in its ::before. */
+  .k-waterfall-bar {
+    position: relative;
+    align-self: stretch;
+    outline: none;
+  }
+  .k-waterfall-bar::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    inset-inline-start: var(--waterfall-start, 0%);
+    width: max(2px, var(--waterfall-size, 0%));
+    height: 10px;
+    translate: 0 -50%;
+    border-radius: 2px;
+    background: var(--kiln-color-accent);
+  }
+  .k-waterfall-axis {
+    position: relative;
+    height: 100%;
+  }
+  .k-waterfall-tick {
+    position: absolute;
+    inset-inline-start: var(--waterfall-tick);
+    translate: -50% 0;
+    color: var(--kiln-color-fg-muted);
+    font-family: var(--kiln-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-waterfall-mark {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: var(--waterfall-mark);
+    width: 1px;
+    background: var(--kiln-color-danger-text);
+  }
+  .k-waterfall-mark[data-outside] {
+    display: none;
+  }
+}

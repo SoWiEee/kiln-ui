@@ -1,0 +1,44 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-popover {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiln-space-xs);
+    width: max-content;
+    max-width: min(320px, var(--available-width, 320px));
+    margin: 0;
+    padding: var(--kiln-space-s);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    box-shadow: var(--kiln-shadow-popup);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    line-height: 1.7;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle),
+      scale var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+  }
+  .k-popover:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+  .k-popover:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-popover-title {
+    margin: 0;
+    font-family: var(--kiln-font-serif);
+    font-size: var(--kiln-text-body);
+    font-weight: 700;
+  }
+  .k-popover-description {
+    margin: 0;
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+  }
+}

@@ -1,0 +1,82 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kiln-space-xs);
+    min-width: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 var(--kiln-space-sm);
+    border: 1px solid transparent;
+    border-radius: var(--kiln-radius-control);
+    background: transparent;
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      transform var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-toggle[data-size="sm"] {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0 var(--kiln-space-xs);
+    font-size: var(--kiln-text-caption);
+  }
+  .k-toggle:hover:not([data-disabled], [data-pressed]) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  .k-toggle:active:not([data-disabled]) {
+    transform: scale(0.97);
+  }
+  .k-toggle[data-pressed],
+  .k-toggle[data-mixed] {
+    background: var(--kiln-color-accent);
+    color: var(--kiln-color-on-accent);
+  }
+  .k-toggle:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+  .k-toggle[data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+  .k-toggle-icon {
+    display: inline-flex;
+    width: 1.125em;
+    height: 1.125em;
+  }
+  .k-toggle-icon[data-mirror]:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .k-toggle-group {
+    display: inline-flex;
+    gap: var(--kiln-space-2xs);
+    padding: var(--kiln-space-2xs);
+    border: 1px solid var(--kiln-color-border);
+    /* Concentric: the group's corner is the toggle's plus the padding between. */
+    border-radius: calc(var(--kiln-radius-control) + var(--kiln-space-2xs));
+    background: var(--kiln-color-surface);
+  }
+  .k-toggle-group[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-toggle { min-width: 44px; min-height: 44px; }
+  }
+}

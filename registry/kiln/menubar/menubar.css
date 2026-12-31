@@ -1,0 +1,52 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-menubar {
+    display: inline-flex;
+    gap: 2px;
+    padding: var(--kiln-space-2xs);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: calc(var(--kiln-radius-control) + var(--kiln-space-2xs));
+    background: var(--kiln-color-surface);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+  }
+  .k-menubar[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+  .k-menubar-trigger {
+    min-height: 32px;
+    margin: 0;
+    padding: 0 var(--kiln-space-sm);
+    border: 0;
+    border-radius: var(--kiln-radius-control);
+    background: transparent;
+    color: var(--kiln-color-fg);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-menubar-trigger:is(:hover, [data-open]):not([data-disabled]) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  .k-menubar-trigger[data-open] {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
+  }
+  .k-menubar-trigger:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-menubar-trigger[data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    .k-menubar-trigger { min-height: 44px; }
+  }
+}

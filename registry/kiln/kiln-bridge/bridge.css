@@ -1,0 +1,50 @@
+/* Kiln theme for UI SDK's own stylesheet.
+   UI SDK's web.css styles all of its ~55 components from a set of --ui-* variables.
+   This file points those variables at Kiln's semantic tokens, so a UI SDK component
+   that Kiln has not wrapped yet still takes Kiln's colors, radius, fonts and icons.
+   Kiln parts (marked data-kiln) are left out of web.css by kiln-bridge/web.css,
+   a rebuilt copy of UI SDK's web.css. Import that copy, not @ui-sdk/core/web.css.
+
+   Import order in the app's global stylesheet:
+     @import "@ui-sdk/core/layer.css";
+     @import "./kiln-bridge/web.css";
+     @import "./kiln-fonts/fonts.css";
+     @import "./kiln.css";
+     @import "./kiln-bridge/bridge.css";
+*/
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.tokens {
+  :root {
+    --ui-background: var(--kiln-color-surface);
+    --ui-foreground: var(--kiln-color-fg);
+    --ui-muted: var(--kiln-color-surface-muted);
+    --ui-muted-foreground: var(--kiln-color-fg-muted);
+    --ui-border: var(--kiln-color-border);
+    /* Control edges need 3:1 against the page (WCAG 1.4.11): border-strong has it. */
+    --ui-input: var(--kiln-color-border-strong);
+    /* UI SDK paints checked, selected and filled states with primary. Kiln uses
+       accent for those, because the brand tangerine is under 3:1 against the page. */
+    --ui-primary: var(--kiln-color-accent);
+    --ui-primary-foreground: var(--kiln-color-on-accent);
+    --ui-destructive: var(--kiln-color-danger-text);
+    --ui-ring: color-mix(in srgb, var(--kiln-color-focus-ring) 40%, transparent);
+    --ui-ring-border: var(--kiln-color-focus-ring);
+    --ui-overlay: var(--kiln-color-overlay);
+    --ui-shadow: var(--kiln-shadow-popup);
+    --ui-radius: var(--kiln-radius-control);
+    --ui-font-size: var(--kiln-text-body);
+    --ui-font-sans: var(--kiln-font-sans);
+    --ui-font-mono: var(--kiln-font-mono);
+
+    --ui-icon-check: var(--kiln-icon-check);
+    --ui-icon-x: var(--kiln-icon-x);
+    --ui-icon-minus: var(--kiln-icon-minus);
+    --ui-icon-plus: var(--kiln-icon-plus);
+    --ui-icon-chevron: var(--kiln-icon-chevron-down);
+    --ui-icon-eye: var(--kiln-icon-eye);
+    --ui-icon-eye-off: var(--kiln-icon-eye-off);
+    --ui-icon-calendar: var(--kiln-icon-calendar);
+    --ui-icon-pipette: var(--kiln-icon-pipette);
+    --ui-icon-star: var(--kiln-icon-star);
+  }
+}

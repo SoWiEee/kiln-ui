@@ -81,6 +81,18 @@ export function springDuration(config: SpringConfig): number {
   return sampleSpring(config).duration
 }
 
+/**
+ * The same spring as a period and a damping ratio, the form UI SDK's sheet
+ * physics (Drawer) takes. response = 2π·sqrt(mass / stiffness) seconds.
+ */
+export function springPhysics(config: SpringConfig): { response: number; dampingRatio: number } {
+  const { stiffness, damping, mass } = config
+  return {
+    response: round(2 * Math.PI * Math.sqrt(mass / stiffness)),
+    dampingRatio: round(damping / (2 * Math.sqrt(stiffness * mass))),
+  }
+}
+
 /** True when the user asked the system to reduce motion. */
 export function prefersReducedMotion(): boolean {
   return (

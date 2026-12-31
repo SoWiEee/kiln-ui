@@ -1,0 +1,170 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-nav {
+    position: relative;
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-nav-list {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .k-nav-list[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .k-nav-trigger,
+  .k-nav-list > .k-nav-item > .k-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kiln-space-2xs);
+    min-height: 40px;
+    margin: 0;
+    padding: 0 var(--kiln-space-sm);
+    border: 0;
+    border-radius: var(--kiln-radius-control);
+    background: transparent;
+    color: var(--kiln-color-fg);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-nav-trigger:is(:hover, [data-open]):not([data-disabled]),
+  .k-nav-list > .k-nav-item > .k-nav-link:hover {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  .k-nav-trigger::after {
+    content: "";
+    width: 1em;
+    height: 1em;
+    background-color: var(--kiln-color-fg-muted);
+    mask: var(--kiln-icon-chevron-down) center / contain no-repeat;
+    transition: rotate var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-nav-trigger[data-open]::after {
+    rotate: 180deg;
+  }
+  .k-nav-trigger:focus-visible,
+  .k-nav-link:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: -2px;
+  }
+  .k-nav-trigger[data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+    cursor: not-allowed;
+  }
+  .k-nav-link[aria-current="page"] {
+    color: var(--kiln-color-fg);
+    font-weight: 500;
+  }
+  /* Physical coordinates, as UI SDK measures them. The move is a translate;
+     only the width is a layout change, on this one absolute 2px line. */
+  .k-nav-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: var(--active-item-left) calc(var(--active-item-top) + var(--active-item-height) - 2px);
+    width: var(--active-item-width);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--kiln-color-accent);
+    transition-property: translate, width, opacity;
+    transition-duration: var(--kiln-duration-snappy);
+    transition-timing-function: var(--kiln-ease-snappy);
+  }
+  .k-nav-indicator:not([data-open], [data-current]) {
+    opacity: 0;
+  }
+
+  .k-nav-viewport {
+    box-sizing: border-box;
+    width: var(--viewport-width);
+    height: var(--viewport-height);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    box-shadow: var(--kiln-shadow-popup);
+    transform-origin: var(--transform-origin);
+    transition-property: width, height, opacity, scale;
+    transition-duration: var(--kiln-duration-gentle);
+    transition-timing-function: var(--kiln-ease-gentle);
+  }
+  .k-nav-viewport:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.97;
+  }
+  .k-nav-viewport .k-nav-content:not([popover]) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+  .k-nav-content {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100vw - 3rem);
+    padding: var(--kiln-space-xs);
+    outline: none;
+    transition: opacity var(--kiln-duration-gentle) var(--kiln-ease-gentle),
+      translate var(--kiln-duration-gentle) var(--kiln-ease-gentle);
+  }
+  /* Moving between panels: the old one slides out, the new one in, from the side it came from. */
+  .k-nav-content[data-motion="from-start"][data-starting-style] { translate: -24px 0; opacity: 0; }
+  .k-nav-content[data-motion="from-end"][data-starting-style] { translate: 24px 0; opacity: 0; }
+  .k-nav-content[data-motion="to-start"][data-ending-style] { translate: -24px 0; opacity: 0; }
+  .k-nav-content[data-motion="to-end"][data-ending-style] { translate: 24px 0; opacity: 0; }
+  .k-nav-content ul {
+    display: grid;
+    width: 18rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .k-nav-content .k-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--kiln-space-xs) var(--kiln-space-sm);
+    /* Concentric with the card: its radius less the panel's padding. */
+    border-radius: max(var(--kiln-radius-chip), calc(var(--kiln-radius-card) - var(--kiln-space-xs)));
+    color: var(--kiln-color-fg);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  .k-nav-content .k-nav-link:is(:hover, [data-highlighted]) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
+  }
+  .k-nav-content .k-nav-link > :not(:first-child) {
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .k-nav-link-icon {
+    display: inline-flex;
+    width: 1.125em;
+    color: var(--kiln-color-fg-muted);
+  }
+}
+
+/* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
+   does this for raw parts with a hit-area pseudo-element; Kiln parts draw icons
+   in their pseudo-elements, so they grow instead. */
+@layer kiln.components {
+  @media (pointer: coarse) {
+    :is(.k-nav-trigger, .k-nav-link) { min-height: 44px; }
+  }
+}

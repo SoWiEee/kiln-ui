@@ -1,0 +1,7 @@
+/* Kiln fonts: Noto Sans TC (body), Noto Serif TC (headings), Bodoni Moda (numerals).
+   Fontsource serves each in unicode-range slices, so a page downloads only the
+   Chinese characters it uses. Import this before kiln.css. To self-host other
+   files, drop this import and keep the family names in --kiln-font-*. */
+@import "@fontsource-variable/noto-sans-tc";
+@import "@fontsource-variable/noto-serif-tc";
+@import "@fontsource-variable/bodoni-moda";

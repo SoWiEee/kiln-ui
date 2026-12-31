@@ -1,0 +1,64 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-card {
+    --k-card-pad: var(--kiln-space-m);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kiln-space-xs);
+    padding: var(--k-card-pad);
+    border: 1px solid var(--kiln-color-border);
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+  }
+  .k-card[data-texture="deckle"] {
+    background: transparent;
+    border-color: transparent;
+  }
+  .k-card-title {
+    margin: 0;
+    font-family: var(--kiln-font-serif);
+    font-size: var(--kiln-text-subtitle);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .k-card-description {
+    margin: 0;
+    color: var(--kiln-color-fg-muted);
+    line-height: 1.7;
+  }
+  /* Concentric corners: an inset child's radius is the card's radius less the
+     gap between them, so the gap stays even through the bend. */
+  .k-card-media {
+    overflow: hidden;
+    margin-bottom: var(--kiln-space-xs);
+    border-radius: max(var(--kiln-radius-chip), calc(var(--kiln-radius-card) - var(--k-card-pad)));
+  }
+  .k-card-media > :is(img, video, svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .k-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kiln-space-xs);
+    margin-top: var(--kiln-space-xs);
+  }
+  /* A card that is one big link: the whole sheet takes the hover tint. */
+  a.k-card {
+    text-decoration: none;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  a.k-card:hover {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
+  }
+  a.k-card:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 2px;
+  }
+}

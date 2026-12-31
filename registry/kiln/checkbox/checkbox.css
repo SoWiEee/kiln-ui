@@ -1,3 +1,4 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-checkbox {
     box-sizing: border-box;
@@ -12,7 +13,8 @@
     background: var(--kiln-color-surface);
     color: var(--kiln-color-on-accent);
     cursor: inherit;
-    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      border-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
   /* Checked uses accent, not the brand tangerine: tangerine is under 3:1 on the page. */
   .k-checkbox:is([data-checked], [data-indeterminate]) {

@@ -1,3 +1,4 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-switch {
     --k-switch-pad: 3px;
@@ -15,7 +16,7 @@
     /* Unchecked track uses border-strong so the control stays 3:1 against the page. */
     background: var(--kiln-color-border-strong);
     cursor: inherit;
-    transition: background-color 150ms ease-out;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
   .k-switch[data-checked] {
     background: var(--kiln-color-accent);

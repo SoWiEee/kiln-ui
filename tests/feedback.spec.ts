@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test"
-import { checkPattern, expectNoAxeViolations, setTheme, settle } from "./helpers"
+import { checkPattern, expectNoAxeViolations, setTheme, settle, focusInside } from "./helpers"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/")
@@ -40,7 +40,7 @@ test.describe("Toast", () => {
   test("the action runs and closes the toast", async ({ page }) => {
     await page.getByTestId("toast-error").click()
     await region(page).getByRole("button", { name: "重試" }).click()
-    await expect(page.getByTestId("last-action")).toHaveText("最近的動作：retry")
+    await expect(page.getByTestId("toast-action")).toHaveText("最近的動作：retry")
     await expect(region(page).getByText("上傳失敗")).toBeHidden()
   })
 
@@ -134,6 +134,7 @@ test.describe("Menu", () => {
   test("meets the UI SDK menu pattern", async ({ page }) => {
     await trigger(page).click()
     await settle(page)
+    await focusInside(menu(page))
     await checkPattern(menu(page), "menu")
   })
 
@@ -150,7 +151,8 @@ test.describe("Tooltip", () => {
   const tooltip = (page: Page) => page.getByRole("tooltip")
   /** Reaches the trigger with Tab: only keyboard focus opens a tooltip, not script focus. */
   async function tabToTrigger(page: Page) {
-    await page.getByRole("button", { name: "更多動作" }).focus()
+    await trigger(page).focus()
+    await page.keyboard.press("Shift+Tab")
     await page.keyboard.press("Tab")
     await expect(trigger(page)).toBeFocused()
   }
@@ -186,7 +188,8 @@ for (const theme of ["light", "dark"] as const) {
     await setTheme(page, theme)
     await page.getByTestId("toast-saved").click()
     await page.getByTestId("toast-error").click()
-    await page.getByRole("button", { name: "更多動作" }).focus()
+    await page.getByRole("button", { name: "分享連結" }).focus()
+    await page.keyboard.press("Shift+Tab")
     await page.keyboard.press("Tab")
     await expect(page.getByRole("tooltip")).toBeVisible()
     await settle(page)

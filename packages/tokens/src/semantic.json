@@ -22,7 +22,8 @@
       "overlay": "rgb(58 34 27 / 0.45)",
       "on-accent": "warm-paper",
       "inverse-bg": "paper-ink",
-      "inverse-fg": "paper-ground"
+      "inverse-fg": "paper-ground",
+      "grain": "rgb(107 46 20 / 0.35)"
     },
     "dark": {
       "bg": "ember-ground",
@@ -45,24 +46,26 @@
       "overlay": "rgb(0 0 0 / 0.6)",
       "on-accent": "ember-on-accent",
       "inverse-bg": "ember-text",
-      "inverse-fg": "ember-ground"
+      "inverse-fg": "ember-ground",
+      "grain": "rgb(0 0 0 / 0)"
     }
   },
   "additions": {
     "danger": "Kiln has no danger color. #f28b82 chosen by the design owner, used as a fill with dark text (6.2:1 light, 7.0:1 dark).",
     "danger-text": "#f28b82 is 2.2:1 as text on the light ground, so light theme uses #ad352b, same hue darkened to 5.8:1. Its hue is close to paper-accent, so never signal an error by color alone.",
-    "overlay": "Dialog backdrop. Kiln has none; warm ink at 45% (light) and black at 60% (dark)."
+    "overlay": "Dialog backdrop. Kiln has none; warm ink at 45% (light) and black at 60% (dark).",
+    "grain": "Paper fibre texture tint (Kiln README: B 陶紙 grain at 0.35, C uses none). The grain colour from Kiln's noise filter, rgb(107 46 20), at that opacity; transparent in dark."
   },
   "contrast": [
     {
       "fg": "fg",
       "bg": "bg",
-      "min": 4.5
+      "min": 7
     },
     {
       "fg": "fg",
       "bg": "surface",
-      "min": 4.5
+      "min": 7
     },
     {
       "fg": "fg-muted",
@@ -135,7 +138,7 @@
     {
       "fg": "fg",
       "bg": "surface-muted",
-      "min": 4.5,
+      "min": 7,
       "why": "highlighted Select item"
     },
     {
@@ -167,6 +170,11 @@
       "bg": "inverse-bg",
       "min": 4.5,
       "why": "tooltip text"
+    },
+    {
+      "fg": "fg-muted",
+      "bg": "surface-muted",
+      "min": 4.5
     }
   ],
   "radius": {
@@ -189,7 +197,14 @@
   "font": {
     "sans": "sans",
     "serif": "serif",
-    "numeral": "numeral"
+    "numeral": "numeral",
+    "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, \"Noto Sans Mono CJK TC\", monospace"
+  },
+  "webfonts": {
+    "$comment": "Family names the kiln-fonts registry item loads (Fontsource variable fonts, OFL-1.1). Kiln names the static fonts; these are the same typefaces.",
+    "sans": "Noto Sans TC Variable",
+    "serif": "Noto Serif TC Variable",
+    "numeral": "Bodoni Moda Variable"
   },
   "text": {
     "$comment": "Web scale: Kiln slide sizes divided by 2 (Kiln README), with a 14px floor for CJK body text.",
@@ -202,5 +217,11 @@
   "shadow": {
     "$comment": "Kiln avoids shadows; popups still need one step to separate from a same-colored page.",
     "popup": "0 8px 24px rgb(58 34 27 / 0.14), 0 1px 3px rgb(58 34 27 / 0.08)"
-  }
+  },
+  "state": {
+    "$comment": "Hover and press tint: the theme's fg (ink) mixed into whatever surface the part sits on, so the change stays visible on any surface (Serval surface engine). Use: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), <the part's own surface>).",
+    "hover": "6%",
+    "press": "11%"
+  },
+  "$contrastNote": "Primary text (fg) must reach 7:1 on every surface it sits on, secondary text 4.5:1 (Serval surface engine targets)."
 }

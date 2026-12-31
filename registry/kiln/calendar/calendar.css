@@ -1,0 +1,77 @@
+/* Refinements on top of UI SDK's web.css. They reach the parts an empty
+   KCalendar renders itself through [data-slot], scoped to .k-calendar. */
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  :is(.k-calendar, .k-date-picker-content) {
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-body);
+    color: var(--kiln-color-fg);
+  }
+  .k-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kiln-space-xs);
+    margin-bottom: var(--kiln-space-xs);
+  }
+  .k-calendar-previous { --k-icon: var(--kiln-icon-arrow-left); }
+  .k-calendar-next { --k-icon: var(--kiln-icon-arrow-right); }
+  /* UI SDK puts a text arrow in the button; Kiln draws its icon instead. */
+  .k-calendar-step { font-size: 0; }
+  .k-calendar-step::before { rotate: none; }
+  .k-calendar-step:dir(rtl)::before { scale: -1 1; }
+  /* The picker's own calendar (rendered by UI SDK) keeps its text arrows: hide the text, keep web.css's icon. */
+  .k-date-picker-content :is([data-slot="calendar-previous"], [data-slot="calendar-next"]) {
+    font-size: 0;
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-heading"] {
+    font-family: var(--kiln-font-serif);
+    font-size: var(--kiln-text-subtitle);
+    font-weight: 500;
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-weekday"] {
+    color: var(--kiln-color-fg-muted);
+    font-size: var(--kiln-text-caption);
+    font-weight: 500;
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"] {
+    border-radius: var(--kiln-radius-control);
+    font-family: var(--kiln-font-sans);
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"]:hover:not([data-outside], [data-disabled], [data-unavailable], [data-selected]) {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"]:is([data-selected]:not([data-range-middle]), [data-range-start], [data-range-end]) {
+    background: var(--kiln-color-accent);
+    color: var(--kiln-color-on-accent);
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"][data-range-middle] {
+    background: color-mix(in srgb, var(--kiln-color-accent) 14%, var(--kiln-color-surface));
+    box-shadow: none;
+    color: var(--kiln-color-fg);
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"][data-today] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--kiln-color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"]:focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+  /* Disabled reads as muted ink, not half opacity: the text keeps its contrast. */
+  :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"][data-disabled] {
+    color: var(--kiln-color-disabled-fg);
+    opacity: 1;
+  }
+  :is(.k-calendar, .k-date-picker-content) :is([data-slot="calendar-previous"], [data-slot="calendar-next"]):focus-visible {
+    outline: 2px solid var(--kiln-color-focus-ring);
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+}
