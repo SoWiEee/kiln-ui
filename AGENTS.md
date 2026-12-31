@@ -52,7 +52,7 @@ shadcn-vue strips a file's folder when the path contains any alias name from the
 - Nested corners are concentric: an inner radius is the outer radius minus the padding between them.
 - Invalid fields show a border plus an `inset 0 0 0 1px` shadow, never a wider border, so nothing shifts.
 - Icons are Keyline masks: `mask: var(--kiln-icon-<name>)` with `background-color` for the ink. The names are in `packages/tokens/src/icons.json`; add one there (from Keyline, with its license) before using it.
-- Body text pairs meet 7:1 (the tokens build checks it). Toast keeps color for errors only; other toasts are neutral.
+- Body text pairs meet 7:1 (the tokens build checks it). Toast keeps color for errors only; other toasts are neutral. Callout keeps a color per kind (info, tip, warning), each with its icon and words: a toast interrupts, so only an error earns color, while a callout sits in the text and its color helps tell the kinds apart. Decided by the maintainer; do not make them match.
 - Prose styles are scoped with `@scope (.k-prose) to (:is([data-kiln], [data-slot]):not(:scope))`, so they stop at any component inside, wrapped or raw.
 
 ### Type and touch (from unslop's CJK and signs checklists)
