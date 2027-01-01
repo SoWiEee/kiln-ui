@@ -1,0 +1,23 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "header",
+  "type": "registry:ui",
+  "title": "Header",
+  "description": "One row at the top of a site: brand, page tabs and an action.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "header/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Header: one row at the top of a site: brand, page tabs, and room at the\n// end for an action. Plain HTML, so links behave as links.\n//\n// <KHeader> > <KHeaderBar> > <KHeaderBrand href>, <KHeaderNav> with a\n// <KHeaderLink href> per page, then <KHeaderEnd>. Mark the current page with\n// aria-current=\"page\". A router link or a button can be a tab too: give it\n// class=\"k-header-link\" and data-kiln.\n//\n// The header has no menu button. On a narrow screen either hide KHeaderNav and\n// open your own KDrawer from KHeaderEnd, or leave it: the tabs scroll sideways.\nimport { styled } from \"../kiln-styled/styled\"\nimport \"./header.css\"\n\nexport const KHeader = styled(\"header\", \"k-header\")\nexport const KHeaderBar = styled(\"div\", \"k-header-bar\")\n/** A link home: put the logo (an img or svg) before the name. */\nexport const KHeaderBrand = styled(\"a\", \"k-header-brand\")\nexport const KHeaderNav = styled(\"nav\", \"k-header-nav\", { \"aria-label\": \"主要導覽\" })\nexport const KHeaderLink = styled(\"a\", \"k-header-link\")\nexport const KHeaderEnd = styled(\"div\", \"k-header-end\")\n"
+    },
+    {
+      "path": "header/header.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-header {\n    border-bottom: 1px solid var(--kiln-color-border);\n    background: var(--kiln-color-surface);\n    color: var(--kiln-color-fg);\n    font-family: var(--kiln-font-sans);\n  }\n  .k-header-bar {\n    display: flex;\n    align-items: center;\n    gap: var(--kiln-space-m);\n    box-sizing: border-box;\n    min-height: 56px;\n    max-width: var(--k-header-max, none);\n    margin-inline: auto;\n    padding-inline: var(--kiln-space-m);\n  }\n  .k-header-brand {\n    display: inline-flex;\n    flex: none;\n    align-items: center;\n    gap: var(--kiln-space-xs);\n    min-height: 44px;\n    border-radius: var(--kiln-radius-chip);\n    color: var(--kiln-color-fg);\n    font-weight: 700;\n    text-decoration: none;\n    white-space: nowrap;\n  }\n  .k-header-brand > :is(img, svg) { width: 28px; height: 28px; }\n  /* Tabs sit next to the brand and fill the bar's height, so the current\n     page's underline rests on the header's edge. */\n  .k-header-nav {\n    display: flex;\n    align-self: stretch;\n    min-width: 0;\n    overflow-x: auto;\n  }\n  .k-header-link {\n    display: inline-flex;\n    flex: none;\n    align-items: center;\n    min-height: 44px;\n    padding: 0 var(--kiln-space-sm);\n    border: 0;\n    border-bottom: 2px solid transparent;\n    border-top: 2px solid transparent;\n    background: none;\n    color: var(--kiln-color-fg-muted);\n    font: inherit;\n    font-size: var(--kiln-text-caption);\n    font-weight: 500;\n    text-decoration: none;\n    white-space: nowrap;\n    cursor: pointer;\n  }\n  .k-header-link:hover { color: var(--kiln-color-fg); }\n  .k-header-link[aria-current=\"page\"] {\n    border-bottom-color: var(--kiln-color-accent);\n    color: var(--kiln-color-fg);\n  }\n  /* Inside, so the scrolling nav can't cut the ring off. */\n  .k-header-link:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: -2px; }\n  .k-header-brand:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }\n  .k-header-end { display: flex; align-items: center; gap: var(--kiln-space-xs); margin-inline-start: auto; }\n  @media (forced-colors: active) {\n    .k-header-link[aria-current=\"page\"] { border-bottom-color: Highlight; }\n  }\n}\n"
+    }
+  ]
+}

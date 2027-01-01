@@ -1750,6 +1750,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "header",
+      "type": "registry:ui",
+      "title": "Header",
+      "description": "One row at the top of a site: brand, page tabs and an action.",
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/header/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/header/header.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

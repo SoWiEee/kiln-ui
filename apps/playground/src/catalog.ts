@@ -49,6 +49,7 @@ const zh: Record<string, string> = {
   empty: "還沒有資料時的畫面，說明缺什麼並給下一步。",
   skeleton: "載入中的靜止佔位，不閃爍。",
   kbd: "鍵盤按鍵與快捷鍵。",
+  header: "網站頂部的一列：標誌、分頁籤，尾端放一個動作。",
   breadcrumb: "麵包屑導覽，標出目前所在的頁面。",
   "copy-button": "複製文字到剪貼簿，成功或失敗都會說出來。",
   "trigger-menu": "在輸入框打出觸發字元（例如 #）就跳出選單，選了會插入文字。",
@@ -130,7 +131,7 @@ export const groups: Group[] = [
   },
   {
     title: "導覽與揭露",
-    entries: ["navigation-menu", "tabs", "accordion", "collapsible", "breadcrumb", "pagination", "stepper", "toolbar", "tree", "listbox"].map(
+    entries: ["navigation-menu", "tabs", "accordion", "collapsible", "header", "breadcrumb", "pagination", "stepper", "toolbar", "tree", "listbox"].map(
       (id) => entry(id),
     ),
   },

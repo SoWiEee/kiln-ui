@@ -1,0 +1,70 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-header {
+    border-bottom: 1px solid var(--kiln-color-border);
+    background: var(--kiln-color-surface);
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+  }
+  .k-header-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--kiln-space-m);
+    box-sizing: border-box;
+    min-height: 56px;
+    max-width: var(--k-header-max, none);
+    margin-inline: auto;
+    padding-inline: var(--kiln-space-m);
+  }
+  .k-header-brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--kiln-space-xs);
+    min-height: 44px;
+    border-radius: var(--kiln-radius-chip);
+    color: var(--kiln-color-fg);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .k-header-brand > :is(img, svg) { width: 28px; height: 28px; }
+  /* Tabs sit next to the brand and fill the bar's height, so the current
+     page's underline rests on the header's edge. */
+  .k-header-nav {
+    display: flex;
+    align-self: stretch;
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .k-header-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--kiln-space-sm);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-top: 2px solid transparent;
+    background: none;
+    color: var(--kiln-color-fg-muted);
+    font: inherit;
+    font-size: var(--kiln-text-caption);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .k-header-link:hover { color: var(--kiln-color-fg); }
+  .k-header-link[aria-current="page"] {
+    border-bottom-color: var(--kiln-color-accent);
+    color: var(--kiln-color-fg);
+  }
+  /* Inside, so the scrolling nav can't cut the ring off. */
+  .k-header-link:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: -2px; }
+  .k-header-brand:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  .k-header-end { display: flex; align-items: center; gap: var(--kiln-space-xs); margin-inline-start: auto; }
+  @media (forced-colors: active) {
+    .k-header-link[aria-current="page"] { border-bottom-color: Highlight; }
+  }
+}
