@@ -37,6 +37,13 @@ test("scrolling after a click releases the chosen section", async ({ page }) => 
   await expect(marked(page)).toHaveText("揉土")
 })
 
+test("a press elsewhere after the page already moved back also releases", async ({ page }) => {
+  await link(page, "上釉").click()
+  await body(page).evaluate((el) => (el.scrollTop = 0))
+  await page.getByTestId("header").click({ position: { x: 2, y: 2 } })
+  await expect(marked(page)).toHaveText("揉土")
+})
+
 test("keyboard: Tab reaches the links, Enter goes there", async ({ page }) => {
   await keyboardFocus(link(page, "揉土"))
   expect(await css(link(page, "揉土"), "outline-style")).toBe("solid")

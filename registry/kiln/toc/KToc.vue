@@ -70,7 +70,9 @@ function schedule() {
   frame ||= requestAnimationFrame(track)
 }
 function release() {
+  if (!pinned) return
   pinned = ""
+  schedule()
 }
 
 async function select(id: string, event: MouseEvent) {
