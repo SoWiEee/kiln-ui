@@ -1,0 +1,69 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-toc {
+    color: var(--kiln-color-fg);
+    font-family: var(--kiln-font-sans);
+    font-size: var(--kiln-text-caption);
+  }
+  .k-toc-title { margin: 0 0 var(--kiln-space-2xs); font-weight: 700; }
+  .k-toc-list { margin: 0; padding: 0; list-style: none; }
+  /* The current entry is marked by a filled row and weight, never by color alone. */
+  .k-toc-link {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: var(--kiln-space-2xs) var(--kiln-space-xs);
+    border-radius: var(--kiln-radius-control);
+    color: var(--kiln-color-fg-muted);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  .k-toc-link:hover {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+    color: var(--kiln-color-fg);
+  }
+  .k-toc-link[aria-current] {
+    background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
+    color: var(--kiln-color-fg);
+    font-weight: 700;
+  }
+  .k-toc-link:focus-visible,
+  .k-toc-button:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+
+  .k-toc-button {
+    display: none;
+    align-items: center;
+    gap: var(--kiln-space-xs);
+    min-height: 40px;
+    padding: 0 var(--kiln-space-sm);
+    border: 1px solid var(--kiln-color-border-strong);
+    border-radius: var(--kiln-radius-control);
+    background: var(--kiln-color-surface);
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .k-toc-position { color: var(--kiln-color-fg-muted); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 63.99rem) {
+    .k-toc-button { display: inline-flex; }
+    .k-toc-title { display: none; }
+    .k-toc-panel {
+      display: none;
+      margin-top: var(--kiln-space-2xs);
+      padding: var(--kiln-space-2xs);
+      border: 1px solid var(--kiln-color-border);
+      border-radius: var(--kiln-radius-card);
+      background: var(--kiln-color-surface);
+    }
+    .k-toc[data-open] .k-toc-panel { display: block; }
+  }
+  @media (pointer: coarse) {
+    .k-toc-button,
+    .k-toc-link { min-height: 44px; }
+  }
+  @media (forced-colors: active) {
+    .k-toc-link[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+}

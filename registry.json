@@ -1770,6 +1770,25 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "toc",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "description": "Links to a page's sections that mark the one being read.",
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/toc/KToc.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/toc/toc.css",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

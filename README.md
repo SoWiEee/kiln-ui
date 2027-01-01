@@ -13,7 +13,7 @@ Vue components in the Kiln 窯色 design system, built on [UI SDK](https://githu
 | Basics | `button` `icon` `badge` `card` `avatar` `separator` `label` `kbd` |
 | Forms | `field` `input` `textarea` `checkbox` `radio` `switch` `select` `combobox` `autocomplete` `number-input` `password-input` `otp-input` `date-input` `time-input` `slider` `segmented-control` `toggle` `rating` `file-input` `token-input` `trigger-menu` `color-picker` `password-strength` |
 | Overlays | `dialog` `alert-dialog` `popover` `drawer` `tooltip` `hover-card` `menu` `menubar` `command` |
-| Navigation and disclosure | `navigation-menu` `tabs` `accordion` `collapsible` `pagination` `stepper` `toolbar` `tree` `listbox` `header` `breadcrumb` |
+| Navigation and disclosure | `navigation-menu` `tabs` `accordion` `collapsible` `pagination` `stepper` `toolbar` `tree` `listbox` `header` `toc` `breadcrumb` |
 | Feedback | `toast` `callout` `progress` `meter` `skeleton` `empty` |
 | Data display | `data-table` `stat` `status` `copy-button` |
 | Long-form content | `prose` `timeline` `scroll-area` `carousel` |
