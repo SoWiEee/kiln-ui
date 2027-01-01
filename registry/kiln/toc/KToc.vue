@@ -19,6 +19,10 @@ const props = withDefaults(
     items: TocItem[]
     /** Names the navigation and heads the list. */
     title?: string
+    /** The visible heading of the list, when it should say more than `title`. */
+    heading?: string
+    /** The narrow screen button's words, before the position. Defaults to `title`. */
+    buttonLabel?: string
     /** How far below the top of the scrolling area a section counts as reached, in pixels. */
     offset?: number
   }>(),
@@ -119,11 +123,11 @@ watch(() => props.items, () => nextTick(track), { deep: true })
 <template>
   <nav ref="root" class="k-toc" data-kiln :aria-label="title" :data-open="open ? '' : undefined" @keydown.esc="close">
     <button ref="button" type="button" class="k-toc-button" :aria-expanded="open" :aria-controls="listId" @click="open = !open">
-      {{ title }}
+      {{ buttonLabel ?? title }}
       <span class="k-toc-position">{{ position }}/{{ items.length }}</span>
     </button>
     <div :id="listId" class="k-toc-panel">
-      <p class="k-toc-title" aria-hidden="true">{{ title }}</p>
+      <p class="k-toc-title" aria-hidden="true">{{ heading ?? title }}</p>
       <ol class="k-toc-list">
         <li v-for="item in items" :key="item.id">
           <a

@@ -10,7 +10,7 @@ const items = [
 
 <template>
   <div class="row" style="width: 100%; align-items: flex-start" data-testid="toc">
-    <KToc :items="items" title="本章段落" :offset="24" />
+    <KToc :items="items" title="本章段落" heading="陶藝入門" :offset="24" />
     <div
       tabindex="0"
       role="region"

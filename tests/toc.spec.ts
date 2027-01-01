@@ -17,6 +17,10 @@ test("starts on the first section and follows the reader's scrolling", async ({ 
   await expect(marked(page)).toHaveText("上釉")
 })
 
+test("the heading can say more than the name of the navigation", async ({ page }) => {
+  await expect(toc(page).locator(".k-toc-title")).toHaveText("陶藝入門")
+})
+
 test("a click goes to the section, focuses it and sets the hash", async ({ page }) => {
   await link(page, "拉坯").click()
   await expect(link(page, "拉坯")).toHaveAttribute("aria-current", "location")
