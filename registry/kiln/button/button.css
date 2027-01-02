@@ -1,6 +1,4 @@
-/* Kiln button. Shared by KButton and by parts that look like buttons (dialog triggers, close buttons).
-   The face and edge are a sheet of paper on ::before (kiln-styled/material),
-   so the torn edge never blurs the label. */
+/* Kiln button. Shared by KButton and by parts that look like buttons (dialog triggers, close buttons). */
 @layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-button {
@@ -9,17 +7,15 @@
     --k-button-fg: var(--kiln-color-on-primary);
     --k-button-border: transparent;
 
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--kiln-space-xs);
     min-height: 40px;
     padding: 0 var(--kiln-space-s);
-    border: 1px solid transparent;
+    border: 1px solid var(--k-button-border);
     border-radius: var(--kiln-radius-control);
-    background: transparent;
+    background: var(--k-button-bg);
     color: var(--k-button-fg);
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-body);
@@ -27,23 +23,9 @@
     line-height: 1;
     cursor: pointer;
     user-select: none;
-    transition: transform var(--kiln-duration-snappy) var(--kiln-ease-snappy);
-  }
-  .k-button::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border: 1px solid var(--k-button-border);
-    border-radius: inherit;
-    background: var(--kiln-felt) 0 0 / 384px, var(--k-button-bg);
-    filter: var(--kiln-edge) var(--kiln-edge-shadow);
-  }
-  /* A ghost button is ink on whatever is behind it: no paper. */
-  .k-button[data-variant="ghost"]::before {
-    border-color: transparent;
-    background: var(--k-button-bg);
-    filter: none;
+    transition:
+      transform var(--kiln-duration-snappy) var(--kiln-ease-snappy),
+      background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
 
   .k-button[data-size="sm"] {
@@ -73,7 +55,7 @@
   }
 
   .k-button:hover:not([data-disabled], [data-pending]) {
-    --k-button-bg: var(--k-button-bg-hover);
+    background: var(--k-button-bg-hover);
   }
 
   /* Press feedback rides the snappy spring; reduced motion sets its duration to 0. */
@@ -96,17 +78,6 @@
     --k-button-border: transparent;
     cursor: not-allowed;
   }
-  .k-button[data-disabled]::before {
-    filter: none;
-  }
-  @media (forced-colors: active) {
-    .k-button {
-      border-color: ButtonText;
-    }
-    .k-button::before {
-      display: none;
-    }
-  }
 }
 
 /* Touch: a 44px target for fingers (WCAG 2.5.5, Apple HIG). UI SDK's web.css
@@ -117,5 +88,37 @@
     /* [data-size] too: the small size is more specific than .k-button alone. */
     .k-button,
     .k-button[data-size] { min-height: 44px; }
+  }
+}
+
+/* Paper is for the buttons that matter: a full-size primary or danger action.
+   The face is a torn sheet on ::before (kiln-styled/material), so the edge
+   never blurs the label. Everything else stays flat. */
+@layer kiln.components {
+  .k-button:not([data-variant="secondary"], [data-variant="ghost"], [data-size="sm"], [data-disabled]) {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+  }
+  .k-button:not([data-variant="secondary"], [data-variant="ghost"], [data-size="sm"], [data-disabled])::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--kiln-felt) 0 0 / 384px, var(--k-button-bg);
+    filter: var(--kiln-edge) var(--kiln-edge-shadow);
+  }
+  .k-button:not([data-variant="secondary"], [data-variant="ghost"], [data-size="sm"], [data-disabled]):hover:not([data-pending]) {
+    --k-button-bg: var(--k-button-bg-hover);
+    background: transparent;
+  }
+  @media (forced-colors: active) {
+    .k-button {
+      border-color: ButtonText;
+    }
+    .k-button::before {
+      display: none;
+    }
   }
 }
