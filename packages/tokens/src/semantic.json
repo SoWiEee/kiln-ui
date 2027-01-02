@@ -230,7 +230,7 @@
   ],
   "radius": {
     "chip": "6px",
-    "control": "12px",
+    "control": "10px",
     "card": "18px",
     "card-lg": "24px",
     "pill": "999px"

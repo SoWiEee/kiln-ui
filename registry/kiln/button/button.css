@@ -1,94 +1,111 @@
-/* Kiln button. Shared by KButton and by parts that look like buttons (dialog triggers, close buttons). */
+/* Kiln button. Shared by KButton and by parts that look like buttons (dialog triggers, close buttons).
+   The face and edge are a sheet of paper on ::before (kiln-styled/material),
+   so the torn edge never blurs the label. */
 @layer ui-sdk, kiln.tokens, kiln.components;
 @layer kiln.components {
   .k-button {
-    --k-button-fill: var(--kiln-color-primary);
-    --k-button-fill-hover: var(--kiln-color-primary-hover);
+    --k-button-bg: var(--kiln-color-primary);
+    --k-button-bg-hover: var(--kiln-color-primary-hover);
     --k-button-fg: var(--kiln-color-on-primary);
     --k-button-border: transparent;
 
     position: relative;
     isolation: isolate;
-    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--kiln-space-xs);
-    min-height: 44px;
-    padding: var(--kiln-space-2xs) var(--kiln-space-m);
-    border: 2px solid var(--k-button-border);
-    border-radius: var(--kiln-radius-pill);
+    min-height: 40px;
+    padding: 0 var(--kiln-space-s);
+    border: 1px solid transparent;
+    border-radius: var(--kiln-radius-control);
     background: transparent;
     color: var(--k-button-fg);
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-body);
-    font-weight: 700;
-    line-height: 1.4;
-    text-decoration: none;
+    font-weight: 500;
+    line-height: 1;
     cursor: pointer;
     user-select: none;
     transition: transform var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
-  /* The paper: a piece of coloured card torn out behind the label. */
   .k-button::before {
     content: "";
     position: absolute;
-    inset: -2px;
+    inset: -1px;
     z-index: -1;
+    border: 1px solid var(--k-button-border);
     border-radius: inherit;
-    background: var(--kiln-felt) 0 0 / 384px, var(--k-button-fill);
+    background: var(--kiln-felt) 0 0 / 384px, var(--k-button-bg);
     filter: var(--kiln-edge) var(--kiln-edge-shadow);
+  }
+  /* A ghost button is ink on whatever is behind it: no paper. */
+  .k-button[data-variant="ghost"]::before {
+    border-color: transparent;
+    background: var(--k-button-bg);
+    filter: none;
   }
 
   .k-button[data-size="sm"] {
-    min-height: 36px;
-    padding: var(--kiln-space-2xs) var(--kiln-space-s);
+    min-height: 32px;
+    padding: 0 var(--kiln-space-sm);
     font-size: var(--kiln-text-caption);
   }
 
   .k-button[data-variant="secondary"] {
-    --k-button-fill: var(--kiln-color-secondary);
-    --k-button-fill-hover: var(--kiln-color-secondary-hover);
-    --k-button-fg: var(--kiln-color-on-secondary);
-  }
-  .k-button[data-variant="outline"] {
-    --k-button-fill: transparent;
-    --k-button-fill-hover: var(--kiln-color-surface-muted);
+    --k-button-bg: var(--kiln-color-surface);
+    --k-button-bg-hover: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
     --k-button-fg: var(--kiln-color-fg);
     --k-button-border: var(--kiln-color-border-strong);
   }
+
   .k-button[data-variant="ghost"] {
-    --k-button-fill: transparent;
-    --k-button-fill-hover: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
-    --k-button-fg: var(--kiln-color-link);
-  }
-  .k-button[data-variant="danger"] {
-    --k-button-fill: var(--kiln-color-danger);
-    --k-button-fill-hover: var(--kiln-color-danger);
-    --k-button-fg: var(--kiln-color-on-danger);
-  }
-  .k-button:is([data-variant="outline"], [data-variant="ghost"])::before {
-    background: var(--k-button-fill);
-    filter: none;
+    --k-button-bg: transparent;
+    /* Ink over whatever is behind, so hover shows on any surface. */
+    --k-button-bg-hover: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), transparent);
+    --k-button-fg: var(--kiln-color-fg);
   }
 
-  .k-button:hover:not([data-disabled], [data-pending]) { --k-button-fill: var(--k-button-fill-hover); }
-  .k-button:active:not([data-disabled], [data-pending]) { transform: translateY(1px); }
+  .k-button[data-variant="danger"] {
+    --k-button-bg: var(--kiln-color-danger);
+    --k-button-bg-hover: var(--kiln-color-danger);
+    --k-button-fg: var(--kiln-color-on-danger);
+  }
+
+  .k-button:hover:not([data-disabled], [data-pending]) {
+    --k-button-bg: var(--k-button-bg-hover);
+  }
+
+  /* Press feedback rides the snappy spring; reduced motion sets its duration to 0. */
+  .k-button:active:not([data-disabled], [data-pending]) {
+    transform: scale(0.96);
+  }
+
   .k-button:focus-visible {
     outline: 3px solid var(--kiln-color-focus-ring);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
-  .k-button[data-pending] { cursor: progress; }
+
+  .k-button[data-pending] {
+    cursor: progress;
+  }
+
   .k-button[data-disabled] {
-    --k-button-fill: var(--kiln-color-disabled-bg);
+    --k-button-bg: var(--kiln-color-disabled-bg);
     --k-button-fg: var(--kiln-color-disabled-fg);
     --k-button-border: transparent;
     cursor: not-allowed;
   }
-  .k-button[data-disabled]::before { filter: none; }
+  .k-button[data-disabled]::before {
+    filter: none;
+  }
   @media (forced-colors: active) {
-    .k-button { border-color: ButtonText; }
-    .k-button::before { display: none; }
+    .k-button {
+      border-color: ButtonText;
+    }
+    .k-button::before {
+      display: none;
+    }
   }
 }
 

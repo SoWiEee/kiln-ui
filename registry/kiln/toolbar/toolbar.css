@@ -66,10 +66,3 @@
     min-width: 8rem;
   }
 }
-
-/* One row of one height: toggles match the 36px small button. Touch keeps 44px. */
-@layer kiln.components {
-  @media (pointer: fine) {
-    .k-toolbar .k-toggle { min-height: 36px; }
-  }
-}
