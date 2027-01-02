@@ -87,7 +87,7 @@
       text-decoration-thickness: 2px;
     }
     :where(a:focus-visible) {
-      outline: 2px solid var(--kiln-color-focus-ring);
+      outline: 3px solid var(--kiln-color-focus-ring);
       outline-offset: 2px;
       border-radius: var(--kiln-radius-chip);
     }
@@ -136,7 +136,7 @@
       tab-size: 2;
     }
     :where(pre:focus-visible) {
-      outline: 2px solid var(--kiln-color-focus-ring);
+      outline: 3px solid var(--kiln-color-focus-ring);
       outline-offset: 2px;
     }
     :where(pre code) {

@@ -32,3 +32,13 @@
     background: transparent;
   }
 }
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-badge { font-weight: 700; padding-inline: var(--kiln-space-sm); }
+  .k-badge[data-variant="accent"] { background: var(--kiln-color-primary); color: var(--kiln-color-on-primary); }
+  .k-badge[data-variant="success"] { background: var(--kiln-color-success-soft); color: var(--kiln-color-success); }
+  .k-badge[data-variant="warning"] { background: var(--kiln-color-warning-soft); color: var(--kiln-color-warning); }
+  .k-badge[data-variant="info"] { background: var(--kiln-color-info-soft); color: var(--kiln-color-info); }
+  .k-badge[data-variant="danger"] { background: var(--kiln-color-danger-soft); color: var(--kiln-color-danger-text); }
+}

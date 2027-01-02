@@ -35,7 +35,7 @@
   }
   .k-waterfall-row:focus-visible,
   .k-waterfall-row :focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   .k-waterfall-row-header {

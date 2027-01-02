@@ -33,7 +33,7 @@
     background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-press), transparent);
   }
   .k-menubar-trigger:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   .k-menubar-trigger[data-disabled] {

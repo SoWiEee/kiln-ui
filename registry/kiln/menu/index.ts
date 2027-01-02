@@ -17,6 +17,7 @@ import {
   MenuTrigger,
 } from "@ui-sdk/vue/menu"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "../kiln-styled/popup.css"
 import "./menu.css"

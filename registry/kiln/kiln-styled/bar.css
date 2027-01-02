@@ -36,3 +36,11 @@
     transition: width var(--kiln-duration-gentle) var(--kiln-ease-gentle);
   }
 }
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-bar-indicator {
+    background: var(--kiln-color-primary);
+    box-shadow: inset 0 0 0 1.5px var(--kiln-color-fg);
+  }
+}

@@ -24,8 +24,8 @@ test("a press on the track moves the thumb there", async ({ page }) => {
   await expect(thumb(page)).toHaveValue("1")
 })
 
-test("the fill is the accent and the thumb sits centered on the track", async ({ page }) => {
-  expect(await css(page.getByTestId("kslider-indicator"), "background-color")).toBe(await tokenColor(page, "--kiln-color-accent"))
+test("the fill is the primary colour, edged in ink, and the thumb sits centered on the track", async ({ page }) => {
+  expect(await css(page.getByTestId("kslider-indicator"), "background-color")).toBe(await tokenColor(page, "--kiln-color-primary"))
   const t = (await page.getByTestId("kslider-thumb").boundingBox())!
   const track = (await page.getByTestId("kslider").locator(".k-slider-track").boundingBox())!
   expect(Math.abs(t.y + t.height / 2 - (track.y + track.height / 2))).toBeLessThan(1)

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "speech-card",
+  "type": "registry:ui",
+  "title": "Speech Card",
+  "description": "A situation in everyday words, and the name of the idea under it.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "speech-card/index.ts",
+      "type": "registry:ui",
+      "content": "// Kiln Speech Card: a situation in everyday words on paper, and under it the\n// name of the idea. The reader meets the situation first, then the term.\n//\n// <KSpeechCard> > <KSpeechCardQuote> + <KSpeechCardName>.\nimport { styled } from \"../kiln-styled/styled\"\nimport \"../kiln-styled/material\"\nimport \"./speech-card.css\"\n\nexport const KSpeechCard = styled(\"article\", \"k-say\")\nexport const KSpeechCardQuote = styled(\"p\", \"k-say-quote\")\nexport const KSpeechCardName = styled(\"h3\", \"k-say-name\")\n"
+    },
+    {
+      "path": "speech-card/speech-card.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-say {\n    display: flex;\n    flex-direction: column;\n    border-radius: 1.15rem;\n    background: var(--kiln-felt) 0 0 / 384px, var(--t-band, var(--kiln-palette-butter-band));\n    color: var(--kiln-palette-ink);\n    font-family: var(--kiln-font-sans);\n    text-align: center;\n  }\n  .k-say-quote {\n    position: relative;\n    display: grid;\n    flex: 1;\n    place-items: center;\n    min-height: 5.6rem;\n    margin: 0;\n    padding: var(--kiln-space-s);\n    border-radius: inherit;\n    background: var(--kiln-paper) 0 0 / 512px, var(--kiln-palette-sheet-white);\n    font-weight: 500;\n    line-height: 1.6;\n    text-wrap: balance;\n  }\n  /* The tail that points at the name. */\n  .k-say-quote::after {\n    content: \"\";\n    position: absolute;\n    top: calc(100% - 1px);\n    left: calc(50% - 0.75rem);\n    width: 1.5rem;\n    height: 0.75rem;\n    background: var(--kiln-palette-sheet-white);\n    clip-path: polygon(0 0, 100% 0, 50% 100%);\n  }\n  .k-say-name {\n    margin: 0;\n    padding: var(--kiln-space-s) var(--kiln-space-xs) var(--kiln-space-xs);\n    font-size: var(--kiln-text-subtitle);\n    font-weight: 700;\n    line-height: 1.4;\n  }\n  @media (forced-colors: active) {\n    .k-say { border: 1px solid CanvasText; }\n  }\n}\n"
+    }
+  ]
+}

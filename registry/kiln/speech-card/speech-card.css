@@ -1,0 +1,47 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-say {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.15rem;
+    background: var(--kiln-felt) 0 0 / 384px, var(--t-band, var(--kiln-palette-butter-band));
+    color: var(--kiln-palette-ink);
+    font-family: var(--kiln-font-sans);
+    text-align: center;
+  }
+  .k-say-quote {
+    position: relative;
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 5.6rem;
+    margin: 0;
+    padding: var(--kiln-space-s);
+    border-radius: inherit;
+    background: var(--kiln-paper) 0 0 / 512px, var(--kiln-palette-sheet-white);
+    font-weight: 500;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  /* The tail that points at the name. */
+  .k-say-quote::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: calc(50% - 0.75rem);
+    width: 1.5rem;
+    height: 0.75rem;
+    background: var(--kiln-palette-sheet-white);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .k-say-name {
+    margin: 0;
+    padding: var(--kiln-space-s) var(--kiln-space-xs) var(--kiln-space-xs);
+    font-size: var(--kiln-text-subtitle);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  @media (forced-colors: active) {
+    .k-say { border: 1px solid CanvasText; }
+  }
+}

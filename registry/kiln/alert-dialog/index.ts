@@ -14,6 +14,7 @@ import {
   AlertDialogTrigger,
 } from "@ui-sdk/vue/alert-dialog"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "../dialog/dialog.css"
 

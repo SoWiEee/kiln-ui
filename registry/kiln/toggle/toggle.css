@@ -42,7 +42,7 @@
     color: var(--kiln-color-on-accent);
   }
   .k-toggle:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-toggle[data-disabled] {

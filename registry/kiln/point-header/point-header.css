@@ -1,0 +1,60 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+@layer kiln.components {
+  .k-point {
+    display: flex;
+    align-items: center;
+    color: var(--kiln-palette-ink);
+  }
+  .k-point-disc {
+    z-index: 1;
+    display: grid;
+    flex: none;
+    place-content: center;
+    justify-items: center;
+    width: 7rem;
+    height: 7rem;
+    border-radius: 53% 47% 46% 54% / 48% 54% 46% 52%;
+    background: var(--kiln-felt) 0 0 / 384px, var(--t-strong, var(--kiln-palette-butter-strong));
+    font-family: var(--kiln-font-hand);
+    line-height: 1;
+  }
+  .k-point-disc span { font-size: 1.6rem; rotate: -5deg; }
+  .k-point-disc b { font-size: 3.2rem; font-weight: 400; rotate: -4deg; }
+  .k-point-strip {
+    flex: 1;
+    min-width: 0;
+    margin-inline-start: -3rem;
+    padding: var(--kiln-space-m) var(--kiln-space-m) var(--kiln-space-l) 4rem;
+    background: var(--kiln-paper) 0 0 / 512px, var(--kiln-palette-sheet);
+    /* The torn lower edge. */
+    mask: linear-gradient(black 0 0) top / 100% calc(100% - 1.1rem) no-repeat, var(--kiln-torn) bottom / 26rem 1.2rem repeat-x;
+  }
+  .k-point-title {
+    margin: 0;
+    font-family: var(--kiln-font-serif);
+    font-size: var(--kiln-text-title);
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .k-point-subtitle {
+    display: inline;
+    margin: 0;
+    padding: 0 var(--kiln-space-xs);
+    background: var(--t-soft, var(--kiln-palette-butter-soft));
+    font-family: var(--kiln-font-serif);
+    font-weight: 600;
+    box-decoration-break: clone;
+  }
+  @media (max-width: 40rem) {
+    .k-point-disc { width: 5.5rem; height: 5.5rem; }
+    .k-point-disc span { font-size: 1.2rem; }
+    .k-point-disc b { font-size: 2.4rem; }
+    .k-point-strip { margin-inline-start: -2rem; padding-inline: 2.75rem var(--kiln-space-s); }
+    .k-point-title { font-size: var(--kiln-text-subtitle); }
+  }
+  @media (forced-colors: active) {
+    .k-point-disc { border: 2px solid CanvasText; }
+    .k-point-strip { mask: none; border: 1px solid CanvasText; }
+  }
+}

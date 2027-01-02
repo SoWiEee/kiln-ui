@@ -16,6 +16,7 @@ Vue components in the Kiln 窯色 design system, built on [UI SDK](https://githu
 | Navigation and disclosure | `navigation-menu` `tabs` `accordion` `collapsible` `pagination` `stepper` `toolbar` `tree` `listbox` `header` `toc` `breadcrumb` |
 | Feedback | `toast` `callout` `progress` `meter` `skeleton` `empty` |
 | Data display | `data-table` `stat` `status` `copy-button` |
+| Paper | `section` `point-header` `speech-card` |
 | Long-form content | `prose` `timeline` `scroll-area` `carousel` |
 | Dates and tools | `calendar` `date-picker` `resizable` `image-cropper` `waterfall` |
 | Theme | `kiln-theme` `kiln-fonts` `kiln-styled` `kiln-bridge` |

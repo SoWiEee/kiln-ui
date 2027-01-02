@@ -10,6 +10,7 @@ import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, 
 import { defineComponent, h, mergeProps } from "vue"
 import { kilnSheetPhysics } from "../kiln-styled/motion"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "./drawer.css"
 

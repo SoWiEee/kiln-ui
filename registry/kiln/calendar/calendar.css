@@ -60,7 +60,7 @@
     text-underline-offset: 0.3em;
   }
   :is(.k-calendar, .k-date-picker-content) [data-slot="calendar-day"]:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 1px;
     box-shadow: none;
   }
@@ -70,7 +70,7 @@
     opacity: 1;
   }
   :is(.k-calendar, .k-date-picker-content) :is([data-slot="calendar-previous"], [data-slot="calendar-next"]):focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 1px;
     box-shadow: none;
   }

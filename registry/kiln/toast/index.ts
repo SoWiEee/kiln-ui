@@ -12,6 +12,7 @@ import {
   ToastTitle,
 } from "@ui-sdk/vue/toast"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "./toast.css"
 

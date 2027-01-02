@@ -41,7 +41,7 @@
     background: color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), var(--kiln-color-surface));
   }
   .k-popup[data-modality="keyboard"] .k-popup-item[data-highlighted] {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   .k-popup-item[data-disabled] {

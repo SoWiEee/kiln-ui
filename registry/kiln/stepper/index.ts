@@ -19,6 +19,7 @@ import {
   StepperTrigger,
 } from "@ui-sdk/vue/stepper"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "./stepper.css"
 

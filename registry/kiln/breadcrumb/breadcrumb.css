@@ -21,7 +21,7 @@
     text-underline-offset: 3px;
   }
   .k-breadcrumb-link:hover { color: var(--kiln-color-fg); }
-  .k-breadcrumb-link:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  .k-breadcrumb-link:focus-visible { outline: 3px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
   .k-breadcrumb-page { color: var(--kiln-color-fg); font-weight: 500; }
   @media (pointer: coarse) {
     .k-breadcrumb-link { min-height: 44px; }

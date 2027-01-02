@@ -1,0 +1,23 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "point-header",
+  "type": "registry:ui",
+  "title": "Point Header",
+  "description": "A numbered hand-drawn disc over a torn paper banner.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-theme.json",
+    "https://raw.githubusercontent.com/SoWiEee/kiln-ui/main/public/r/kiln-styled.json"
+  ],
+  "files": [
+    {
+      "path": "point-header/KPointHeader.vue",
+      "type": "registry:ui",
+      "content": "<script setup lang=\"ts\">\n// Kiln Point Header: a hand-drawn disc with a number over a torn paper banner.\n// It opens a large part of a page. Number them in order, without gaps. The disc\n// holds a short English word (the hand font has no Chinese) and is read as one\n// phrase with the heading.\nimport \"../kiln-styled/material\"\nimport \"./point-header.css\"\n\nwithDefaults(\n  defineProps<{\n    number: number | string\n    title: string\n    subtitle?: string\n    /** The small word over the number. */\n    label?: string\n    /** The heading element, to keep the page's outline right. */\n    as?: \"h1\" | \"h2\" | \"h3\"\n  }>(),\n  { label: \"Point\", as: \"h2\" },\n)\n</script>\n\n<template>\n  <header class=\"k-point\" data-kiln>\n    <div class=\"k-point-disc\" aria-hidden=\"true\">\n      <span>{{ label }}</span>\n      <b>{{ number }}</b>\n    </div>\n    <div class=\"k-point-strip\">\n      <component :is=\"as\" class=\"k-point-title\">{{ title }}</component>\n      <p v-if=\"subtitle\" class=\"k-point-subtitle\">{{ subtitle }}</p>\n    </div>\n  </header>\n</template>\n"
+    },
+    {
+      "path": "point-header/point-header.css",
+      "type": "registry:ui",
+      "content": "@layer ui-sdk, kiln.tokens, kiln.components;\n@layer kiln.components {\n  .k-point {\n    display: flex;\n    align-items: center;\n    color: var(--kiln-palette-ink);\n  }\n  .k-point-disc {\n    z-index: 1;\n    display: grid;\n    flex: none;\n    place-content: center;\n    justify-items: center;\n    width: 7rem;\n    height: 7rem;\n    border-radius: 53% 47% 46% 54% / 48% 54% 46% 52%;\n    background: var(--kiln-felt) 0 0 / 384px, var(--t-strong, var(--kiln-palette-butter-strong));\n    font-family: var(--kiln-font-hand);\n    line-height: 1;\n  }\n  .k-point-disc span { font-size: 1.6rem; rotate: -5deg; }\n  .k-point-disc b { font-size: 3.2rem; font-weight: 400; rotate: -4deg; }\n  .k-point-strip {\n    flex: 1;\n    min-width: 0;\n    margin-inline-start: -3rem;\n    padding: var(--kiln-space-m) var(--kiln-space-m) var(--kiln-space-l) 4rem;\n    background: var(--kiln-paper) 0 0 / 512px, var(--kiln-palette-sheet);\n    /* The torn lower edge. */\n    mask: linear-gradient(black 0 0) top / 100% calc(100% - 1.1rem) no-repeat, var(--kiln-torn) bottom / 26rem 1.2rem repeat-x;\n  }\n  .k-point-title {\n    margin: 0;\n    font-family: var(--kiln-font-serif);\n    font-size: var(--kiln-text-title);\n    font-weight: 600;\n    line-height: 1.35;\n    text-wrap: balance;\n  }\n  .k-point-subtitle {\n    display: inline;\n    margin: 0;\n    padding: 0 var(--kiln-space-xs);\n    background: var(--t-soft, var(--kiln-palette-butter-soft));\n    font-family: var(--kiln-font-serif);\n    font-weight: 600;\n    box-decoration-break: clone;\n  }\n  @media (max-width: 40rem) {\n    .k-point-disc { width: 5.5rem; height: 5.5rem; }\n    .k-point-disc span { font-size: 1.2rem; }\n    .k-point-disc b { font-size: 2.4rem; }\n    .k-point-strip { margin-inline-start: -2rem; padding-inline: 2.75rem var(--kiln-space-s); }\n    .k-point-title { font-size: var(--kiln-text-subtitle); }\n  }\n  @media (forced-colors: active) {\n    .k-point-disc { border: 2px solid CanvasText; }\n    .k-point-strip { mask: none; border: 1px solid CanvasText; }\n  }\n}\n"
+    }
+  ]
+}

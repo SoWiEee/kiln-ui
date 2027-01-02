@@ -35,7 +35,7 @@
     cursor: pointer;
   }
   .k-stepper-trigger:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-stepper-trigger[data-disabled] {
@@ -105,7 +105,7 @@
     grid-row: 1;
   }
   .k-stepper-panel:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 4px;
     border-radius: var(--kiln-radius-chip);
   }

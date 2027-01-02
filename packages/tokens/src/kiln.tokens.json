@@ -5,10 +5,418 @@
   "themes": [
    {
     "id": "light",
-    "name": "Default"
+    "name": "淺色"
+   },
+   {
+    "id": "dark",
+    "name": "深色"
    }
   ],
   "tokens": [
+   {
+    "name": "ui-bg",
+    "value": {
+     "light": "#fbf4e4",
+     "dark": "#2f251d"
+    },
+    "usage": "網頁頁面底色。"
+   },
+   {
+    "name": "ui-surface",
+    "value": {
+     "light": "#fffdf9",
+     "dark": "#3f3228"
+    },
+    "usage": "網頁卡片、輸入框、導覽列底色。"
+   },
+   {
+    "name": "ui-sunken",
+    "value": {
+     "light": "#f3e8d3",
+     "dark": "#281f18"
+    },
+    "usage": "表頭、未選分頁、停用狀態的底色。"
+   },
+   {
+    "name": "ui-text",
+    "value": {
+     "light": "#36271e",
+     "dark": "#faf3e6"
+    },
+    "usage": "網頁主要文字，可放在所有 ui 底色上。"
+   },
+   {
+    "name": "ui-muted",
+    "value": {
+     "light": "#6b5344",
+     "dark": "#d3c2ad"
+    },
+    "usage": "次要文字、說明、placeholder，可放在 ui-bg、ui-surface、ui-sunken。"
+   },
+   {
+    "name": "ui-border",
+    "value": {
+     "light": "#e3d3bc",
+     "dark": "#5b493b"
+    },
+    "usage": "裝飾性分隔線，不承載資訊。"
+   },
+   {
+    "name": "ui-border-strong",
+    "value": {
+     "light": "#8c715a",
+     "dark": "#a38d77"
+    },
+    "usage": "輸入框、核取方塊、外框按鈕的邊線，在 ui 底色上至少 3:1。"
+   },
+   {
+    "name": "ui-primary",
+    "value": {
+     "light": "#fdaa54",
+     "dark": "#feb44c"
+    },
+    "usage": "主要按鈕、選取狀態、進度條。上面只放 ui-on-primary。"
+   },
+   {
+    "name": "ui-primary-hover",
+    "value": {
+     "light": "#f69a3c",
+     "dark": "#ffc673"
+    },
+    "usage": "主要按鈕 hover。"
+   },
+   {
+    "name": "ui-on-primary",
+    "value": {
+     "light": "#36271e",
+     "dark": "#2e2118"
+    },
+    "usage": "ui-primary 上的文字與圖示。"
+   },
+   {
+    "name": "ui-secondary",
+    "value": {
+     "light": "#493b2e",
+     "dark": "#faf3e6"
+    },
+    "usage": "次要按鈕底色，來自參考圖的深褐標籤。"
+   },
+   {
+    "name": "ui-secondary-hover",
+    "value": {
+     "light": "#36271e",
+     "dark": "#fee0a0"
+    },
+    "usage": "次要按鈕 hover。"
+   },
+   {
+    "name": "ui-on-secondary",
+    "value": {
+     "light": "#fffdf9",
+     "dark": "#36271e"
+    },
+    "usage": "次要按鈕文字。"
+   },
+   {
+    "name": "ui-link",
+    "value": {
+     "light": "#96460c",
+     "dark": "#ffc778"
+    },
+    "usage": "連結與文字按鈕，在 ui-bg 與 ui-surface 上可讀。"
+   },
+   {
+    "name": "ui-focus",
+    "value": {
+     "light": "#2f6690",
+     "dark": "#b1d1ec"
+    },
+    "usage": "鍵盤焦點外框，3px 實線。"
+   },
+   {
+    "name": "ui-success",
+    "value": {
+     "light": "#5a5b14",
+     "dark": "#d9da78"
+    },
+    "usage": "成功文字與圖示，放在 ui-success-soft 或 ui-surface。"
+   },
+   {
+    "name": "ui-success-soft",
+    "value": {
+     "light": "#eef0c4",
+     "dark": "#45441f"
+    },
+    "usage": "成功提示底色。"
+   },
+   {
+    "name": "ui-warning",
+    "value": {
+     "light": "#7d520a",
+     "dark": "#ffd374"
+    },
+    "usage": "警告文字與圖示。"
+   },
+   {
+    "name": "ui-warning-soft",
+    "value": {
+     "light": "#fdeab8",
+     "dark": "#54401a"
+    },
+    "usage": "警告提示底色。"
+   },
+   {
+    "name": "ui-danger",
+    "value": {
+     "light": "#a0382f",
+     "dark": "#ffb9b1"
+    },
+    "usage": "錯誤文字、輸入框錯誤邊線。"
+   },
+   {
+    "name": "ui-danger-soft",
+    "value": {
+     "light": "#ffe4df",
+     "dark": "#5a322b"
+    },
+    "usage": "錯誤提示底色。"
+   },
+   {
+    "name": "ui-info",
+    "value": {
+     "light": "#2a5f88",
+     "dark": "#b9d7ef"
+    },
+    "usage": "資訊文字與圖示。"
+   },
+   {
+    "name": "ui-info-soft",
+    "value": {
+     "light": "#dfedf8",
+     "dark": "#33444f"
+    },
+    "usage": "資訊提示底色。"
+   },
+   {
+    "name": "ink",
+    "value": "#36271e",
+    "usage": "紙面與淺色底上的文字，深褐不用純黑。"
+   },
+   {
+    "name": "ink-soft",
+    "value": "#6b5344",
+    "usage": "紙面與 butter-band 上的次要文字。"
+   },
+   {
+    "name": "sheet-white",
+    "value": "#fffdf9",
+    "usage": "白紙卡底色；也是 caramel、moss、olive、cocoa 底上的大標字色。"
+   },
+   {
+    "name": "sheet",
+    "value": "#faf6f0",
+    "usage": "米白紙，用於撕紙橫幅與橫線紙，取樣自參考圖。"
+   },
+   {
+    "name": "cream",
+    "value": "#fae7c3",
+    "usage": "橫線紙左欄標題底。"
+   },
+   {
+    "name": "sand",
+    "value": "#ebd8c8",
+    "usage": "關係圖節點的圓底。"
+   },
+   {
+    "name": "sand-rule",
+    "value": "#ecd0ae",
+    "usage": "紙面上的手繪波浪細線，純裝飾。"
+   },
+   {
+    "name": "cocoa",
+    "value": "#493b2e",
+    "usage": "深褐底色與深色標籤，取樣自參考圖。上面用 sheet-white 或 butter-soft。"
+   },
+   {
+    "name": "cocoa-mid",
+    "value": "#6b5745",
+    "usage": "輪盤中心的五邊形。"
+   },
+   {
+    "name": "clay-deep",
+    "value": "#956c52",
+    "usage": "箭頭流程底色，白色粗體字 4.6:1（原圖 #b4896c 只有 2.9:1，已加深）。"
+   },
+   {
+    "name": "butter",
+    "value": "#fdeeba",
+    "usage": "奶油黃底色，適合長文字的區塊。"
+   },
+   {
+    "name": "butter-soft",
+    "value": "#fef4de",
+    "usage": "淺奶油，膠囊標籤底；cocoa 底上的內文。"
+   },
+   {
+    "name": "butter-band",
+    "value": "#fedda2",
+    "usage": "情境卡的標題帶。"
+   },
+   {
+    "name": "butter-strong",
+    "value": "#fed374",
+    "usage": "Point 圓、編號圓、分類色「黃」。上面放 ink。"
+   },
+   {
+    "name": "butter-text",
+    "value": "#7d520a",
+    "usage": "紙面上的黃系強調字。"
+   },
+   {
+    "name": "caramel",
+    "value": "#c08555",
+    "usage": "焦糖底色，由原圖 #d3925d 加深，讓白色大標達 3:1。內文用 ink 或放進紙卡。"
+   },
+   {
+    "name": "caramel-soft",
+    "value": "#fae6cd",
+    "usage": "焦糖系標題底線塊。"
+   },
+   {
+    "name": "caramel-band",
+    "value": "#fadcb6",
+    "usage": "焦糖系對話框。"
+   },
+   {
+    "name": "caramel-strong",
+    "value": "#feb44c",
+    "usage": "焦糖系 Point 圓、膠囊標籤。"
+   },
+   {
+    "name": "caramel-text",
+    "value": "#96460c",
+    "usage": "紙面上的橘系強調字。"
+   },
+   {
+    "name": "orange",
+    "value": "#dc8c49",
+    "usage": "分類色「橘」。上面放 ink，24px 以上或粗體。"
+   },
+   {
+    "name": "orange-mark",
+    "value": "#c8761f",
+    "usage": "紙面上的橘色圖示、手寫字、箭頭，3:1 以上；不用於小字。"
+   },
+   {
+    "name": "moss",
+    "value": "#96954d",
+    "usage": "苔綠底色，由原圖 #a1a053 加深。白色只放大標，內文用 ink 或放進紙卡。"
+   },
+   {
+    "name": "olive",
+    "value": "#74753a",
+    "usage": "深橄欖底色，白色大標可用。"
+   },
+   {
+    "name": "olive-deep",
+    "value": "#5d5733",
+    "usage": "四象限圖裡最深的圓，白字可用。"
+   },
+   {
+    "name": "lime",
+    "value": "#a9aa38",
+    "usage": "亮橄欖底色（案例頁）。上面放 ink。"
+   },
+   {
+    "name": "lime-strong",
+    "value": "#c5c546",
+    "usage": "分類色「綠」。上面放 ink。"
+   },
+   {
+    "name": "lime-label",
+    "value": "#dfe078",
+    "usage": "資料夾標籤、對話卡下半部。上面放 ink。"
+   },
+   {
+    "name": "lime-soft",
+    "value": "#f6f3d1",
+    "usage": "綠系標題底線塊。"
+   },
+   {
+    "name": "pistachio",
+    "value": "#d6d597",
+    "usage": "開心果綠底色，適合圖表與長文字。"
+   },
+   {
+    "name": "moss-mark",
+    "value": "#7f8028",
+    "usage": "紙面上的綠色圖示與手寫字，3:1 以上；不用於小字。"
+   },
+   {
+    "name": "moss-rule",
+    "value": "#dbdf9b",
+    "usage": "綠系波浪線與格線，純裝飾。"
+   },
+   {
+    "name": "moss-text",
+    "value": "#5a5b14",
+    "usage": "紙面上的綠系強調字。"
+   },
+   {
+    "name": "blush",
+    "value": "#fdcfc9",
+    "usage": "粉色底色。"
+   },
+   {
+    "name": "blush-soft",
+    "value": "#ffe9e5",
+    "usage": "粉系標題底線塊。"
+   },
+   {
+    "name": "blush-strong",
+    "value": "#febab4",
+    "usage": "分類色「粉」。上面放 ink。"
+   },
+   {
+    "name": "blush-mark",
+    "value": "#c9584d",
+    "usage": "紙面上的粉紅圖示，3:1 以上。"
+   },
+   {
+    "name": "blush-text",
+    "value": "#a0382f",
+    "usage": "紙面上的粉系強調字。"
+   },
+   {
+    "name": "sky",
+    "value": "#d3e5f4",
+    "usage": "天藍底色。整套配色裡唯一的冷色，少量使用。"
+   },
+   {
+    "name": "sky-soft",
+    "value": "#e6f1f9",
+    "usage": "藍系標題底線塊。"
+   },
+   {
+    "name": "sky-strong",
+    "value": "#b1d1ec",
+    "usage": "分類色「藍」。上面放 ink。"
+   },
+   {
+    "name": "sky-mark",
+    "value": "#4b83ab",
+    "usage": "紙面上的藍色圖示，3:1 以上。"
+   },
+   {
+    "name": "sky-text",
+    "value": "#2a5f88",
+    "usage": "紙面上的藍系強調字。"
+   },
+   {
+    "name": "dawn",
+    "value": "#f3d3a4",
+    "usage": "晨光底色，會疊上斜向光影，用於成果與結尾。"
+   },
    {
     "name": "warm-tangerine",
     "value": "#fd9840",
@@ -166,9 +574,87 @@
   "families": {
    "serif": "\"Noto Serif TC\", \"Source Han Serif TC\", \"Songti TC\", serif",
    "sans": "\"Noto Sans TC\", \"Source Han Sans TC\", \"PingFang TC\", sans-serif",
-   "numeral": "\"Bodoni Moda\", \"Noto Serif TC\", Georgia, serif"
+   "numeral": "\"Bodoni Moda\", \"Noto Serif TC\", Georgia, serif",
+   "hand": "\"La Belle Aurore\", \"Segoe Script\", cursive"
   },
   "groups": [
+   {
+    "name": "網頁 Web",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "web-display",
+      "fontSize": "56px",
+      "lineHeight": 1.3,
+      "fontWeight": 700,
+      "letterSpacing": "0.04em",
+      "usage": "首頁主標，手機降到 36px。",
+      "sample": "讀懂一篇論文",
+      "family": "serif"
+     },
+     {
+      "name": "web-title",
+      "fontSize": "40px",
+      "lineHeight": 1.35,
+      "fontWeight": 600,
+      "letterSpacing": "0.06em",
+      "usage": "區塊標題，手機降到 27px。",
+      "sample": "五種卡住的原因",
+      "family": "serif"
+     },
+     {
+      "name": "web-heading",
+      "fontSize": "23px",
+      "lineHeight": 1.35,
+      "fontWeight": 700,
+      "letterSpacing": "0.05em",
+      "usage": "卡片標題。",
+      "sample": "讀不完整篇"
+     },
+     {
+      "name": "web-body",
+      "fontSize": "16px",
+      "lineHeight": 1.7,
+      "fontWeight": 400,
+      "letterSpacing": "0.02em",
+      "usage": "網頁內文，每行最多 42 個中文字。",
+      "sample": "先讀圖表，再決定要不要往下讀。"
+     },
+     {
+      "name": "web-small",
+      "fontSize": "14px",
+      "lineHeight": 1.6,
+      "fontWeight": 400,
+      "letterSpacing": "0.02em",
+      "usage": "輔助說明，網頁的最小字級。",
+      "sample": "約 12 分鐘"
+     }
+    ]
+   },
+   {
+    "name": "手寫 Hand",
+    "family": "hand",
+    "styles": [
+     {
+      "name": "hand-numeral",
+      "fontSize": "62px",
+      "lineHeight": 0.95,
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Point 編號與清單編號，只放數字與短英文。",
+      "sample": "1 2 3 4 5"
+     },
+     {
+      "name": "hand-label",
+      "fontSize": "28px",
+      "lineHeight": 1,
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Point、Question、Case Study 這類短英文標籤；不用於中文與內文。",
+      "sample": "Case Study"
+     }
+    ]
+   },
    {
     "name": "A 暖砂 Sandstone",
     "family": "serif",
@@ -394,6 +880,25 @@
     "name": "radius-pill",
     "value": "999px",
     "usage": "C 範本膠囊標籤、編號；A 的編號圓點。"
+   },
+   {
+    "name": "radius-control",
+    "value": "12px",
+    "usage": "網頁輸入框。"
+   },
+   {
+    "name": "radius-sheet",
+    "value": "18px",
+    "usage": "網頁面板、提示、表格外框。"
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-float",
+    "value": "0 18px 48px rgba(42, 32, 25, 0.28)",
+    "usage": "只用於對話框。紙卡的淡影由毛邊濾鏡產生。"
    }
   ]
  }

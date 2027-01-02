@@ -10,6 +10,7 @@
     "@fontsource-variable/bodoni-moda": "6.0.1",
     "@fontsource-variable/noto-sans-tc": "6.0.1",
     "@fontsource-variable/noto-serif-tc": "6.0.1",
+    "@fontsource/la-belle-aurore": "6.0.0",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/vue": "0.1.0-beta.26"
   },

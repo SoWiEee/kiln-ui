@@ -61,10 +61,17 @@
     color: var(--kiln-color-fg);
   }
   /* Inside, so the scrolling nav can't cut the ring off. */
-  .k-header-link:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: -2px; }
-  .k-header-brand:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  .k-header-link:focus-visible { outline: 3px solid var(--kiln-color-focus-ring); outline-offset: -2px; }
+  .k-header-brand:focus-visible { outline: 3px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
   .k-header-end { display: flex; align-items: center; gap: var(--kiln-space-xs); margin-inline-start: auto; }
   @media (forced-colors: active) {
     .k-header-link[aria-current="page"] { border-bottom-color: Highlight; }
   }
+}
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-header-brand { font-family: var(--kiln-font-serif); font-size: var(--kiln-text-subtitle); }
+  .k-header-link { color: var(--kiln-color-fg); font-size: var(--kiln-text-body); }
+  .k-header-link[aria-current="page"] { border-bottom: 4px solid var(--kiln-color-primary); border-top-width: 4px; font-weight: 700; }
 }

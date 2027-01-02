@@ -36,7 +36,7 @@
     font-weight: 500;
   }
   .k-tree-item:focus-visible > .k-tree-label {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   .k-tree-item[data-current] > .k-tree-label::before {

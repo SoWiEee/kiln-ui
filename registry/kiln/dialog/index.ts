@@ -10,6 +10,7 @@ import {
   DialogTrigger,
 } from "@ui-sdk/vue/dialog"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "./dialog.css"
 

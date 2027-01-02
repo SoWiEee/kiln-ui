@@ -13,6 +13,7 @@ import {
   PopoverTrigger,
 } from "@ui-sdk/vue/popover"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "./popover.css"
 

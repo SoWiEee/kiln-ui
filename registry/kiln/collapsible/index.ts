@@ -6,6 +6,7 @@
 // panels with headings; use this for one "show more" on its own.
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/vue/collapsible"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "./collapsible.css"
 

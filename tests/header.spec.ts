@@ -18,7 +18,9 @@ test("one row: brand, tabs next to it, action at the end", async ({ page }) => {
 test("the current page is named to assistive technology and underlined", async ({ page }) => {
   await expect(header(page).getByRole("navigation", { name: "教室分頁" })).toBeVisible()
   await expect(link(page, "課程")).toHaveAttribute("aria-current", "page")
-  expect(await css(link(page, "課程"), "border-bottom-color")).toBe(await tokenColor(page, "--kiln-color-accent"))
+  expect(await css(link(page, "課程"), "border-bottom-color")).toBe(await tokenColor(page, "--kiln-color-primary"))
+  // Weight too: the primary line alone is under 3:1 on the bar.
+  expect(await css(link(page, "課程"), "font-weight")).toBe("700")
   expect(await css(link(page, "作業"), "border-bottom-color")).toBe("rgba(0, 0, 0, 0)")
 })
 

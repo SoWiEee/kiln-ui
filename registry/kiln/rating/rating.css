@@ -41,7 +41,7 @@
   /* Focus sits on a half-star radio inside a star; the ring goes around the whole rating. */
   .k-rating:has(:focus-visible) {
     border-radius: var(--kiln-radius-control);
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 4px;
   }
   .k-rating :focus-visible {

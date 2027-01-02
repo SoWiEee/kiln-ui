@@ -40,3 +40,21 @@
     font-weight: 700;
   }
 }
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-callout {
+    --k-callout: var(--kiln-color-info);
+    border: 0;
+    border-radius: var(--kiln-radius-card);
+    background: var(--kiln-color-info-soft);
+  }
+  .k-callout[data-type="tip"] { --k-callout: var(--kiln-color-success); background: var(--kiln-color-success-soft); }
+  .k-callout[data-type="warning"] { --k-callout: var(--kiln-color-warning); background: var(--kiln-color-warning-soft); }
+  .k-callout[data-type="danger"] { --k-callout: var(--kiln-color-danger-text); background: var(--kiln-color-danger-soft); }
+  .k-callout .k-callout-icon,
+  .k-callout .k-callout-title { color: var(--k-callout); }
+  @media (forced-colors: active) {
+    .k-callout { border: 1px solid CanvasText; }
+  }
+}

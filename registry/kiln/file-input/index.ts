@@ -16,6 +16,7 @@ import {
 } from "@ui-sdk/vue/file-input"
 import { styled } from "../kiln-styled/styled"
 import { onItemKeydown, onRemoveClick } from "./leave"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "../kiln-styled/box.css"
 import "./file-input.css"

@@ -20,7 +20,7 @@
     opacity: 1;
   }
   .k-control:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   /* Invalid: a 2px danger edge, drawn as border plus inset ring so the text does

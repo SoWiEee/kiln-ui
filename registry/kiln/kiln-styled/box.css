@@ -22,7 +22,7 @@
     line-height: 1.5;
   }
   .k-box:has(:focus-visible:not(.k-icon-button)) {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-box:is([data-invalid], :has([aria-invalid="true"])) {
@@ -89,7 +89,7 @@
     transform: scale(0.94);
   }
   .k-icon-button:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 1px;
   }
   .k-icon-button:is([data-disabled], :disabled) {

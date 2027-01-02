@@ -20,7 +20,7 @@
     flex-direction: row;
   }
   .k-listbox:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-listbox-item {
@@ -31,7 +31,7 @@
     font-weight: 500;
   }
   .k-listbox[data-modality="keyboard"] .k-listbox-item[data-highlighted] {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   .k-listbox[data-disabled] {

@@ -45,7 +45,7 @@
     scale: 0.96;
   }
   .k-dialog-content:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
 
@@ -72,4 +72,9 @@
     flex-wrap: wrap;
     gap: var(--kiln-space-xs);
   }
+}
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-dialog-content { border-radius: var(--kiln-radius-card-lg); }
 }

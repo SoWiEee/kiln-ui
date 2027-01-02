@@ -74,7 +74,7 @@
     scale: 1.1;
   }
   .k-slider-thumb:has(:focus-visible) {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-slider-thumb[data-disabled] {
@@ -82,5 +82,13 @@
   }
   .k-slider-track[data-disabled] .k-slider-indicator {
     background: var(--kiln-color-disabled-fg);
+  }
+}
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-slider-indicator {
+    background: var(--kiln-color-primary);
+    box-shadow: inset 0 0 0 1.5px var(--kiln-color-fg);
   }
 }

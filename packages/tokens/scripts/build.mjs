@@ -15,10 +15,12 @@ const spacing = Object.fromEntries(kiln.spacing.tokens.map((t) => [t.name, t.val
 const families = kiln.type.families
 const icons = JSON.parse(readFileSync(join(root, "src/icons.json"), "utf8"))
 
-const resolveColor = (ref) => {
+// A palette value is one color, or one per theme ({ light, dark }).
+const resolveColor = (ref, theme) => {
   if (ref.startsWith("#") || ref.startsWith("rgb(")) return ref
   if (!(ref in palette)) throw new Error(`Unknown Kiln color "${ref}"`)
-  return palette[ref]
+  const value = palette[ref]
+  return typeof value === "string" ? value : value[theme]
 }
 
 // WCAG 2 relative luminance and contrast ratio.
@@ -40,7 +42,7 @@ const report = []
 const themes = {}
 for (const [name, map] of Object.entries(semantic.themes)) {
   themes[name] = Object.fromEntries(
-    Object.entries(map).map(([key, ref]) => [key, resolveColor(ref)]),
+    Object.entries(map).map(([key, ref]) => [key, resolveColor(ref, name)]),
   )
   for (const pair of semantic.contrast) {
     const ratio = contrast(themes[name][pair.fg], themes[name][pair.bg])
@@ -90,7 +92,11 @@ const reducedMotion = Object.fromEntries(
   Object.keys(springs).map((name) => [`duration-${name}`, "0ms"]),
 )
 
-const paletteVars = prefixed("palette", palette)
+// Only single-color names; the themed ones are the semantic colors below.
+const paletteVars = prefixed(
+  "palette",
+  Object.fromEntries(Object.entries(palette).filter(([, v]) => typeof v === "string")),
+)
 
 // Icons as mask images: a part paints them with background-color: currentColor.
 // Each Keyline SVG keeps its drawing; the stroke becomes Kiln's weight, and

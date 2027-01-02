@@ -14,7 +14,7 @@
     border-radius: inherit;
   }
   .k-scroll-area-viewport:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   /* Edge fades: grow with how much content is past each edge, up to 24px. */

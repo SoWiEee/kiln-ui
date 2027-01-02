@@ -63,6 +63,14 @@
         {
           "path": "registry/kiln/kiln-styled/box.css",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/material.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/kiln-styled/material.ts",
+          "type": "registry:ui"
         }
       ]
     },
@@ -76,7 +84,8 @@
         "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
-        "{{registry}}/kiln-theme.json"
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
       ],
       "files": [
         {
@@ -360,11 +369,12 @@
       "name": "kiln-fonts",
       "type": "registry:ui",
       "title": "Kiln fonts",
-      "description": "Noto Sans TC, Noto Serif TC and Bodoni Moda from Fontsource, sliced so a page downloads only the characters it uses. Import before kiln.css.",
+      "description": "Noto Sans TC, Noto Serif TC Bodoni Moda and La Belle Aurore from Fontsource, sliced so a page downloads only the characters it uses. Import before kiln.css.",
       "dependencies": [
         "@fontsource-variable/noto-sans-tc@6.0.1",
         "@fontsource-variable/noto-serif-tc@6.0.1",
-        "@fontsource-variable/bodoni-moda@6.0.1"
+        "@fontsource-variable/bodoni-moda@6.0.1",
+        "@fontsource/la-belle-aurore@6.0.0"
       ],
       "files": [
         {
@@ -1786,6 +1796,66 @@
         },
         {
           "path": "registry/kiln/toc/toc.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "section",
+      "type": "registry:ui",
+      "title": "Section",
+      "description": "A felt band in one of ten tones, with the torn paper sheet that carries text.",
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/section/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/section/section.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "point-header",
+      "type": "registry:ui",
+      "title": "Point Header",
+      "description": "A numbered hand-drawn disc over a torn paper banner.",
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/point-header/KPointHeader.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/point-header/point-header.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "speech-card",
+      "type": "registry:ui",
+      "title": "Speech Card",
+      "description": "A situation in everyday words, and the name of the idea under it.",
+      "registryDependencies": [
+        "{{registry}}/kiln-theme.json",
+        "{{registry}}/kiln-styled.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kiln/speech-card/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/kiln/speech-card/speech-card.css",
           "type": "registry:ui"
         }
       ]

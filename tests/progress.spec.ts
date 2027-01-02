@@ -10,11 +10,11 @@ test("is named by its label and reads its value", async ({ page }) => {
   await expect(page.getByTestId("kprogress")).toContainText("38%")
 })
 
-test("the fill is the accent and as wide as the value", async ({ page }) => {
+test("the fill is the primary colour, edged in ink, and as wide as the value", async ({ page }) => {
   const fill = page.getByTestId("kprogress-indicator")
   for (const theme of ["light", "dark"] as const) {
     await setTheme(page, theme)
-    expect(await css(fill, "background-color")).toBe(await tokenColor(page, "--kiln-color-accent"))
+    expect(await css(fill, "background-color")).toBe(await tokenColor(page, "--kiln-color-primary"))
   }
   const track = (await fill.locator("..").boundingBox())!
   const box = (await fill.boundingBox())!

@@ -22,7 +22,7 @@
     background: var(--kiln-color-accent);
   }
   .k-switch:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-switch[data-invalid] {
@@ -47,4 +47,13 @@
   .k-switch-thumb[data-disabled] {
     background: var(--kiln-color-disabled-fg);
   }
+}
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-switch { border: 2px solid var(--kiln-color-border-strong); background: var(--kiln-color-surface); }
+  .k-switch-thumb { background: var(--kiln-color-fg); box-shadow: none; }
+  .k-switch[data-checked] { border-color: var(--kiln-color-fg); background: var(--kiln-color-primary); }
+  .k-switch[data-checked] .k-switch-thumb { background: var(--kiln-color-on-primary); }
+  .k-switch[data-disabled] { border-color: var(--kiln-color-border); background: var(--kiln-color-disabled-bg); }
 }

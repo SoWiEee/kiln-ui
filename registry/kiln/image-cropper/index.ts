@@ -18,6 +18,7 @@ import {
   ImageCropperZoom,
 } from "@ui-sdk/vue/image-cropper"
 import { refined } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "./image-cropper.css"
 

@@ -45,7 +45,9 @@ shadcn-vue strips a file's folder when the path contains any alias name from the
 - Put component CSS in `@layer kiln.components`.
 - Every interactive part needs a `:focus-visible` style using `--kiln-color-focus-ring`.
 - No Kiln deckle (paper edge) SVG filter on anything that animates. It repaints every frame.
-- Checked and on states (checkbox, radio, switch) use `--kiln-color-accent` with `--kiln-color-on-accent`, never the brand tangerine: tangerine is under 3:1 against the page, and WCAG 1.4.11 needs 3:1 for state.
+- Checked and on states (checkbox, radio, switch) and bar fills use `--kiln-color-primary` inside a `--kiln-color-fg` edge, as the design system draws them. The primary colour is under 2:1 against the page, so the edge carries the 3:1 that WCAG 1.4.11 needs. Never drop it.
+- Paper materials (felt, torn edge) come from `kiln-styled/material.css` and `material.ts` (about 200 KB). Import them only where paper is drawn, put the filter on a `::before` layer, and never animate that layer.
+- `section/section.css` is the one file that reads `--kiln-palette-*`: tones are the design system's paper colours and do not change with the theme.
 - Never signal an error by color alone. `--kiln-color-danger-text` is close in hue to the brand rust, so an error always carries words (and a mark or icon). `--kiln-color-danger` is a fill and takes `--kiln-color-on-danger` text.
 - Popups in the top layer (dialog content) need explicit `position: fixed; inset: 0; margin: auto`. The UI SDK layer resets the native popover inset.
 - Hover and press are ink blends: `color-mix(in srgb, var(--kiln-color-fg) var(--kiln-state-hover), <surface>)` (or `--kiln-state-press`). No opacity tricks, no new colors.
@@ -60,7 +62,7 @@ shadcn-vue strips a file's folder when the path contains any alias name from the
 These follow [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0, adapted for Traditional Chinese.
 
 - Three weights only: 400 body, 500 for labels and controls, 700 for headings and strong text. No 600, no 800 or 900.
-- No `letter-spacing` on Chinese text, labels included. A tracked bold label is a Latin habit.
+- No `letter-spacing` on Chinese text in components, labels included. The design system tracks its headings; components stay at 0.
 - No italic: CJK fonts have none, and the browser slants the glyphs. Use weight or color.
 - On `(pointer: coarse)` every target is at least 44px. Kiln parts grow (`min-height`, or `width` and `height` for icon buttons); they can't use web.css's hit-area pseudo-element because their icons live in `::before` and `::after`. `tests/touch.spec.ts` checks the main ones.
 

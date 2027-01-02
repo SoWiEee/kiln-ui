@@ -12,7 +12,7 @@
     font-family: var(--kiln-font-sans);
     font-size: var(--kiln-text-body);
   }
-  .k-data-table:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  .k-data-table:focus-visible { outline: 3px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
   .k-data-table table { width: 100%; border-collapse: collapse; }
   .k-data-table caption {
     padding: var(--kiln-space-s) var(--kiln-space-s) var(--kiln-space-xs);
@@ -51,7 +51,7 @@
     cursor: pointer;
   }
   .k-data-table-sort:hover { color: var(--kiln-color-fg); }
-  .k-data-table-sort:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  .k-data-table-sort:focus-visible { outline: 3px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
   /* The arrow keeps its room while hidden, so sorting never shifts a column. */
   .k-data-table-arrow {
     width: 14px;
@@ -73,4 +73,10 @@
     .k-data-table-arrow { background-color: CanvasText; forced-color-adjust: none; }
     .k-data-table tbody tr[data-selected] { outline: 2px solid Highlight; outline-offset: -2px; }
   }
+}
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-data-table { border: 1.5px solid var(--kiln-color-border); }
+  .k-data-table thead th { background: var(--kiln-color-surface-muted); }
 }

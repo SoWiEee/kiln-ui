@@ -18,18 +18,19 @@
     border: 2px solid var(--kiln-color-border-strong);
     border-radius: var(--kiln-radius-chip);
     background: var(--kiln-color-surface);
-    color: var(--kiln-color-on-accent);
+    color: var(--kiln-color-on-primary);
     cursor: inherit;
     transition: background-color var(--kiln-duration-snappy) var(--kiln-ease-snappy),
       border-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
-  /* Checked uses accent, not the brand tangerine: tangerine is under 3:1 on the page. */
+    /* The design system's checked state: primary fill inside an ink edge. The
+     edge, not the fill, carries the 3:1 the state needs (WCAG 1.4.11). */
   .k-checkbox:is([data-checked], [data-indeterminate]) {
-    border-color: var(--kiln-color-accent);
-    background: var(--kiln-color-accent);
+    border-color: var(--kiln-color-fg);
+    background: var(--kiln-color-primary);
   }
   .k-checkbox:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-checkbox[aria-invalid="true"] {

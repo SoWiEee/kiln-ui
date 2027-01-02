@@ -51,6 +51,9 @@ const zh: Record<string, string> = {
   kbd: "鍵盤按鍵與快捷鍵。",
   header: "網站頂部的一列：標誌、分頁籤，尾端放一個動作。",
   toc: "長文的段落目錄，標出正在讀的段落；窄螢幕收成一個按鈕。",
+  section: "十種色調的毛氈區塊與撕邊紙卡。文字放在紙卡上。",
+  "point-header": "手繪圓章加撕紙橫幅，開啟一個大段落。",
+  "speech-card": "上半是生活裡的說法，下半是它的名稱。",
   breadcrumb: "麵包屑導覽，標出目前所在的頁面。",
   "copy-button": "複製文字到剪貼簿，成功或失敗都會說出來。",
   "trigger-menu": "在輸入框打出觸發字元（例如 #）就跳出選單，選了會插入文字。",
@@ -143,6 +146,10 @@ export const groups: Group[] = [
   {
     title: "資料展示",
     entries: ["data-table", "stat", "status", "copy-button"].map((id) => entry(id)),
+  },
+  {
+    title: "紙張版面",
+    entries: ["section", "point-header", "speech-card"].map((id) => entry(id)),
   },
   {
     title: "長文與內容",

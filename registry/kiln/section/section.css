@@ -1,0 +1,105 @@
+@layer ui-sdk, kiln.tokens, kiln.components;
+/* Tones come from the design system and stay light paper in both themes, so this
+   file reads the palette variables. It is the one place that does. */
+@layer kiln.components {
+  :where(.k-section, .k-sheet),
+  .k-section[data-tone="butter"] {
+    --t-ground: var(--kiln-palette-butter); --t-title: var(--kiln-palette-ink); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-butter-soft); --t-band: var(--kiln-palette-butter-band);
+    --t-strong: var(--kiln-palette-butter-strong); --t-accent: var(--kiln-palette-butter-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="pistachio"] {
+    --t-ground: var(--kiln-palette-pistachio); --t-title: var(--kiln-palette-ink); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-lime-soft); --t-band: var(--kiln-palette-lime-label);
+    --t-strong: var(--kiln-palette-lime-strong); --t-accent: var(--kiln-palette-moss-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="dawn"] {
+    --t-ground: var(--kiln-palette-dawn); --t-title: var(--kiln-palette-ink); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-caramel-soft); --t-band: var(--kiln-palette-caramel-band);
+    --t-strong: var(--kiln-palette-caramel-strong); --t-accent: var(--kiln-palette-caramel-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="sky"] {
+    --t-ground: var(--kiln-palette-sky); --t-title: var(--kiln-palette-ink); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-sky-soft); --t-band: var(--kiln-palette-sky-soft);
+    --t-strong: var(--kiln-palette-sky-strong); --t-accent: var(--kiln-palette-sky-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="blush"] {
+    --t-ground: var(--kiln-palette-blush); --t-title: var(--kiln-palette-ink); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-blush-soft); --t-band: var(--kiln-palette-blush-soft);
+    --t-strong: var(--kiln-palette-blush-strong); --t-accent: var(--kiln-palette-blush-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="caramel"] {
+    --t-ground: var(--kiln-palette-caramel); --t-title: var(--kiln-palette-sheet-white); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-caramel-soft); --t-band: var(--kiln-palette-caramel-band);
+    --t-strong: var(--kiln-palette-caramel-strong); --t-accent: var(--kiln-palette-caramel-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="moss"] {
+    --t-ground: var(--kiln-palette-moss); --t-title: var(--kiln-palette-sheet-white); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-lime-soft); --t-band: var(--kiln-palette-lime-label);
+    --t-strong: var(--kiln-palette-lime-strong); --t-accent: var(--kiln-palette-moss-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="lime"] {
+    --t-ground: var(--kiln-palette-lime); --t-title: var(--kiln-palette-ink); --t-text: var(--kiln-palette-ink); --t-soft: var(--kiln-palette-lime-soft); --t-band: var(--kiln-palette-lime-label);
+    --t-strong: var(--kiln-palette-lime-strong); --t-accent: var(--kiln-palette-moss-text); --t-scribble: var(--kiln-scribble-dark);
+  }
+  .k-section[data-tone="olive"] {
+    --t-ground: var(--kiln-palette-olive); --t-title: var(--kiln-palette-sheet-white); --t-text: var(--kiln-palette-sheet-white); --t-soft: var(--kiln-palette-lime-soft); --t-band: var(--kiln-palette-lime-label);
+    --t-strong: var(--kiln-palette-lime-strong); --t-accent: var(--kiln-palette-moss-text); --t-scribble: var(--kiln-scribble-light);
+  }
+  .k-section[data-tone="cocoa"] {
+    --t-ground: var(--kiln-palette-cocoa); --t-title: var(--kiln-palette-sheet-white); --t-text: var(--kiln-palette-butter-soft); --t-soft: var(--kiln-palette-butter-soft); --t-band: var(--kiln-palette-butter-band);
+    --t-strong: var(--kiln-palette-butter-strong); --t-accent: var(--kiln-palette-butter-text); --t-scribble: var(--kiln-scribble-light);
+  }
+  .k-section {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(48px, 7vw, 88px) var(--kiln-space-s);
+    background: var(--kiln-felt) 0 0 / 384px, var(--t-ground);
+    color: var(--t-text);
+    font-family: var(--kiln-font-sans);
+    line-height: 1.7;
+  }
+  .k-section[data-scribble]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--t-scribble) center / cover no-repeat;
+  }
+  .k-section :focus-visible { outline-color: var(--t-text); }
+  .k-section-body { box-sizing: border-box; max-width: 1080px; margin-inline: auto; }
+  .k-section-title {
+    margin: 0 0 var(--kiln-space-m);
+    color: var(--t-title);
+    font-family: var(--kiln-font-serif);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .k-sheet {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    padding: var(--kiln-space-m);
+    border-radius: 1.3rem;
+    color: var(--kiln-palette-ink);
+  }
+  .k-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--kiln-paper) 0 0 / 512px, var(--kiln-palette-sheet-white);
+    filter: var(--kiln-edge) var(--kiln-edge-shadow);
+  }
+  /* A sheet is light paper in both themes: parts on it keep dark ink. */
+  .k-sheet :focus-visible { outline-color: var(--kiln-palette-sky-text); }
+  .k-wave {
+    height: 6px;
+    margin-block: var(--kiln-space-s);
+    border: 0;
+    background: var(--kiln-palette-sand-rule);
+    mask: var(--kiln-wavy) 0 50% / 400px 6px repeat-x;
+  }
+  @media (forced-colors: active) {
+    .k-sheet { border: 1px solid CanvasText; }
+    .k-sheet::before { display: none; }
+  }
+}

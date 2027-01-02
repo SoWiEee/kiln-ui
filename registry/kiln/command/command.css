@@ -44,7 +44,7 @@
     opacity: 1;
   }
   .k-command:has(.k-command-input:focus-visible) {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-command-list {
@@ -55,7 +55,7 @@
   }
   .k-command[data-modality="keyboard"] .k-command-item[data-highlighted],
   .k-command-list[data-modality="keyboard"] .k-command-item[data-highlighted] {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   .k-command-item-icon {

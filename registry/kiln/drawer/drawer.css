@@ -21,7 +21,7 @@
     overscroll-behavior: contain;
   }
   .k-drawer-content:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -4px;
   }
   /* A bottom sheet: full width up to a reading column, rounded on top. */
@@ -70,7 +70,7 @@
     background: var(--kiln-color-border-strong);
   }
   .k-drawer-handle:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
     border-radius: var(--kiln-radius-chip);
   }

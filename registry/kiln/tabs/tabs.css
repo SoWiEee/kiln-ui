@@ -59,7 +59,7 @@
     cursor: not-allowed;
   }
   .k-tabs-tab:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
 
@@ -110,7 +110,7 @@
     opacity: 0;
   }
   .k-tabs-panel:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 4px;
     border-radius: var(--kiln-radius-chip);
   }
@@ -122,5 +122,25 @@
 @layer kiln.components {
   @media (pointer: coarse) {
     .k-tabs-tab { min-height: 44px; }
+  }
+}
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-tabs { row-gap: 0; }
+  .k-tabs-list[data-orientation="horizontal"] { padding-inline: var(--kiln-space-xs); border-block-end: 4px solid var(--kiln-color-primary); }
+  .k-tabs-tab {
+    min-height: 46px;
+    padding: 0 var(--kiln-space-m);
+    background: var(--kiln-color-surface-muted);
+    font-weight: 700;
+  }
+  .k-tabs-tab[data-selected] { background: var(--kiln-color-primary); color: var(--kiln-color-on-primary); }
+  /* The sliding line stays, in ink: a cue for the selected tab besides color. */
+  .k-tabs-indicator[data-orientation="horizontal"] { height: 4px; bottom: -4px; border-radius: 0; background: var(--kiln-color-fg); }
+  .k-tabs[data-orientation="horizontal"] > .k-tabs-panel {
+    padding: var(--kiln-space-m);
+    border-radius: 0 0 var(--kiln-radius-card) var(--kiln-radius-card);
+    background: var(--kiln-color-surface);
   }
 }

@@ -3,6 +3,7 @@
 // Behavior (pending, disabled, focus, keyboard) comes from @ui-sdk/vue/button.
 // This file only adds variants and styles.
 import { Button } from "@ui-sdk/vue/button"
+import "../kiln-styled/material"
 import "./button.css"
 
 withDefaults(

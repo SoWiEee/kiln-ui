@@ -27,7 +27,7 @@
     transition: border-color var(--kiln-duration-snappy) var(--kiln-ease-snappy);
   }
   .k-otp-slot[data-active] {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-otp[aria-invalid="true"] .k-otp-slot,

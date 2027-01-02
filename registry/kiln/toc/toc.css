@@ -28,7 +28,7 @@
     font-weight: 700;
   }
   .k-toc-link:focus-visible,
-  .k-toc-button:focus-visible { outline: 2px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
+  .k-toc-button:focus-visible { outline: 3px solid var(--kiln-color-focus-ring); outline-offset: 2px; }
 
   .k-toc-button {
     display: none;

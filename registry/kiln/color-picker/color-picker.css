@@ -11,7 +11,7 @@
   }
   .k-color-picker-thumb:focus-visible,
   .k-color-picker-thumb:has(:focus-visible) {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-color-picker-swatch,
@@ -19,7 +19,7 @@
     border-radius: var(--kiln-radius-chip);
   }
   .k-color-picker-swatch-item:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-color-picker-input,

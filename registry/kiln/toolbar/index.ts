@@ -6,6 +6,7 @@
 // concentric: the strip's radius is a button's plus the strip's padding.
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink, ToolbarSeparator } from "@ui-sdk/vue/toolbar"
 import { styled } from "../kiln-styled/styled"
+import "../kiln-styled/material"
 import "../button/button.css"
 import "../kiln-styled/control.css"
 import "./toolbar.css"

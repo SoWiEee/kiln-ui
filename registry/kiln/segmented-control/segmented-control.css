@@ -41,7 +41,7 @@
     color: var(--kiln-color-fg);
   }
   .k-segmented-item:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 0;
   }
   .k-segmented-item[data-disabled] {

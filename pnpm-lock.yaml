@@ -68,6 +68,9 @@ importers:
       '@fontsource-variable/noto-serif-tc':
         specifier: 6.0.1
         version: 6.0.1
+      '@fontsource/la-belle-aurore':
+        specifier: 6.0.0
+        version: 6.0.0
       '@ui-sdk/core':
         specifier: 0.1.0-beta.26
         version: 0.1.0-beta.26
@@ -267,6 +270,9 @@ packages:
 
   '@fontsource-variable/noto-serif-tc@6.0.1':
     resolution: {integrity: sha512-6MNe4q/SrW/4tbQUGv+Wxs/7qkXNTblI5SaIkaAgpaEb9nj8ccVhC82y4ZIgIKj7SypdYr7OYQZXZAhzqqAPOA==}
+
+  '@fontsource/la-belle-aurore@6.0.0':
+    resolution: {integrity: sha512-TFJOFs0xXoXS1Hda3gOQ5TFcFv7bawnDUkS/KYQ3yRKBgFux9OkBGdywk0XzwHKi+WMaOsWazQrpq6Zlv/1ZEA==}
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
@@ -705,6 +711,8 @@ snapshots:
   '@fontsource-variable/noto-sans-tc@6.0.1': {}
 
   '@fontsource-variable/noto-serif-tc@6.0.1': {}
+
+  '@fontsource/la-belle-aurore@6.0.0': {}
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
 

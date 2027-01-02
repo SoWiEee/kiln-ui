@@ -55,7 +55,7 @@
   }
   .k-nav-trigger:focus-visible,
   .k-nav-link:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: -2px;
   }
   .k-nav-trigger[data-disabled] {

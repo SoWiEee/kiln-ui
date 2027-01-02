@@ -23,7 +23,7 @@
     border-color: var(--kiln-color-accent);
   }
   .k-radio:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-radio[aria-invalid="true"] {
@@ -47,4 +47,13 @@
   .k-radio-indicator[data-disabled] {
     background: var(--kiln-color-disabled-fg);
   }
+}
+
+/* Design system: see kiln.tokens.json. */
+@layer kiln.components {
+  .k-radio[data-checked] {
+    border-color: var(--kiln-color-fg);
+    background: var(--kiln-color-primary);
+  }
+  .k-radio-indicator { background: var(--kiln-color-on-primary); }
 }

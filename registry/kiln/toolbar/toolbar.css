@@ -52,7 +52,7 @@
     text-underline-offset: 0.2em;
   }
   .k-toolbar-link:focus-visible {
-    outline: 2px solid var(--kiln-color-focus-ring);
+    outline: 3px solid var(--kiln-color-focus-ring);
     outline-offset: 2px;
   }
   .k-toolbar-input {
@@ -64,5 +64,12 @@
   .k-toolbar .k-toolbar-input {
     flex: 1;
     min-width: 8rem;
+  }
+}
+
+/* One row of one height: toggles match the 36px small button. Touch keeps 44px. */
+@layer kiln.components {
+  @media (pointer: fine) {
+    .k-toolbar .k-toggle { min-height: 36px; }
   }
 }
